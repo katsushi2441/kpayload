@@ -265,6 +265,11 @@ const SECTION = { blog: 'VWork Blog', articles: 'AI OSS技術解説' } as const
   }
 }
 
+// 移した記事へのリンクは、移した先へ向ける（2026-11-30）
+for (const p of posts) {
+  for (const m of MOVED) p.html = p.html.split(`${BASE}/${m.slug}.html`).join(m.to)
+}
+
 // 関連記事の突き合わせにだけ使う。
 // テーマ別の入口ページは作らない: 159本に対してキーワードが147語あり、
 // 3本以上そろう語が1つしか無かった（「テーマから探す」が1個だけの飾りになる）。
