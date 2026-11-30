@@ -171,6 +171,13 @@ function jaBold(md: string): string {
   return out.replace(/\u0000(\d+)\u0000/g, (_, i) => keep[Number(i)])
 }
 
+// ほかのサイトへ移した記事（frontmatter の moved_to・2026-11-30）。X-Direct 向けの記事は exdirect.net/guide/ に移した
+// （ユーザー「exdirect.net/guide/ に /vibeblog/ のようなブログ記事を投稿しよう。今日の記事も移動しよう」）。
+// 301 は使わない（ブラウザが永続キャッシュして取り消せない）。元のURLには移転の案内だけのページを置き、canonical を移した先へ向ける。
+// 一覧・キーワード・サイトマップ・RSS・関連記事には出さない。
+type Moved = { slug: string; title: string; description: string; to: string }
+const MOVED: Moved[] = []
+
 async function load(dir: 'articles' | 'blog'): Promise<Post[]> {
   // index.md は一覧ページ、README.md は説明。どちらも記事ではない
   const SKIP = new Set(['README.md', 'index.md'])
@@ -188,6 +195,8 @@ async function load(dir: 'articles' | 'blog'): Promise<Post[]> {
     // Horizon の自動ニュースまとめは入れない（冒頭の説明）
     if (dir === 'articles' && /Horizonを使い/.test(bodyMd) && process.env.VIBEBLOG_INCLUDE_HORIZON !== '1') continue
     const slug = n.replace(/\.md$/, '')
+    const movedTo = fmGet(fm, 'moved_to')
+    if (/^https:\/\//.test(movedTo)) { MOVED.push({ slug, title, description: fmGet(fm, 'description'), to: movedTo }); continue }
     // 日付はファイル名の先頭から。日付の無いスラッグ（決まった URL を毎日書き換えるページ。例: nagoya-gakkyu-heisa）は
     // frontmatter の date（最終更新日）を使う（2026-10-09）
     const date = (slug.match(/^(\d{4}-\d{2}-\d{2})/) || [, ''])[1] || fmGet(fm, 'date').slice(0, 10)
@@ -884,6 +893,14 @@ for (let i = 0; i < posts.length; i++) {
   console.log(`本文の画像: ${want.size}枚を assets/ へ`)
 }
 await fs.writeFile(path.join(distRoot, 'index.html'), hashRef(indexHtml()), 'utf8')
+// 移した記事の元のURLには、移転の案内だけのページを置く（canonical は移した先）
+for (const m of MOVED) {
+  const body = `<main class="wrap" style="max-width:760px;margin:40px auto;padding:0 16px"><h1 style="font-size:24px;line-height:1.5">${h(m.title)}</h1>`
+    + `<p>この記事は、X-Direct（株式会社エクスブリッジの工具・機械・業務用品の通販サイト）のブログに移しました。</p>`
+    + `<p style="margin:24px 0"><a href="${h(m.to)}" style="display:inline-block;padding:12px 20px;background:#0a7f78;color:#fff;border-radius:8px;font-weight:700;text-decoration:none">移した先で記事を読む</a></p>`
+    + `<p style="word-break:break-all;color:#555">${h(m.to)}</p><p><a href="${BASE}/">バイブコーディング的仕事ブログの記事一覧</a></p></main>`
+  await fs.writeFile(path.join(distRoot, `${m.slug}.html`), shell(`${m.title}（移転しました）`, m.description, m.to, body, []), 'utf8')
+}
 {
   const strip = (x: string) => x.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim()
   const si = posts.map((p) => ({
@@ -988,7 +1005,7 @@ await fs.writeFile(path.join(distRoot, 'related.json'), JSON.stringify(related),
 await fs.writeFile(path.join(root, 'data', 'vibeblog-related.json'), JSON.stringify(related, null, 1), 'utf8')
 
 const long = posts.filter((p) => visibleLength(fitLength(32, p.seoTitle, p.title)) > 32).length
-console.log(`vibeblog: 記事${posts.length}ページ + index/feed/sitemap`)
+console.log(`vibeblog: 記事${posts.length}ページ + index/feed/sitemap（移した記事の案内 ${MOVED.length}本）`)
 console.log(`  元は${loaded.length}本。本文が同一の重複${merged.length}本を1本にまとめた`)
 console.log(`  canonical-map.json: ${Object.keys(canonMap).length}件（GitHub側の向け替え用・sitemapには入れない）`)
 console.log(`  titleが全角32を超えたまま: ${long}本`)
