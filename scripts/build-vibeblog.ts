@@ -508,7 +508,11 @@ section h2{font-size:18.5px;padding-left:11px;border-left:4px solid #0a9a8f;marg
 .vb-aok{font-size:11px;font-weight:800;letter-spacing:.08em;color:#0a8f85}
 .vb-aoffer b{font-size:16px;line-height:1.45}
 .vb-aop{font-size:13px;line-height:1.75;color:#3a4a52}
-.vb-aol{align-self:flex-start;margin-top:2px;padding:6px 12px;border-radius:8px;background:#0a8f85;color:#fff;font-size:13px;font-weight:700}
+.vb-aol{align-self:flex-start;margin-top:2px;padding:6px 12px;border-radius:8px;background:#0a8f85;color:#fff;font-size:13px;font-weight:700;text-decoration:none}
+.vb-aols{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.vb-aols .vb-aol{margin-top:0}
+.vb-aol2{background:#fff;color:#0a8f85;border:2px solid #0a8f85;padding:4px 10px}
+.vb-aoffer a.vb-aimg{flex:none;line-height:0}
 .vb-aol span{margin-left:6px}
 @media (max-width:600px){.vb-aoffer{gap:10px;padding:10px}.vb-aoffer img{width:58px}.vb-aoffer b{font-size:15px}}
 .vb-apost .vb-abio{margin:2px 0 4px}
@@ -763,7 +767,7 @@ function searchUi(): string {
 // 書いている人の紹介欄（2026-11-27 ユーザー指示「誰が書いてるかわかりにくい」。kurage.exbridge.jp のトップ右上と同じ形）
 // 記事の最後の「この記事を書いた人」にだけ、AIシステム基盤×AI-IT顧問契約の提案を出す（2026-11-28 ユーザー指示「提案を拡散させたい」）。
 // ブログには価格を書かない決まりなので、料金は書かずに AI-IT顧問のページへ案内する。
-const KIBAN_OFFER = `<a class="vb-aoffer" href="https://exbridge.jp/ai-it-komon.html#ref=vibeblog-author-kiban"><img src="https://exbridge.jp/pdf/ai-system-kiban.png" width="992" height="1404" alt="AIシステム基盤の説明資料（A4）" loading="lazy"><span class="vb-aobody"><span class="vb-aok">ご提案</span><b>AIシステム基盤を、AI-IT顧問契約で作りませんか</b><span class="vb-aop">Copilot・Gemini・ChatGPT を入れただけでは、業務は自動化されません。AIが受注・メール・会計などの業務システムを直接操作できる土台を、AI-IT顧問契約の中で、御社の業務に合わせて作っていきます。業務システムは1つ平均3時間で作れます。</span><span class="vb-aol">AI-IT顧問契約を見る<span>→</span></span></span></a>
+const KIBAN_OFFER = `<div class="vb-aoffer"><a class="vb-aimg" href="https://exbridge.jp/ai-it-komon.html#ref=vibeblog-author-kiban"><img src="https://exbridge.jp/pdf/ai-system-kiban.png" width="992" height="1404" alt="AIシステム基盤の説明資料（A4）" loading="lazy"></a><span class="vb-aobody"><span class="vb-aok">ご提案</span><b>AIシステム基盤を、AI-IT顧問契約で作りませんか</b><span class="vb-aop">Copilot・Gemini・ChatGPT を入れただけでは、業務は自動化されません。AIが受注・メール・会計などの業務システムを直接操作できる土台を、AI-IT顧問契約の中で、御社の業務に合わせて作っていきます。業務システムは1つ平均3時間で作れます。</span><span class="vb-aols"><a class="vb-aol" href="https://exbridge.jp/ai-it-komon.html#ref=vibeblog-author-kiban">AI-IT顧問契約を見る<span>→</span></a><a class="vb-aol vb-aol2" href="https://kappstore.exbridge.jp/ai-2days#ref=vibeblog-author-kiban-2days">AI業務システムを2日で作る<span>→</span></a></span></span></div>
   <a class="vb-alink" href="https://exbridge.jp/pdf/ai-system-kiban.pdf#ref=vibeblog-author-kiban" target="_blank" rel="noopener">AIシステム基盤の資料（A4・1枚・PDF）<span>→</span></a>`
 function authorBox(offer = false): string {
   return `<aside class="vb-author" aria-label="書いている人">
