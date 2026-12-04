@@ -26,6 +26,9 @@
 #   同期を忘れると古いページを本番へ送り直す（footer のリンク追加が反映されなかった前例）。
 #   politech と oss は直接書くので同期対象外。--delete は付けない（手置きファイルを守る）。
 set -uo pipefail
+# スクリプトの場所は最初に絶対パスで決める。put_tree が cd するので、相対の $(dirname "$0") は all のとき
+# 2つ目以降のセットで別のフォルダを指し、put_changed.py などが見つからなかった（2026-12-05 実測: ai-system/news/shocho 等が未送信）
+SD="$(cd "$(dirname "$0")" && pwd)"
 
 : "${FTP_HOST:?FTP_HOST が未設定です。aixec/.env を読み込んでください}"
 : "${FTP_USER:?FTP_USER が未設定です}"
@@ -71,14 +74,14 @@ if [ "$what" = "ai-system" ] || [ "$what" = "all" ]; then
   echo "== exbridge.jp: ai-system/ =="
   sync_dist ai-system
   # 約2,900ページあるので、中身が変わったファイルだけを1接続で送る（2026-10-08。以前は1ファイル1接続）
-  /usr/bin/python3 "$(dirname "$0")/put_changed.py" /home/kojima/work/exbridge_jp /web/exbridge_jp ai-system || rc=1
+  /usr/bin/python3 "$SD/put_changed.py" /home/kojima/work/exbridge_jp /web/exbridge_jp ai-system || rc=1
 fi
 
 if [ "$what" = "news" ] || [ "$what" = "all" ]; then
   echo "== exbridge.jp: news/（ニュースと国会の記録カード） =="
   sync_dist news
   # 毎時作り直すので、中身が変わったファイルだけを1接続で送る
-  /usr/bin/python3 "$(dirname "$0")/put_changed.py" /home/kojima/work/exbridge_jp /web/exbridge_jp news || rc=1
+  /usr/bin/python3 "$SD/put_changed.py" /home/kojima/work/exbridge_jp /web/exbridge_jp news || rc=1
 fi
 
 if [ "$what" = "solution" ] || [ "$what" = "all" ]; then
@@ -118,51 +121,51 @@ fi
 if [ "$what" = "vibeblog" ] || [ "$what" = "all" ]; then
   echo "== exbridge.jp: vibeblog/ =="
   # 新しい記事に「〇〇とは？」の答えとよくある質問を付ける（2026-10-23）。作ったら記事を作り直してから送る
-  /usr/bin/python3 "$(dirname "$0")/vibeblog-answers.py" --missing; arc=$?
-  if [ "$arc" = "3" ]; then (cd "$(dirname "$0")/.." && npx tsx scripts/build-vibeblog.ts >/dev/null) || rc=1; elif [ "$arc" != "0" ]; then rc=1; fi
+  /usr/bin/python3 "$SD/vibeblog-answers.py" --missing; arc=$?
+  if [ "$arc" = "3" ]; then (cd "$SD/.." && npx tsx scripts/build-vibeblog.ts >/dev/null) || rc=1; elif [ "$arc" != "0" ]; then rc=1; fi
   # canonical-map.json は GitHub Pages 側の向け替えに使う作業用ファイル。公開しない。
   # AI検索向けの記事一覧（/vibeblog/llms.txt）を dist から作り直す（2026-10-08）
-  /usr/bin/python3 "$(dirname "$0")/build_vibeblog_llms.py" || rc=1
+  /usr/bin/python3 "$SD/build_vibeblog_llms.py" || rc=1
   sync_dist vibeblog
   # 記事ごとのトップ画像（= og:image）。サーバーに無いものだけ1接続で送る
-  /usr/bin/python3 "$(dirname "$0")/make_vibeblog_eyecatch.py" --sync || rc=1
+  /usr/bin/python3 "$SD/make_vibeblog_eyecatch.py" --sync || rc=1
   rm -f /home/kojima/work/exbridge_jp/vibeblog/canonical-map.json
   # 中身が変わったファイルだけを1接続で送る（2026-10-07。以前は約285ファイルを1つずつ別接続で送っていた。
   # 日付だけ違うページは送らない。記録は kpayload/outputs/put_changed_vibeblog.json）
-  /usr/bin/python3 "$(dirname "$0")/put_changed.py" /home/kojima/work/exbridge_jp /web/exbridge_jp vibeblog || rc=1
+  /usr/bin/python3 "$SD/put_changed.py" /home/kojima/work/exbridge_jp /web/exbridge_jp vibeblog || rc=1
 fi
 
 if [ "$what" = "shocho" ] || [ "$what" = "all" ]; then
   echo "== exbridge.jp: shocho/ =="
   # Kurage 省庁トラッカー（2026-10-23）。build-shocho.ts が exbridge_jp/shocho/ に直接書く。変わったものだけ1接続で送る
-  /usr/bin/python3 "$(dirname "$0")/put_changed.py" /home/kojima/work/exbridge_jp /web/exbridge_jp shocho || rc=1
-  /usr/bin/python3 "$(dirname "$0")/make_shocho_ogp.py" || rc=1
-  /usr/bin/python3 "$(dirname "$0")/put_changed.py" /home/kojima/work/exbridge_jp /web/exbridge_jp images/shocho || rc=1
+  /usr/bin/python3 "$SD/put_changed.py" /home/kojima/work/exbridge_jp /web/exbridge_jp shocho || rc=1
+  /usr/bin/python3 "$SD/make_shocho_ogp.py" || rc=1
+  /usr/bin/python3 "$SD/put_changed.py" /home/kojima/work/exbridge_jp /web/exbridge_jp images/shocho || rc=1
 fi
 
 if [ "$what" = "meigen" ] || [ "$what" = "all" ]; then
   echo "== exbridge.jp: meigen/ =="
   # Kurage 名言トラッカー（2026-11-03）。build-meigen.ts が exbridge_jp/meigen/ に直接書く。データは /home/kojima/work/kmeigen
-  /usr/bin/python3 "$(dirname "$0")/make_meigen_ogp.py" || rc=1
-  /usr/bin/python3 "$(dirname "$0")/put_changed.py" /home/kojima/work/exbridge_jp /web/exbridge_jp images/meigen || rc=1
-  /usr/bin/python3 "$(dirname "$0")/put_changed.py" /home/kojima/work/exbridge_jp /web/exbridge_jp meigen || rc=1
+  /usr/bin/python3 "$SD/make_meigen_ogp.py" || rc=1
+  /usr/bin/python3 "$SD/put_changed.py" /home/kojima/work/exbridge_jp /web/exbridge_jp images/meigen || rc=1
+  /usr/bin/python3 "$SD/put_changed.py" /home/kojima/work/exbridge_jp /web/exbridge_jp meigen || rc=1
 fi
 
 if [ "$what" = "agent" ] || [ "$what" = "all" ]; then
   echo "== exbridge.jp: agent/ =="
   # Kurage AIエージェント開発トラッカー（2026-11-07）。build-agent.ts が exbridge_jp/agent/ に直接書く。データは data/agent（agent-fetch.py が毎日）
-  /usr/bin/python3 "$(dirname "$0")/make_agent_ogp.py" || rc=1
-  /usr/bin/python3 "$(dirname "$0")/put_changed.py" /home/kojima/work/exbridge_jp /web/exbridge_jp images/agent || rc=1
-  /usr/bin/python3 "$(dirname "$0")/put_changed.py" /home/kojima/work/exbridge_jp /web/exbridge_jp agent || rc=1
+  /usr/bin/python3 "$SD/make_agent_ogp.py" || rc=1
+  /usr/bin/python3 "$SD/put_changed.py" /home/kojima/work/exbridge_jp /web/exbridge_jp images/agent || rc=1
+  /usr/bin/python3 "$SD/put_changed.py" /home/kojima/work/exbridge_jp /web/exbridge_jp agent || rc=1
 fi
 
 if [ "$what" = "academic" ] || [ "$what" = "all" ]; then
   echo "== exbridge.jp: academic/ =="
   # build-academic.ts は exbridge_jp/academic/ に直接書く。研究者ごとのページが多いので、中身が変わったものだけ1接続で送る
-  /usr/bin/python3 "$(dirname "$0")/put_changed.py" /home/kojima/work/exbridge_jp /web/exbridge_jp academic || rc=1
+  /usr/bin/python3 "$SD/put_changed.py" /home/kojima/work/exbridge_jp /web/exbridge_jp academic || rc=1
   # OGP画像（テーマ・研究者・一覧）。build が書いた中身から描き、変わったものだけ送る
-  /usr/bin/python3 "$(dirname "$0")/make_academic_ogp.py" || rc=1
-  /usr/bin/python3 "$(dirname "$0")/put_changed.py" /home/kojima/work/exbridge_jp /web/exbridge_jp images/academic || rc=1
+  /usr/bin/python3 "$SD/make_academic_ogp.py" || rc=1
+  /usr/bin/python3 "$SD/put_changed.py" /home/kojima/work/exbridge_jp /web/exbridge_jp images/academic || rc=1
 fi
 
 exit $rc
