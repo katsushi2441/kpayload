@@ -34,6 +34,8 @@ set -uo pipefail
 put_tree() {   # $1=ローカルの起点ディレクトリ $2=リモートのweb配下 $3=送るパス群
   local base="$1" remote="$2"; shift 2
   local ok=0 ng=0 f
+  # 送る直前に、看板へ2日シリーズのボタンを差し込む（2026-12-04・ユーザー指示「kpayload すべてのコンテンツで」）
+  /usr/bin/python3 /home/kojima/work/kpayload/scripts/inject_2days_hero.py "$base" "$@"
   cd "$base"
   for f in $(find "$@" -type f | sort); do
     if curl -s --fail --ftp-create-dirs -T "$f" \

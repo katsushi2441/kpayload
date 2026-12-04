@@ -54,6 +54,11 @@ def ensure_dir(ftp, path, made):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     base, remote, sub = args[0], args[1].rstrip("/"), args[2].strip("/")
+    # 送る直前に、看板へ2日シリーズのボタンを差し込む（2026-12-04・inject_2days_hero.py。images/ は対象外・--init/--dry-run では書き換えない）
+    if not sub.startswith("images") and "--init" not in sys.argv and "--dry-run" not in sys.argv:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import inject_2days_hero
+        inject_2days_hero.run(base, [sub])
     rec_path = os.path.join(KP, "outputs", f"put_changed_{sub.replace('/', '_')}.json")
     os.makedirs(os.path.dirname(rec_path), exist_ok=True)
     rec = json.load(open(rec_path)) if os.path.exists(rec_path) else {}
