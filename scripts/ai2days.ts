@@ -84,3 +84,11 @@ export function ai2daysCategoryForText(text: string): string | undefined {
   const hit = TEXT_TO_EPISODE.find(([re]) => re.test(text))
   return hit ? hit[1] : undefined   // CATEGORY_TO_EPISODE に回の slug と同じ名前のキーがあるので、そのまま ai2daysPanel に渡せる
 }
+
+/** 看板（ヒーロー）のボタン用。分野に近い回があればその回、無ければ一覧。ラベルも返す */
+export function ai2daysHeroLink(ref: string, category?: string): { href: string; label: string } {
+  const ep = ai2daysEpisodeFor(category)
+  return ep
+    ? { href: `${BASE}/ai-2days-${ep.slug}#ref=${esc(ref)}`, label: `${ep.label}を2日でつくる` }
+    : { href: `${BASE}/ai-2days#ref=${esc(ref)}`, label: 'AI業務システムを2日でつくる' }
+}

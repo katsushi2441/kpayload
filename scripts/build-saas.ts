@@ -31,7 +31,7 @@ import config from '../src/payload.config'
 import { SITE, KURAGE, TRIAL } from './site'
 import { DEMOS, PROTO, demoUrl } from './demos'
 import { kappKitCards } from './kapp-kits'
-import { ai2daysPanel } from './ai2days'
+import { ai2daysPanel, ai2daysHeroLink } from './ai2days'
 import { CAPABILITIES } from './capability'
 import { ORG, orgLd, TODAY, TODAY_JA, h, attr, json, items, jaVerdict, styles,
          relatedNews, shell as baseShell, type Project } from './page-shell'
@@ -227,7 +227,7 @@ function detailPage(s: Saas, oss: Project[], others: Saas[], named: number): str
 <p class="kicker">SaaSとオープンソース</p>
 <h1>${h(s.name)}の代わりになる<br>オープンソース（OSS）${oss.length}件</h1>
 <p class="lead">${c ? h(c.lead) : `${h(s.name)}は${h(s.what)}便利なサービスですが、料金は<strong>利用する人数×月額</strong>で、使い続ける限りかかり続けます。同じ業務をオープンソースで行えば、ライセンス費はかからず、ソースコードは自社に残ります。ここでは${h(s.name)}の代わりになるオープンソース（OSS）${oss.length}件を、ライセンスと日本語対応の実測つきで並べました。`}</p>
-<p><a class="btn btn-main" href="${TRIAL}?ref=saas-${attr(s.slug)}">AI導入お試し実験を見る</a> <a class="btn" href="${KURAGE}/vibe-oss.html?ref=saas-${attr(s.slug)}">OSSのカスタマイズ（110,000円〜）</a></p>
+<p><a class="btn btn-main" href="${TRIAL}?ref=saas-${attr(s.slug)}">AI導入お試し実験を見る</a> ${((l) => `<a class="btn btn-main" href="${l.href}">${h(l.label)}</a>`)(ai2daysHeroLink(`saas-hero-2days-${s.slug}`, s.category))} <a class="btn" href="${KURAGE}/vibe-oss.html?ref=saas-${attr(s.slug)}">OSSのカスタマイズ（110,000円〜）</a></p>
 </div></section>
 ${relatedNews('saas', s.slug)}
 <main class="wrap">
@@ -367,7 +367,7 @@ function indexPage(list: Array<{ s: Saas; oss: Project[] }>): string {
 <p class="kicker">SaaSとオープンソース</p>
 <h1>SaaSの月額費用も、<br>パッケージソフトの年次ライセンス費用も、<br>OSS × AI開発でゼロにできます。</h1>
 <p class="lead">クラウドサービスの月額も、パッケージソフトの保守・ライセンス更新料も、使い続ける限り毎年かかり続けます。同じ業務をオープンソースで行えば、<strong>この「払い続ける費用」がゼロになります</strong>（かかるのは最初の構築費用と、以後のサーバー代だけです）。これまではOSSを自社業務に合わせて直す手間が壁でしたが、<strong>AIによるバイブコーディングでその費用が大きく下がり</strong>、現実的な選択肢になりました。</p>
-<p><a class="btn btn-main" href="${TRIAL}?ref=saas-index">AI導入お試し実験を見る</a> <a class="btn" href="${SITE}/ai-system/?ref=saas-index">やりたいことから探す</a></p>
+<p><a class="btn btn-main" href="${TRIAL}?ref=saas-index">AI導入お試し実験を見る</a> <a class="btn btn-main" href="https://kappstore.exbridge.jp/ai-2days#ref=saas-hero-2days-index">AI業務システムを2日でつくる</a> <a class="btn" href="${SITE}/ai-system/?ref=saas-index">やりたいことから探す</a></p>
 </div></section>
 <main class="wrap">
 <nav class="crumb"><a href="${SITE}/">株式会社エクスブリッジ</a> / SaaSとOSSの対応表</nav>
