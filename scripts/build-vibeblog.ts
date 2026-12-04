@@ -32,6 +32,7 @@
  *   - 記事に無いことを足さない。要約も見出しも frontmatter にあるものだけを使う。
  *   - 画像は GitHub Pages に置いたままなので、相対パスを絶対URLに直す。
  */
+import { ai2daysPanel, ai2daysCategoryForText } from './ai2days'
 import fs from 'node:fs/promises'
 import { existsSync, readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
@@ -694,7 +695,7 @@ ${desc ? `<p class="lead">${h(desc)}</p>` : ''}
 <div class="vb-aside">${authorBox()}</div>
 </div>
 ${answerBox(p)}
-<article class="post">${withPromo(p)}${faqBlock(p)}</article>
+<article class="post">${withPromo(p)}${/2days/.test(p.slug) ? '' : ai2daysPanel(`vibeblog-2days-${p.slug}`, ai2daysCategoryForText(`${p.title} ${(p.topics || []).join(' ')}`), undefined)}${faqBlock(p)}</article>
 <section class="vb-apost"><h2>この記事を書いた人</h2>${authorBox(true)}</section>
 ${(() => {
   const ts = trackersForPost(p)

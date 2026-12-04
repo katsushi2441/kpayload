@@ -32,6 +32,7 @@ const CATEGORY_TO_EPISODE: Record<string, string> = {
   hr: 'kintai', kintai: 'kintai',
   crm: 'crm', sales: 'crm',
   marketing: 'line', booking: 'line', forum: 'line', survey: 'line', line: 'line',
+  aimom: 'aimom', chatbot: 'chatbot', weborder: 'weborder', orderdesk: 'orderdesk',
   esign: 'orderdesk', quote: 'orderdesk', contract: 'orderdesk', construction: 'orderdesk',
   // /saas/ の分類
   attendance: 'kintai', childcare: 'kintai', care: 'kintai', expense: 'ocr', beauty: 'line', telephony: 'line', realestate: 'crm',
@@ -64,4 +65,22 @@ export function ai2daysPanel(ref: string, category?: string, topic?: string): st
     + `<p style="margin:0 0 12px;line-height:1.8">${lead}ソースコードは御社に残ります。</p>`
     + `<p style="margin:0 0 12px"><a href="${href}" style="display:inline-block;padding:10px 16px;border-radius:10px;background:#0a8f85;color:#fff;font-weight:800;text-decoration:none">${ep ? `${esc(ep.label)}を2日でつくる（第${AI2DAYS_EPISODES.indexOf(ep) + 1}弾）` : '10種類の一覧を見る'}</a>${ep ? ` <a href="${BASE}/ai-2days#ref=${r}" style="display:inline-block;margin-left:6px;padding:8px 14px;border:2px solid #0a8f85;border-radius:10px;color:#0a8f85;background:#fff;font-weight:800;text-decoration:none">10種類の一覧</a>` : ''}</p>`
     + `<div>${chips}</div></section>`
+}
+
+/** 記事の題名・タグの語から近い回を選ぶ（ainews/theme/php/ai2days.php の ai2d_pick と同じ規則）。無ければ undefined */
+const TEXT_TO_EPISODE: Array<[RegExp, string]> = [
+  [/(?<![A-Za-z])line(?![A-Za-z])|ライン公式|LINE公式/iu, 'line'],
+  [/議事録|文字起こし|会議の録音|whisper/iu, 'aimom'],
+  [/(?<![A-Za-z])ocr(?![A-Za-z])|手書き|帳票|請求書の読み取り|fax/iu, 'ocr'],
+  [/勤怠|打刻|タイムカード|シフト/iu, 'kintai'],
+  [/チャットボット|chatbot|(?<![A-Za-z])rag(?![A-Za-z])|社内問い?合わせ|ヘルプデスク/iu, 'chatbot'],
+  [/見積|案件管理|受注残/iu, 'orderdesk'],
+  [/受発注|発注|受注|在庫|(?<![A-Za-z])ec(?![A-Za-z])|ネットショップ|shopify|(?<![A-Za-z])erp(?![A-Za-z])|基幹/iu, 'weborder'],
+  [/(?<![A-Za-z])crm(?![A-Za-z])|顧客管理|salesforce|hubspot|(?<![A-Za-z])sfa(?![A-Za-z])|営業/iu, 'crm'],
+  [/タスク管理|メール|gmail|outlook|todo|プロジェクト管理|notion|asana|slack/iu, 'mail'],
+  [/(?<![A-Za-z])bi(?![A-Za-z])|ダッシュボード|分析|売上|tableau|power ?bi|looker|metabase/iu, 'bi'],
+]
+export function ai2daysCategoryForText(text: string): string | undefined {
+  const hit = TEXT_TO_EPISODE.find(([re]) => re.test(text))
+  return hit ? hit[1] : undefined   // CATEGORY_TO_EPISODE に回の slug と同じ名前のキーがあるので、そのまま ai2daysPanel に渡せる
 }
