@@ -31,6 +31,7 @@ import config from '../src/payload.config'
 import { SITE, KURAGE, TRIAL } from './site'
 import { DEMOS, PROTO, demoUrl } from './demos'
 import { kappKitCards } from './kapp-kits'
+import { ai2daysPanel } from './ai2days'
 import { CAPABILITIES } from './capability'
 import { ORG, orgLd, TODAY, TODAY_JA, h, attr, json, items, jaVerdict, styles,
          relatedNews, shell as baseShell, type Project } from './page-shell'
@@ -301,6 +302,7 @@ ${kitCards ? `<section><div class="panel">
 <p>上の候補のうち、当社が実際に立てて手順書・設計テンプレート・docker構成・バックアップまでまとめた導入キットと、同じ用途で当社が作った設置手順つきのオンプレミスの製品です。開発を依頼せず自社で${h(s.name)}から移りたい場合の早道です。</p>
 ${kitCards}
 </div></section>` : ''}
+<section>${ai2daysPanel(`saas-2days-${s.slug}`, s.category, s.name)}</section>
 ${capLinks(s)}
 ${demoBlock(s, oss)}
 

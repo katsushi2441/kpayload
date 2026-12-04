@@ -60,6 +60,7 @@ const combosFor = (key: string) => SOLUTIONS.filter((p) => (p.kind === 'combo' |
 import { SITE, KURAGE, TRIAL, GA } from './site'
 import { DEMOS, PROTO, demoPanel, demoUrl } from './demos'
 import { kappKitPanel, kappKitCards, kappKitNames, KAPP_KITS } from './kapp-kits'
+import { ai2daysPanel } from './ai2days'
 import { relatedProducts, relatedPanel } from './kapp-related'
 
 // 用途（cap）→ /solution/ の業務。用途別・OSSごとのページから、業種×業務のページ（/solution/<業種>/<業務>.html）へつなぐ（2026-11-06）。
@@ -206,6 +207,7 @@ ${x.html}
 ${demoPanel(p.slug, p.name, `ai-system-${p.slug}`)}
 
 ${((kit) => (kit ? `<section><div class="panel kit">${kit}</div></section>` : ''))(kappKitPanel(p.slug, `ai-system-${attr(p.slug)}`, h(p.name)))}
+<section>${ai2daysPanel(`ai-system-2days-${p.slug}`, p.category, p.name)}</section>
 
 <section><div class="panel">
 <h2>進め方は？</h2>
