@@ -89,6 +89,9 @@ export function ai2daysEpisodeFor(category?: string): Ai2daysEpisode | undefined
   return slug ? AI2DAYS_EPISODES.find((e) => e.slug === slug) : undefined
 }
 
+/** 主なシステム（一覧の代表として出す回と、その呼び名）。ユーザー指示 2026-12-06「題材という言葉は使わない・主なシステム」「議事録・補助金検索はそんなに推してない」「BIはBIツール」「営業支援(SFA)・商圏GISを入れたい」 */
+export const AI2DAYS_MAIN: [string, string][] = [['bi', 'BIツール'], ['weborder', '受発注'], ['ocr', 'AI-OCR'], ['line', 'LINE CRM'], ['teleapo', '営業支援（SFA）'], ['shoken', '商圏GIS']]
+
 /**
  * バナー＋（分野に合う回があれば）その回へのボタン＋全回のリンク。
  * ref は #ref= に入れる（例: oss-2days-<slug>）。外側の見た目は各サイトの CSS に頼らない（どのサイトでも崩れないよう style を直書き）。
@@ -99,10 +102,11 @@ export function ai2daysPanel(ref: string, category?: string, topic?: string): st
   const href = ep ? `${BASE}/ai-2days-${ep.slug}#ref=${r}` : `${BASE}/ai-2days#ref=${r}`
   const lead = ep
     ? `${topic ? esc(topic) + 'のような' : ''}${esc(ep.label)}を、御社のデータで。当社の ${esc(ep.product)} のソースコードを土台に、エンジニアが AI に指示を出しながら、1日4時間×2日で目の前でつくります。`
-    : `${topic ? esc(topic) + 'を調べている方へ。' : ''}BIツール・受発注・AI-OCR・顧客管理・LINE CRM など、作るものが決まった${AI2DAYS_EPISODES.length}種類から選び、当社の業務システムのソースコードを土台に、エンジニアと一緒に2日でつくります。`
-  // 回が増えても枠が長くならないよう、チップは合う回＋最初の10回まで（残りは一覧で）
-  const chipEps = [...(ep ? [ep] : []), ...AI2DAYS_EPISODES.filter((e) => e !== ep)].slice(0, 11)
-  const chips = chipEps.map((e) => `<a href="${BASE}/ai-2days-${e.slug}#ref=${r}" style="display:inline-block;margin:0 6px 6px 0;padding:4px 11px;border:1px solid #bfe4de;border-radius:999px;background:#fff;color:#0a5f58;font-size:13px;font-weight:700;text-decoration:none">${esc(e.label)}</a>`).join('')
+    : `${topic ? esc(topic) + 'を調べている方へ。' : ''}主なシステムは、${AI2DAYS_MAIN.map(([, l]) => l).join('・')}など（全${AI2DAYS_EPISODES.length}種類）。当社の業務システムのソースコードを土台に、エンジニアと一緒に2日でつくります。`
+  // チップは合う回＋主なシステム（AI2DAYS_MAIN）だけ（残りは一覧で）
+  const mainEps = AI2DAYS_MAIN.map(([slug, l]) => [AI2DAYS_EPISODES.find((e) => e.slug === slug)!, l] as const)
+  const chipEps: (readonly [Ai2daysEpisode, string])[] = [...(ep ? [[ep, ep.label] as const] : []), ...mainEps.filter(([e]) => e !== ep)]
+  const chips = chipEps.map(([e, l]) => `<a href="${BASE}/ai-2days-${e.slug}#ref=${r}" style="display:inline-block;margin:0 6px 6px 0;padding:4px 11px;border:1px solid #bfe4de;border-radius:999px;background:#fff;color:#0a5f58;font-size:13px;font-weight:700;text-decoration:none">${esc(l)}</a>`).join('')
   return `<section class="ai2days-panel" style="margin:18px 0;padding:14px;border:2px solid #0a8f85;border-radius:14px;background:#f2fbf9;overflow-wrap:anywhere">`
     + `<a href="${href}" style="display:block;border-radius:10px;overflow:hidden;margin:0 0 12px"><picture><source media="(max-width:640px)" srcset="${BASE}/assets/og/ai-2days-banner-sp.png" width="720" height="600"><img src="${BASE}/assets/og/ai-2days-banner.png" alt="AI業務システムを、2日で。エンジニアと一緒に目の前でつくる（2日(8時間)でエンジニアと一緒につくる AI業務システム）" width="1200" height="400" loading="lazy" style="display:block;width:100%;height:auto"></picture></a>`
     + `<p style="margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:.06em;color:#0a8f85">経営者向け・愛知県内</p>`
