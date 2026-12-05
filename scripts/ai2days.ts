@@ -33,6 +33,7 @@ export const AI2DAYS_EPISODES: Ai2daysEpisode[] = [
   { slug: 'architect', label: '要件定義書', product: 'Kurage Architect' },
   { slug: 'mention', label: 'AIO対策', product: 'Kurage AI言及トラッカー' },
   { slug: 'track', label: 'SEO診断', product: 'Kurage Track & GEO & SEO' },
+  { slug: 'survey', label: 'アンケート', product: 'Kurage お客様アンケート' },
 ]
 
 /** 分野（/oss/ のカテゴリ・/saas/ の分類の言葉）→ いちばん近い回。無ければ一覧へ */
@@ -86,6 +87,7 @@ export function ai2daysPanel(ref: string, category?: string, topic?: string): st
 
 /** 記事の題名・タグの語から近い回を選ぶ（ainews/theme/php/ai2days.php の ai2d_pick と同じ規則）。無ければ undefined */
 const TEXT_TO_EPISODE: Array<[RegExp, string]> = [
+  [/アンケート|口コミ|顧客満足|来店|Googleマップ/iu, 'survey'],
   [/SEO|(?<![A-Za-z])GEO(?![A-Za-z])|検索順位|クローラー|構造化データ/iu, 'track'],
   [/AIO|LLMO|GEO|AI検索|生成AI検索|ChatGPT.{0,6}(推薦|勧め|おすすめ)/iu, 'mention'],
   [/要件定義|設計書|仕様書|仕様駆動/iu, 'architect'],
