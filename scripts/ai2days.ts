@@ -27,6 +27,7 @@ export const AI2DAYS_EPISODES: Ai2daysEpisode[] = [
   { slug: 'groupware', label: 'グループウェア', product: 'Kurage Vibe Groupware' },
   { slug: 'fileshare', label: '大容量ファイル送信', product: 'Kurage ファイル共有' },
   { slug: 'reserve', label: '予約システム', product: 'Kurage 予約・受付' },
+  { slug: 'teleapo', label: 'SFA・テレアポ', product: 'Kurage テレアポCRM・SFA' },
 ]
 
 /** 分野（/oss/ のカテゴリ・/saas/ の分類の言葉）→ いちばん近い回。無ければ一覧へ */
@@ -80,6 +81,7 @@ export function ai2daysPanel(ref: string, category?: string, topic?: string): st
 
 /** 記事の題名・タグの語から近い回を選ぶ（ainews/theme/php/ai2days.php の ai2d_pick と同じ規則）。無ければ undefined */
 const TEXT_TO_EPISODE: Array<[RegExp, string]> = [
+  [/テレアポ|架電|(?<![A-Za-z])sfa(?![A-Za-z])|営業リスト|インサイドセールス|コールセンター/iu, 'teleapo'],
   [/予約システム|予約管理|予約受付|ネット予約|予約サイト|ホットペッパー|リザーブ|サロン|クリニック/iu, 'reserve'],
   [/大容量ファイル|ファイル転送|ファイル共有|ギガファイル|firestorage|宅ふぁいる|データ便/iu, 'fileshare'],
   [/グループウェア|サイボウズ|desknet|施設予約|会議室の?予約|稟議|社内ポータル/iu, 'groupware'],
