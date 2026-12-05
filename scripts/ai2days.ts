@@ -36,6 +36,7 @@ export const AI2DAYS_EPISODES: Ai2daysEpisode[] = [
   { slug: 'survey', label: 'アンケート', product: 'Kurage お客様アンケート' },
   { slug: 'kirinuki', label: '切り抜き動画', product: 'Kurage 切り抜き' },
   { slug: 'callai', label: '電話のAI分析', product: 'Kurage 通話AI分析' },
+  { slug: 'adsai', label: 'Google広告の日報', product: 'Kurage 広告AI分析' },
 ]
 
 /** 分野（/oss/ のカテゴリ・/saas/ の分類の言葉）→ いちばん近い回。無ければ一覧へ */
@@ -89,6 +90,7 @@ export function ai2daysPanel(ref: string, category?: string, topic?: string): st
 
 /** 記事の題名・タグの語から近い回を選ぶ（ainews/theme/php/ai2days.php の ai2d_pick と同じ規則）。無ければ undefined */
 const TEXT_TO_EPISODE: Array<[RegExp, string]> = [
+  [/Google広告|広告運用|リスティング/iu, 'adsai'],
   [/電話|通話|コールセンター/iu, 'callai'],
   [/切り抜き|ショート動画|動画編集/iu, 'kirinuki'],
   [/アンケート|口コミ|顧客満足|来店|Googleマップ/iu, 'survey'],
