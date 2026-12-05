@@ -17,6 +17,7 @@ import { fileURLToPath } from 'node:url'
 import { SITE } from './site'
 import { TODAY, h, attr, shell as baseShell } from './page-shell'
 import { loadKappTopics, kappLine } from './kapp-topic-links'
+import { ai2daysNewsBox } from './ai2days'
 import { SIDE_CSS, KPV_SCRIPT, withSide } from './sister-side'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -187,6 +188,7 @@ ${it.themes.length ? `<section class="sc-sec"><h2>分野</h2><div class="sc-meta
 ${same.length ? `<section class="sc-sec"><h2>同じ分野の、ほかの省庁の発表</h2><div class="sc-list">${same.map(itemHtml).join('')}</div></section>` : ''}
 ${devLink(it)}
 ${(() => { const k = kappLine(it.title, 'shocho-kapp', h); return k ? `<section class="sc-sec"><p>${k}</p></section>` : '' })()}
+${(() => { const b = ai2daysNewsBox(`${it.title} ${it.cat || ''}`, 'shocho-2days', 'この発表'); return b ? `<section class="sc-sec">${b}</section>` : '' })()}
 <section class="sc-sec"><p class="note">題名・日付・URLは${h(it.ministry_name)}の新着情報（RSS）から、本文の冒頭と資料の一覧は公式ページから機械的に取り込んでいます。内容は必ず公式ページでご確認ください。国会の議論は <a href="${GIIN}/tracker/#ref=${REF}-n">国会トラッカー</a> と同じデータです。</p></section></div>`
   const ld = [{ '@context': 'https://schema.org', '@type': 'WebPage', name: title, url, description: desc, dateModified: TODAY, about: { '@type': 'GovernmentOrganization', name: it.ministry_name } }]
   const ogi = og({ name: `n-${it.id}`, kind: 'item', kicker: `Kurage 省庁トラッカー｜${it.ministry_name}　${ymd(it.date)}`, title: cut(it.title, 54),

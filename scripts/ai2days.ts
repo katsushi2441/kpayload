@@ -6,6 +6,7 @@
  * バナーは kappstore/scripts/make_2days_banner.py で作る（横長 1200x400・スマホ 720x600）。回を足したら EPISODES とバナーの両方を直す。
  * 計測は #ref=<ref>（?ref= は Google が別URLとして拾うので使わない）。価格は画像の中だけ（見出しの文には書かない）。
  */
+import { execFileSync } from 'node:child_process'
 export type Ai2daysEpisode = { slug: string; label: string; product: string }
 
 export const AI2DAYS_EPISODES: Ai2daysEpisode[] = [
@@ -83,7 +84,8 @@ const BASE = 'https://kappstore.exbridge.jp'
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 export function ai2daysEpisodeFor(category?: string): Ai2daysEpisode | undefined {
-  const slug = category ? CATEGORY_TO_EPISODE[category] : undefined
+  // 分野の語に無くても、回の slug そのもの（goui・chinjo など後から足した回）ならその回（2026-12-06）
+  const slug = category ? (CATEGORY_TO_EPISODE[category] || (AI2DAYS_EPISODES.some((e) => e.slug === category) ? category : undefined)) : undefined
   return slug ? AI2DAYS_EPISODES.find((e) => e.slug === slug) : undefined
 }
 
@@ -174,4 +176,84 @@ export function ai2daysHeroLink(ref: string, category?: string): { href: string;
   return ep
     ? { href: `${BASE}/ai-2days-${ep.slug}#ref=${esc(ref)}`, label: `${ep.label}を2日でつくる` }
     : { href: `${BASE}/ai-2days#ref=${esc(ref)}`, label: 'AI業務システムを2日でつくる' }
+}
+
+/**
+ * 時事のニュース・省庁の発表の1件ごとのページに、話題が合う回を1つだけ案内する（2026-12-06 ユーザー指示
+ * 「時事のニュースから /it-news/ みたいにコンテンツ作って投稿する仕組みがたくさんあるけど、そのニュースに関連するものに
+ * ２日でつくるシリーズのリンクをうまくつなげていれてよ」）。
+ * ニュースの見出しは「受注」「電話」「分析」のような一般の語で上の TEXT_TO_EPISODE に誤って当たるので、
+ * ニュース向けに語を絞った別の表を使う。当たらなければ何も出さない（関係のない回を押し付けない）。
+ */
+const NEWS_TO_EPISODE: Array<[RegExp, string]> = [
+  [/最低賃金|賃上げ|業務改善助成金|ベースアップ/u, 'chingin'],
+  [/取適法|下請法|下請け|価格転嫁|買いたたき|約束手形/u, 'toriteki'],
+  [/インボイス|適格請求書/u, 'torihiki'],
+  [/景品表示法|景表法|不当表示|優良誤認|有利誤認|ステマ|ステルスマーケティング/u, 'adcheck'],
+  [/(?:ホームページ|ウェブサイト|Webサイト|サイト)[^。]{0,8}改ざん|改ざん[^。]{0,8}(?:ホームページ|ウェブサイト|サイト)/u, 'secwatch'],
+  [/脆弱性|不正アクセス|サイバー攻撃|ランサム|情報(?:漏え?い|漏洩|流出)|フィッシング|個人情報[^。]{0,6}流出/u, 'seccheck'],
+  [/建設業許可|建設業法|経営事項審査/u, 'kensetsu'],
+  [/^(?![\s\S]*(?:債入札|国債|債券|利回り|金利|談合))[\s\S]*(?:入札公告|入札参加|一般競争入札|官公需|公共調達|入札情報)/u, 'nyusatsu'],   // 国債の入札・談合事件には付けない
+  [/^(?![\s\S]*(?:ガソリン|燃料|電気・ガス|電気代|ガス代|灯油|消費税))[\s\S]*(?:補助金|Jグランツ|jGrants)/u, 'hojokin'],   // ガソリン・電気ガスの補助金には付けない
+  [/重要事項説明|宅建業|ハザードマップ/u, 'jusetsu'],
+  [/用途地域|建ぺい率|容積率|都市計画法|都市計画税|都市計画道路/u, 'toshi'],
+  [/保育士|保育園|保育所|待機児童|こども園/u, 'hoikuen'],
+  [/要介護|介護認定|介護保険|ケアマネ|介護報酬/u, 'kaigo'],
+  [/相続登記|相続放棄|死亡届|遺族年金|終活|おひとりさま/u, 'aftercare'],
+  [/NISA|ニーサ|つみたて投資枠|成長投資枠|iDeCo|イデコ/u, 'nisa'],
+  [/就労継続支援|就労移行支援|障害者雇用|障害福祉/u, 'shuro'],
+  [/防災|避難(?:指示|情報|所)|線状降水帯|キキクル|大雨(?:警報|特別警報)|土砂災害|津波警報|南海トラフ/u, 'bousai'],
+  [/パブリックコメント|パブコメ|住民投票|合意形成/u, 'goui'],
+  [/陳情|後援会|議員事務所/u, 'chinjo'],
+  [/カスハラ|カスタマーハラスメント|ストレスチェック|年収の壁|106万円|130万円|適用拡大|法改正|改正法(?:が|の)?(?:成立|施行)|義務化/u, 'seido'],
+  [/残業|長時間労働|労働時間|勤務間インターバル|過労死/u, 'kintai'],
+  [/個人情報保護法|プライバシーマーク|(?<![A-Za-z])(?:ISMS|HACCP)(?![A-Za-z])/u, 'hourei'],
+  [/AI検索|(?<![A-Za-z])(?:AIO|LLMO)(?![A-Za-z])|AIによる検索|AIモード/u, 'mention'],
+  [/Google広告|リスティング広告|ネット広告|運用型広告/u, 'adsai'],
+  [/コールセンター|電話応対|問い合わせ窓口/u, 'callai'],
+  [/ネット通販|ネットショップ|EC市場|越境EC|EC事業/u, 'vibecart'],
+  [/出店|商圏|閉店ラッシュ/u, 'shoken'],
+  [/(?<![A-Za-z])OCR(?![A-Za-z])|ＯＣＲ|紙の書類|ファクス|(?<![A-Za-z])FAX(?![A-Za-z])/u, 'ocr'],
+  [/AI議事録|ＡＩ議事録|議事録(?:の)?(?:作成|自動)|文字起こし/u, 'aimom'],   // 省庁の「会議の議事録を掲載」には付けない
+  [/切り抜き|ショート動画/u, 'kirinuki'],
+  [/人手不足|属人化|引き継ぎ|後継者/u, 'hrpost'],
+  [/生成AI|生成ＡＩ|ChatGPT|チャットGPT|AIエージェント|ＡＩエージェント|チャットボット/u, 'chatbot'],
+]
+
+/** 回の正式な短い名前（kappstore の回の定義 'short'。例「賃上げ助成金と最低賃金の計算」）。読めなければ label */
+let shortNames: Record<string, string> | null = null
+function epShort(ep: Ai2daysEpisode): string {
+  if (!shortNames) {
+    shortNames = {}
+    try {
+      const out = execFileSync('/usr/bin/php', ['-r', 'foreach ((require "/home/kojima/work/kappstore/public/kapp_2days_episodes.php") as $k => $x) { $o[$k] = $x["short"]; } echo json_encode($o);'], { encoding: 'utf8', timeout: 20000 })
+      shortNames = JSON.parse(out)
+    } catch { /* 読めなければ label のまま */ }
+  }
+  return (shortNames && shortNames[ep.slug]) || ep.label
+}
+
+/** ニュースの見出しなどから、合う回（無ければ undefined） */
+export function ai2daysForNews(text: string): Ai2daysEpisode | undefined {
+  const hit = NEWS_TO_EPISODE.find(([re]) => re.test(text))
+  return hit ? AI2DAYS_EPISODES.find((e) => e.slug === hit[1]) : undefined
+}
+
+/** 合う回があれば小さな案内の枠（HTML）。lead は「このニュース」「この発表」など。当たらなければ '' */
+export function ai2daysNewsBox(text: string, ref: string, lead = 'このニュース'): string {
+  const ep = ai2daysForNews(text)
+  if (!ep) return ''
+  const r = esc(ref)
+  const no = AI2DAYS_EPISODES.indexOf(ep) + 1
+  const href = `${BASE}/ai-2days-${ep.slug}#ref=${r}-${ep.slug}`
+  return `<aside class="ai2days-news" style="margin:18px 0;padding:13px 15px;border:2px solid #0a8f85;border-radius:12px;background:#f2fbf9;overflow-wrap:anywhere">`
+    + `<p style="margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:.04em;color:#0a8f85">${esc(lead)}に関係する仕事を、自社の仕組みにするなら</p>`
+    + `<p style="margin:0 0 6px;font-size:17px;font-weight:800;line-height:1.5"><a href="${href}" style="color:#0a5f58">${esc(epShort(ep))}を、エンジニアと一緒に2日でつくる（第${no}弾）</a></p>`
+    + `<p style="margin:0;font-size:14px;line-height:1.75">当社の ${esc(ep.product)} のソースコードを土台に、1日4時間×2日で御社のデータと業務に合わせます。ソースコードは御社に残ります。経営者向け・愛知県内。`
+    + `<a href="${BASE}/ai-2days#ref=${r}" style="margin-left:4px;color:#0a8f85;font-weight:700">ほかの${AI2DAYS_EPISODES.length - 1}種類 →</a></p></aside>`
+}
+
+/** PHP 側（kappstore の /news）で同じ表を使うための書き出し（[正規表現, slug, 回の番号, 短い名前]）。scripts/export-ai2days-news-rules.ts から呼ぶ */
+export function ai2daysNewsRulesForPhp(): Array<[string, string, number, string]> {
+  return NEWS_TO_EPISODE.map(([re, slug]) => { const ep = AI2DAYS_EPISODES.find((e) => e.slug === slug)!; return [re.source, slug, AI2DAYS_EPISODES.indexOf(ep) + 1, epShort(ep)] })
 }

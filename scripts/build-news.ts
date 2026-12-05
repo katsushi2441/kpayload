@@ -21,6 +21,7 @@ import path from 'node:path'
 import { SITE, KURAGE } from './site'
 import { h, attr, fitLength, shell as baseShell, json, hashRefUrl } from './page-shell'
 import { loadKappTopics, kappLine } from './kapp-topic-links'
+import { ai2daysNewsBox } from './ai2days'
 
 type Item = { day: string; time: string; source: string; post: string; newsUrl?: string; headline: string; card: string; kind: string
   cardTitle: string; cardImage: string; tracker: string; trackerName: string; lead?: string
@@ -293,6 +294,7 @@ ${x.tracker ? `<p class="nc-note">国会の記録のURL：${h(x.tracker.replace(
 ${flowLine(x, 'exbridge-news-item')}
 ${devLink(x)}
 ${(() => { const k = kappLine(x.headline, 'news-kapp', h); return k ? `<p class="nc-note">${k}</p>` : '' })()}
+${ai2daysNewsBox(`${x.headline} ${x.trackerName || ''}`, 'news-2days', 'このニュース')}
 <div class="nc-btns" style="max-width:420px;margin-top:10px"><button type="button" class="nc-cp" data-copy="${attr(shareText(x))}">投稿文をコピー</button><a class="nc-x" href="${attr('https://x.com/intent/post?' + new URLSearchParams({ text: shareText(x) }).toString())}" target="_blank" rel="noopener">Xに投稿</a></div>
 </section>
 ${same.length ? `<section class="nc-box" id="same"><h2>同じテーマのほかのニュース</h2><ul>${same.map((y) => `<li><a href="${attr(itemUrl(y))}">${h(y.headline)}</a>（${h(y.source)}・${h(dayJa(y.day))}）</li>`).join('')}</ul></section>` : ''}
