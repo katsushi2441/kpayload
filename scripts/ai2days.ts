@@ -30,6 +30,7 @@ export const AI2DAYS_EPISODES: Ai2daysEpisode[] = [
   { slug: 'teleapo', label: 'SFA・テレアポ', product: 'Kurage テレアポCRM・SFA' },
   { slug: 'dealdesk', label: '案件管理', product: 'Kurage Deal Desk' },
   { slug: 'hrpost', label: '引き継ぎ書', product: 'Kurage HR Post' },
+  { slug: 'architect', label: '要件定義書', product: 'Kurage Architect' },
 ]
 
 /** 分野（/oss/ のカテゴリ・/saas/ の分類の言葉）→ いちばん近い回。無ければ一覧へ */
@@ -83,6 +84,7 @@ export function ai2daysPanel(ref: string, category?: string, topic?: string): st
 
 /** 記事の題名・タグの語から近い回を選ぶ（ainews/theme/php/ai2days.php の ai2d_pick と同じ規則）。無ければ undefined */
 const TEXT_TO_EPISODE: Array<[RegExp, string]> = [
+  [/要件定義|設計書|仕様書|仕様駆動/iu, 'architect'],
   [/引き継ぎ|引継ぎ|属人化|職務|後任|欠員/iu, 'hrpost'],
   [/案件管理|商談管理|商談の記録|パイプライン|営業日報/iu, 'dealdesk'],
   [/テレアポ|架電|(?<![A-Za-z])sfa(?![A-Za-z])|営業リスト|インサイドセールス|コールセンター/iu, 'teleapo'],
