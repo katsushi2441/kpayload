@@ -651,6 +651,16 @@ function postHtml(p: Post, idx: number): string {
       { '@type': 'ListItem', position: p.src === 'articles' ? 4 : 3, name: p.title, item: url },
     ],
   }]
+  // 本文に動画（<video src="….mp4" poster="…">）があれば VideoObject も出す（動画検索。2日シリーズの PV など・2026-12-06）
+  {
+    const vm = p.html.match(/<video\b[^>]*\bsrc="(https:\/\/[^"]+\.mp4)"[^>]*>/)
+    const pm = vm ? vm[0].match(/\bposter="(https:\/\/[^"]+)"/) : null
+    if (vm && pm && p.date) {
+      (ld as any[]).push({ '@context': 'https://schema.org', '@type': 'VideoObject', name: p.title, description: desc,
+        thumbnailUrl: pm[1], contentUrl: vm[1], uploadDate: `${p.date}T09:00:00+09:00`, inLanguage: 'ja',
+        publisher: { '@id': `${SITE}/#organization` } })
+    }
+  }
   // 「## よくある質問」の下に「### 質問」と答えの段落が並ぶ記事は FAQPage も出す（AEO。2026-10-02）。
   // 見えている本文から組むので、構造化データと本文がずれない
   {
