@@ -54,6 +54,7 @@ export const AI2DAYS_EPISODES: Ai2daysEpisode[] = [
   { slug: 'toshi', label: '用途地域', product: 'Kurage 都市計画ナビ' },
   { slug: 'bousai', label: '防災', product: 'Kurage 防災AIチャット' },
   { slug: 'aftercare', label: '死亡後の手続き', product: 'Kurage AfterCare Navi' },
+  { slug: 'kaigo', label: '要介護認定', product: 'Kurage 要介護認定ナビ' },
 ]
 
 /** 分野（/oss/ のカテゴリ・/saas/ の分類の言葉）→ いちばん近い回。無ければ一覧へ */
@@ -107,6 +108,7 @@ export function ai2daysPanel(ref: string, category?: string, topic?: string): st
 
 /** 記事の題名・タグの語から近い回を選ぶ（ainews/theme/php/ai2days.php の ai2d_pick と同じ規則）。無ければ undefined */
 const TEXT_TO_EPISODE: Array<[RegExp, string]> = [
+  [/要介護認定|認定調査|ケアマネ|居宅介護支援/iu, 'kaigo'],
   [/亡くなった後|死亡後の手続き|葬儀社|相続登記|相続放棄/iu, 'aftercare'],
   [/防災|避難情報|警戒レベル|キキクル/iu, 'bousai'],
   [/用途地域|都市計画|建ぺい率|容積率/iu, 'toshi'],
