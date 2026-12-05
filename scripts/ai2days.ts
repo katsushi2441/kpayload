@@ -49,6 +49,7 @@ export const AI2DAYS_EPISODES: Ai2daysEpisode[] = [
   { slug: 'hourei', label: '法令チェック', product: 'Kurage 法令チェックシートAI' },
   { slug: 'adcheck', label: '広告表現', product: 'Kurage 広告表現チェック' },
   { slug: 'shinsei', label: '申請書', product: 'Kurage 申請書記入アシスト' },
+  { slug: 'hoikuen', label: '保育園', product: 'Kurage 勤怠 保育園版' },
 ]
 
 /** 分野（/oss/ のカテゴリ・/saas/ の分類の言葉）→ いちばん近い回。無ければ一覧へ */
@@ -102,6 +103,7 @@ export function ai2daysPanel(ref: string, category?: string, topic?: string): st
 
 /** 記事の題名・タグの語から近い回を選ぶ（ainews/theme/php/ai2days.php の ai2d_pick と同じ規則）。無ければ undefined */
 const TEXT_TO_EPISODE: Array<[RegExp, string]> = [
+  [/保育士|保育園|保育所|配置基準|こども園/iu, 'hoikuen'],
   [/申請書|書類の記入|記入例/iu, 'shinsei'],
   [/広告表現|景品表示法|景表法|不当表示|優良誤認|有利誤認/iu, 'adcheck'],
   [/法令チェック|法令の洗い出し|プライバシーマーク|(?<![A-Za-z])(?:ISMS|HACCP)(?![A-Za-z])/iu, 'hourei'],
