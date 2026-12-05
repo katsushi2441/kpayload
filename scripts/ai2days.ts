@@ -24,6 +24,7 @@ export const AI2DAYS_EPISODES: Ai2daysEpisode[] = [
   { slug: 'vibecart', label: 'ECサイト構築', product: 'Kurage Vibe-Cart' },
   { slug: 'dbagent', label: '会員管理・台帳', product: 'Kurage DB Agent' },
   { slug: 'shoken', label: '商圏分析', product: 'Kurage 商圏分析' },
+  { slug: 'groupware', label: 'グループウェア', product: 'Kurage Vibe Groupware' },
 ]
 
 /** 分野（/oss/ のカテゴリ・/saas/ の分類の言葉）→ いちばん近い回。無ければ一覧へ */
@@ -31,7 +32,7 @@ const CATEGORY_TO_EPISODE: Record<string, string> = {
   analytics: 'bi', finance: 'bi', accounting: 'bi', database: 'bi', bi: 'bi',
   inventory: 'weborder', commerce: 'weborder', pos: 'weborder', lowcode: 'weborder', ec: 'weborder',
   dms: 'ocr', office: 'ocr', ocr: 'ocr',
-  project: 'mail', notes: 'mail', groupware: 'mail', mail: 'mail',
+  project: 'mail', notes: 'mail', groupware: 'groupware', mail: 'mail',
   meeting: 'aimom',
   knowledge: 'chatbot', support: 'chatbot', helpdesk: 'chatbot', chat: 'chatbot',
   hr: 'kintai', kintai: 'kintai',
@@ -77,6 +78,7 @@ export function ai2daysPanel(ref: string, category?: string, topic?: string): st
 
 /** 記事の題名・タグの語から近い回を選ぶ（ainews/theme/php/ai2days.php の ai2d_pick と同じ規則）。無ければ undefined */
 const TEXT_TO_EPISODE: Array<[RegExp, string]> = [
+  [/グループウェア|サイボウズ|desknet|施設予約|会議室の?予約|稟議|社内ポータル/iu, 'groupware'],
   [/商圏|出店|立地|エリアマーケティング|候補地/iu, 'shoken'],
   [/会員管理|顧客台帳|台帳管理|顧客名簿|phpmyadmin|adminer/iu, 'dbagent'],
   [/ecサイト|ネットショップ|通販サイト|ショッピングカート|shopify|(?<![A-Za-z])base(?![A-Za-z])|カラーミー|おちゃのこ/iu, 'vibecart'],
