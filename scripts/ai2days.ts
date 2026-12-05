@@ -19,6 +19,11 @@ export const AI2DAYS_EPISODES: Ai2daysEpisode[] = [
   { slug: 'crm', label: '顧客管理システム', product: 'Kurage CRM Agent' },
   { slug: 'mail', label: 'AIタスク管理（メール）', product: 'Kurage AI Mail' },
   { slug: 'line', label: 'LINE CRM', product: 'Kurage LINE CRM' },
+  { slug: 'pricebook', label: '価格管理・掛け率の点検', product: 'Kurage Price Book' },
+  { slug: 'memo', label: '共有メモ', product: 'Kurage Memo' },
+  { slug: 'vibecart', label: 'ECサイト構築', product: 'Kurage Vibe-Cart' },
+  { slug: 'dbagent', label: '会員管理・台帳', product: 'Kurage DB Agent' },
+  { slug: 'shoken', label: '商圏分析', product: 'Kurage 商圏分析' },
 ]
 
 /** 分野（/oss/ のカテゴリ・/saas/ の分類の言葉）→ いちばん近い回。無ければ一覧へ */
@@ -31,6 +36,7 @@ const CATEGORY_TO_EPISODE: Record<string, string> = {
   knowledge: 'chatbot', support: 'chatbot', helpdesk: 'chatbot', chat: 'chatbot',
   hr: 'kintai', kintai: 'kintai',
   crm: 'crm', sales: 'crm',
+  pricing: 'pricebook', price: 'pricebook', pricebook: 'pricebook',
   marketing: 'line', booking: 'line', forum: 'line', survey: 'line', line: 'line',
   aimom: 'aimom', chatbot: 'chatbot', weborder: 'weborder', orderdesk: 'orderdesk',
   esign: 'orderdesk', quote: 'orderdesk', contract: 'orderdesk', construction: 'orderdesk',
@@ -56,24 +62,31 @@ export function ai2daysPanel(ref: string, category?: string, topic?: string): st
   const href = ep ? `${BASE}/ai-2days-${ep.slug}#ref=${r}` : `${BASE}/ai-2days#ref=${r}`
   const lead = ep
     ? `${topic ? esc(topic) + 'のような' : ''}${esc(ep.label)}を、御社のデータで。当社の ${esc(ep.product)} のソースコードを土台に、エンジニアが AI に指示を出しながら、1日4時間×2日で目の前でつくります。`
-    : `${topic ? esc(topic) + 'を調べている方へ。' : ''}BIツール・受発注・AI-OCR・顧客管理・LINE CRM など、作るものが決まった10種類から選び、当社の業務システムのソースコードを土台に、エンジニアと一緒に2日でつくります。`
-  const chips = AI2DAYS_EPISODES.map((e) => `<a href="${BASE}/ai-2days-${e.slug}#ref=${r}" style="display:inline-block;margin:0 6px 6px 0;padding:4px 11px;border:1px solid #bfe4de;border-radius:999px;background:#fff;color:#0a5f58;font-size:13px;font-weight:700;text-decoration:none">${esc(e.label)}</a>`).join('')
+    : `${topic ? esc(topic) + 'を調べている方へ。' : ''}BIツール・受発注・AI-OCR・顧客管理・LINE CRM など、作るものが決まった${AI2DAYS_EPISODES.length}種類から選び、当社の業務システムのソースコードを土台に、エンジニアと一緒に2日でつくります。`
+  // 回が増えても枠が長くならないよう、チップは合う回＋最初の10回まで（残りは一覧で）
+  const chipEps = [...(ep ? [ep] : []), ...AI2DAYS_EPISODES.filter((e) => e !== ep)].slice(0, 11)
+  const chips = chipEps.map((e) => `<a href="${BASE}/ai-2days-${e.slug}#ref=${r}" style="display:inline-block;margin:0 6px 6px 0;padding:4px 11px;border:1px solid #bfe4de;border-radius:999px;background:#fff;color:#0a5f58;font-size:13px;font-weight:700;text-decoration:none">${esc(e.label)}</a>`).join('')
   return `<section class="ai2days-panel" style="margin:18px 0;padding:14px;border:2px solid #0a8f85;border-radius:14px;background:#f2fbf9;overflow-wrap:anywhere">`
     + `<a href="${href}" style="display:block;border-radius:10px;overflow:hidden;margin:0 0 12px"><picture><source media="(max-width:640px)" srcset="${BASE}/assets/og/ai-2days-banner-sp.png" width="720" height="600"><img src="${BASE}/assets/og/ai-2days-banner.png" alt="AI業務システムを、2日で。エンジニアと一緒に目の前でつくる（2日(8時間)でエンジニアと一緒につくる AI業務システム）" width="1200" height="400" loading="lazy" style="display:block;width:100%;height:auto"></picture></a>`
     + `<p style="margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:.06em;color:#0a8f85">経営者向け・愛知県内</p>`
     + `<h2 style="margin:0 0 8px;font-size:20px;line-height:1.5">${ep ? `${esc(ep.label)}を、エンジニアと一緒に2日でつくる` : '2日(8時間)でエンジニアと一緒につくる AI業務システム'}</h2>`
     + `<p style="margin:0 0 12px;line-height:1.8">${lead}ソースコードは御社に残ります。</p>`
-    + `<p style="margin:0 0 12px"><a href="${href}" style="display:inline-block;padding:10px 16px;border-radius:10px;background:#0a8f85;color:#fff;font-weight:800;text-decoration:none">${ep ? `${esc(ep.label)}を2日でつくる（第${AI2DAYS_EPISODES.indexOf(ep) + 1}弾）` : '10種類の一覧を見る'}</a>${ep ? ` <a href="${BASE}/ai-2days#ref=${r}" style="display:inline-block;margin-left:6px;padding:8px 14px;border:2px solid #0a8f85;border-radius:10px;color:#0a8f85;background:#fff;font-weight:800;text-decoration:none">10種類の一覧</a>` : ''}</p>`
-    + `<div>${chips}</div></section>`
+    + `<p style="margin:0 0 12px"><a href="${href}" style="display:inline-block;padding:10px 16px;border-radius:10px;background:#0a8f85;color:#fff;font-weight:800;text-decoration:none">${ep ? `${esc(ep.label)}を2日でつくる（第${AI2DAYS_EPISODES.indexOf(ep) + 1}弾）` : `${AI2DAYS_EPISODES.length}種類の一覧を見る`}</a>${ep ? ` <a href="${BASE}/ai-2days#ref=${r}" style="display:inline-block;margin-left:6px;padding:8px 14px;border:2px solid #0a8f85;border-radius:10px;color:#0a8f85;background:#fff;font-weight:800;text-decoration:none">${AI2DAYS_EPISODES.length}種類の一覧</a>` : ''}</p>`
+    + `<div>${chips}${AI2DAYS_EPISODES.length > chipEps.length ? `<a href="${BASE}/ai-2days#ref=${r}" style="display:inline-block;margin:0 6px 6px 0;padding:4px 11px;color:#0a5f58;font-size:13px;font-weight:700">ほか${AI2DAYS_EPISODES.length - chipEps.length}種類 →</a>` : ''}</div></section>`
 }
 
 /** 記事の題名・タグの語から近い回を選ぶ（ainews/theme/php/ai2days.php の ai2d_pick と同じ規則）。無ければ undefined */
 const TEXT_TO_EPISODE: Array<[RegExp, string]> = [
+  [/商圏|出店|立地|エリアマーケティング|候補地/iu, 'shoken'],
+  [/会員管理|顧客台帳|台帳管理|顧客名簿|phpmyadmin|adminer/iu, 'dbagent'],
+  [/ecサイト|ネットショップ|通販サイト|ショッピングカート|shopify|(?<![A-Za-z])base(?![A-Za-z])|カラーミー|おちゃのこ/iu, 'vibecart'],
+  [/共有メモ|メモアプリ|社内メモ|simplenote|evernote|付箋/iu, 'memo'],
   [/(?<![A-Za-z])line(?![A-Za-z])|ライン公式|LINE公式/iu, 'line'],
   [/議事録|文字起こし|会議の録音|whisper/iu, 'aimom'],
   [/(?<![A-Za-z])ocr(?![A-Za-z])|手書き|帳票|請求書の読み取り|fax/iu, 'ocr'],
   [/勤怠|打刻|タイムカード|シフト/iu, 'kintai'],
   [/チャットボット|chatbot|(?<![A-Za-z])rag(?![A-Za-z])|社内問い?合わせ|ヘルプデスク/iu, 'chatbot'],
+  [/価格表|掛け?率|値付け|価格改定|売価/iu, 'pricebook'],
   [/見積|案件管理|受注残/iu, 'orderdesk'],
   [/受発注|発注|受注|在庫|(?<![A-Za-z])ec(?![A-Za-z])|ネットショップ|shopify|(?<![A-Za-z])erp(?![A-Za-z])|基幹/iu, 'weborder'],
   [/(?<![A-Za-z])crm(?![A-Za-z])|顧客管理|salesforce|hubspot|(?<![A-Za-z])sfa(?![A-Za-z])|営業/iu, 'crm'],
