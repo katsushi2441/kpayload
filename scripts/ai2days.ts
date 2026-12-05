@@ -60,6 +60,7 @@ export const AI2DAYS_EPISODES: Ai2daysEpisode[] = [
   { slug: 'shuro', label: '就労支援', product: 'Kurage 就労継続支援ナビ' },
   { slug: 'chinjo', label: '議員事務所', product: 'Kurage 陳情・名簿' },
   { slug: 'goui', label: '合意形成', product: 'Kurage 合意形成AI（合意点マップ）' },
+  { slug: 'leantime', label: 'Leantime（プロジェクト管理）', product: 'Leantime' },
 ]
 
 /** 分野（/oss/ のカテゴリ・/saas/ の分類の言葉）→ いちばん近い回。無ければ一覧へ */
@@ -118,6 +119,7 @@ export function ai2daysPanel(ref: string, category?: string, topic?: string): st
 
 /** 記事の題名・タグの語から近い回を選ぶ（ainews/theme/php/ai2days.php の ai2d_pick と同じ規則）。無ければ undefined */
 const TEXT_TO_EPISODE: Array<[RegExp, string]> = [
+  [/(?<![A-Za-z])leantime(?![A-Za-z])|プロジェクト管理|工程表|ガントチャート/iu, 'leantime'],
   [/合意形成|合意点|意見募集|パブリックコメント/iu, 'goui'],
   [/後援会|陳情|議員事務所|支持者名簿/iu, 'chinjo'],
   [/就労継続支援|就労移行|就労定着|障害福祉/iu, 'shuro'],
