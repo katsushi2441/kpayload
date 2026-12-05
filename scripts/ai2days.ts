@@ -51,6 +51,7 @@ export const AI2DAYS_EPISODES: Ai2daysEpisode[] = [
   { slug: 'shinsei', label: '申請書', product: 'Kurage 申請書記入アシスト' },
   { slug: 'hoikuen', label: '保育園', product: 'Kurage 勤怠 保育園版' },
   { slug: 'jusetsu', label: '重説', product: 'Kurage 重説 災害項目チェック' },
+  { slug: 'toshi', label: '用途地域', product: 'Kurage 都市計画ナビ' },
 ]
 
 /** 分野（/oss/ のカテゴリ・/saas/ の分類の言葉）→ いちばん近い回。無ければ一覧へ */
@@ -104,6 +105,7 @@ export function ai2daysPanel(ref: string, category?: string, topic?: string): st
 
 /** 記事の題名・タグの語から近い回を選ぶ（ainews/theme/php/ai2days.php の ai2d_pick と同じ規則）。無ければ undefined */
 const TEXT_TO_EPISODE: Array<[RegExp, string]> = [
+  [/用途地域|都市計画|建ぺい率|容積率/iu, 'toshi'],
   [/重要事項説明|重説|宅建業/iu, 'jusetsu'],
   [/保育士|保育園|保育所|配置基準|こども園/iu, 'hoikuen'],
   [/申請書|書類の記入|記入例/iu, 'shinsei'],
