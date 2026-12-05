@@ -46,6 +46,7 @@ export const AI2DAYS_EPISODES: Ai2daysEpisode[] = [
   { slug: 'hojokin', label: '補助金', product: 'Kurage 補助金ナビ' },
   { slug: 'nyusatsu', label: '入札情報', product: 'Kurage 入札情報ナビ' },
   { slug: 'kensetsu', label: '建設業許可', product: 'Kurage 建設業許可 期限管理' },
+  { slug: 'hourei', label: '法令チェック', product: 'Kurage 法令チェックシートAI' },
 ]
 
 /** 分野（/oss/ のカテゴリ・/saas/ の分類の言葉）→ いちばん近い回。無ければ一覧へ */
@@ -99,6 +100,7 @@ export function ai2daysPanel(ref: string, category?: string, topic?: string): st
 
 /** 記事の題名・タグの語から近い回を選ぶ（ainews/theme/php/ai2days.php の ai2d_pick と同じ規則）。無ければ undefined */
 const TEXT_TO_EPISODE: Array<[RegExp, string]> = [
+  [/法令チェック|法令の洗い出し|プライバシーマーク|(?<![A-Za-z])(?:ISMS|HACCP)(?![A-Za-z])/iu, 'hourei'],
   [/建設業許可|決算変更届|建設業法|経営事項審査/iu, 'kensetsu'],
   [/入札|官公需|公共調達|発注機関/iu, 'nyusatsu'],
   [/補助金|Jグランツ|jGrants/iu, 'hojokin'],
