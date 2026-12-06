@@ -61,6 +61,7 @@ export const AI2DAYS_EPISODES: Ai2daysEpisode[] = [
   { slug: 'chinjo', label: '議員事務所', product: 'Kurage 陳情・名簿' },
   { slug: 'goui', label: '合意形成', product: 'Kurage 合意形成AI（合意点マップ）' },
   { slug: 'leantime', label: 'Leantime（プロジェクト管理）', product: 'Leantime' },
+  { slug: 'zammad', label: 'Zammad（問い合わせ管理）', product: 'Zammad' },
 ]
 
 /** 分野（/oss/ のカテゴリ・/saas/ の分類の言葉）→ いちばん近い回。無ければ一覧へ */
@@ -98,7 +99,8 @@ export const AI2DAYS_MAIN: [string, string][] = [['bi', 'BIツール'], ['webord
  * ref は #ref= に入れる（例: oss-2days-<slug>）。外側の見た目は各サイトの CSS に頼らない（どのサイトでも崩れないよう style を直書き）。
  */
 export function ai2daysPanel(ref: string, category?: string, topic?: string): string {
-  const ep = ai2daysEpisodeFor(category)
+  // OSS の名前が回の slug と同じ（第51弾 leantime など OSS をカスタマイズする回）なら、分野より先にその回（2026-12-06）
+  const ep = AI2DAYS_EPISODES.find((e) => topic && e.slug === topic.toLowerCase()) || ai2daysEpisodeFor(category)
   const r = esc(ref)
   const href = ep ? `${BASE}/ai-2days-${ep.slug}#ref=${r}` : `${BASE}/ai-2days#ref=${r}`
   const lead = ep
@@ -119,6 +121,7 @@ export function ai2daysPanel(ref: string, category?: string, topic?: string): st
 
 /** 記事の題名・タグの語から近い回を選ぶ（ainews/theme/php/ai2days.php の ai2d_pick と同じ規則）。無ければ undefined */
 const TEXT_TO_EPISODE: Array<[RegExp, string]> = [
+  [/(?<![A-Za-z])zammad(?![A-Za-z])|問い合わせ管理|ヘルプデスク/iu, 'zammad'],
   [/(?<![A-Za-z])leantime(?![A-Za-z])|プロジェクト管理|工程表|ガントチャート/iu, 'leantime'],
   [/合意形成|合意点|意見募集|パブリックコメント/iu, 'goui'],
   [/後援会|陳情|議員事務所|支持者名簿/iu, 'chinjo'],
