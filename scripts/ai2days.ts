@@ -87,6 +87,9 @@ export const AI2DAYS_EPISODES: Ai2daysEpisode[] = [
   { slug: 'kouchou-ai', label: '広聴AI（意見の分析）', product: '広聴AI' },
   { slug: 'paperless-ngx', label: 'paperless-ngx（書類の保管・検索）', product: 'paperless-ngx' },
   { slug: 'espocrm', label: 'EspoCRM（営業・テレアポの顧客管理）', product: 'EspoCRM' },
+  { slug: 'libredesk', label: 'LibreDesk（問い合わせ窓口）', product: 'LibreDesk' },
+  { slug: 'decap', label: 'Decap CMS（サイトの更新画面）', product: 'Decap CMS' },
+  { slug: 'ocrmypdf', label: 'OCRmyPDF（検索できるPDF）', product: 'OCRmyPDF' },
 ]
 
 /** 分野（/oss/ のカテゴリ・/saas/ の分類の言葉）→ いちばん近い回。無ければ一覧へ */
@@ -146,6 +149,9 @@ export function ai2daysPanel(ref: string, category?: string, topic?: string): st
 
 /** 記事の題名・タグの語から近い回を選ぶ（ainews/theme/php/ai2days.php の ai2d_pick と同じ規則）。無ければ undefined */
 const TEXT_TO_EPISODE: Array<[RegExp, string]> = [
+  [/(?<![A-Za-z])ocrmypdf(?![A-Za-z])/iu, 'ocrmypdf'],
+  [/(?<![A-Za-z])decap(?![A-Za-z])/iu, 'decap'],
+  [/(?<![A-Za-z])libredesk(?![A-Za-z])/iu, 'libredesk'],
   [/(?<![A-Za-z])espocrm(?![A-Za-z])|(?<![A-Za-z])espo(?![A-Za-z])/iu, 'espocrm'],
   [/(?<![A-Za-z])paperless(?![A-Za-z])/iu, 'paperless-ngx'],
   [/広聴AI|(?<![A-Za-z])kouchou(?![A-Za-z])/iu, 'kouchou-ai'],
