@@ -136,6 +136,8 @@ type Post = {
   description: string
   headKeyword: string
   topics: string[]
+  /** 経営者向けの拾い出し（frontmatter の pickup: [AI経営, …]）。一覧の検索欄の下のタグで絞り込む */
+  pickup: string[]
   html: string           // 本文
   chars: number
 }
@@ -220,6 +222,7 @@ async function load(dir: 'articles' | 'blog'): Promise<Post[]> {
       description: fmGet(fm, 'description'),
       headKeyword: fmGet(fm, 'head_keyword'),
       topics: fmList(fm, 'topics'),
+      pickup: fmList(fm, 'pickup'),
       html,
       chars: md.replace(/\s/g, '').length,
     })
@@ -758,11 +761,44 @@ ${ctaBlock}
 // 検索の JavaScript は scripts/vibeblog-search.js に普通に書く（テンプレート文字列に入れるとバックスラッシュが消えて正規表現が壊れた）
 const SEARCH_JS = await fs.readFile(path.join(root, 'scripts', 'vibeblog-search.js'), 'utf8')
 const SEARCH_JS_VER = (await import('node:crypto')).createHash('sha1').update(SEARCH_JS).digest('hex').slice(0, 8)
+/**
+ * 経営者が読む記事のタグ（2026-12-07 ユーザー指示「経営者が読むべき記事をタグですぐ検索できるように。
+ * タグをクリックしたら OGP 画像とともに記事の一覧が出るように」）。
+ * 記事の frontmatter に pickup: [AI経営, AIシステム基盤・AI導入] のように書くと、そのタグに入る。
+ * タグの並びは PICKUP_ORDER。ここに無い名前を書いた記事があれば、後ろに足して出す。
+ * 押したときの一覧は search.js が search-index.json（m＝タグ・i＝トップ画像）から作る。URL は #tag=。
+ */
+const PICKUP_ORDER = ['AI経営', 'AIシステム基盤・AI導入', 'システム開発の費用', 'AI-IT顧問', '業務システムの事例', 'バイブコーディング']
+function pickupChips(): string {
+  const cnt = new Map<string, number>()
+  for (const p of posts) for (const t of p.pickup) cnt.set(t, (cnt.get(t) || 0) + 1)
+  const names = [...PICKUP_ORDER.filter((t) => cnt.has(t)), ...[...cnt.keys()].filter((t) => !PICKUP_ORDER.includes(t))]
+  if (!names.length) return ''
+  const all = posts.filter((p) => p.pickup.length).length
+  return `<div class="vb-pick" id="vbpick"><span class="vb-pick-l">経営者が読む記事</span>` +
+    `<a class="vb-chip" href="#tag=${encodeURIComponent('すべて')}" data-tag="すべて">すべて<b>${all}</b></a>` +
+    names.map((t) => `<a class="vb-chip" href="#tag=${encodeURIComponent(t)}" data-tag="${attr(t)}">${h(t)}<b>${cnt.get(t)}</b></a>`).join('') + `</div>`
+}
 function searchUi(): string {
   return `<style>
 .vb-search{margin:14px 0 6px;scroll-margin-top:170px}
 .vb-search input{width:100%;box-sizing:border-box;padding:12px 14px;font-size:16px;border:2px solid #e0831a;border-radius:10px;background:#fff}
 .vb-search input:focus{outline:none;border-color:#b35c00;box-shadow:0 0 0 3px rgba(224,131,26,.18)}
+.vb-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 4px}
+.vb-pick-l{font-size:13px;font-weight:800;color:#b35c00;margin-right:2px}
+.vb-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid #e0831a;border-radius:999px;background:#fff;color:#8a4600;font-size:13.5px;font-weight:800;text-decoration:none;line-height:1.3}
+.vb-chip b{font-size:11.5px;font-weight:700;color:#a0703a;background:#fdf1df;border-radius:999px;padding:1px 7px}
+.vb-chip:hover{background:#fff6ea}
+.vb-chip.on{background:#e0831a;color:#fff;border-color:#e0831a}
+.vb-chip.on b{background:rgba(255,255,255,.25);color:#fff}
+.vb-sres .vs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:6px}
+.vb-sres a.vs-c{display:block;border:1px solid #e6dcc9;border-radius:12px;background:#fff;overflow:hidden;text-decoration:none;color:#17242b}
+.vb-sres a.vs-c:hover{border-color:#e0831a;box-shadow:0 4px 14px rgba(20,38,50,.10)}
+.vb-sres .vs-c img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:contain;background:#f5f8f9;border-bottom:1px solid #eee5d4}
+.vb-sres .vs-cb{padding:10px 12px 12px}
+.vb-sres .vs-c .vs-t{font-size:14.5px}
+.vb-sres .vs-x{display:inline-block;margin-left:10px;font-size:12.5px;color:#b35c00;cursor:pointer;text-decoration:underline}
+@media (max-width:560px){.vb-sres .vs-grid{grid-template-columns:minmax(0,1fr)}}
 .vb-sres{margin-top:8px}
 .vb-sres .vs-n{font-size:13px;color:#5f7078;margin:4px 2px 8px}
 .vb-sres a.vs-i{display:block;padding:10px 12px;margin:0 0 8px;border:1px solid #e6dcc9;border-radius:10px;background:#fff;text-decoration:none;color:#17242b}
@@ -849,6 +885,7 @@ function indexHtml(): string {
   <div class="vb-search" id="search">
     <input id="vbq" data-base="${BASE}" type="search" inputmode="search" autocomplete="off" aria-label="記事をキーワードで探す"
       placeholder="キーワードで記事を探す（例：相対性理論、カブアンド、OSS、補助金）">
+    ${pickupChips()}
     <div id="vbr" class="vb-sres" aria-live="polite"></div>
   </div>
   <div class="vb-two">
@@ -927,6 +964,7 @@ for (const m of MOVED) {
     s: p.slug, t: p.title, d: p.description, k: p.headKeyword || '', g: p.topics,
     h: [...p.html.matchAll(/<h[23][^>]*>([\s\S]*?)<\/h[23]>/g)].map((m) => strip(m[1])).filter(Boolean).slice(0, 24),
     dt: p.date, o: p.src === 'articles' ? 1 : 0,
+    ...(p.pickup.length ? { m: p.pickup, i: eyecatch(p.slug) || '' } : {}),
   }))
   await fs.writeFile(path.join(distRoot, 'search-index.json'), JSON.stringify(si), 'utf8')
   await fs.writeFile(path.join(distRoot, 'search.js'), SEARCH_JS, 'utf8')
