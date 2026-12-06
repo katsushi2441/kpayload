@@ -62,6 +62,7 @@ export const AI2DAYS_EPISODES: Ai2daysEpisode[] = [
   { slug: 'goui', label: '合意形成', product: 'Kurage 合意形成AI（合意点マップ）' },
   { slug: 'leantime', label: 'Leantime（プロジェクト管理）', product: 'Leantime' },
   { slug: 'zammad', label: 'Zammad（問い合わせ管理）', product: 'Zammad' },
+  { slug: 'vikunja', label: 'Vikunja（タスク管理）', product: 'Vikunja' },
 ]
 
 /** 分野（/oss/ のカテゴリ・/saas/ の分類の言葉）→ いちばん近い回。無ければ一覧へ */
@@ -121,6 +122,7 @@ export function ai2daysPanel(ref: string, category?: string, topic?: string): st
 
 /** 記事の題名・タグの語から近い回を選ぶ（ainews/theme/php/ai2days.php の ai2d_pick と同じ規則）。無ければ undefined */
 const TEXT_TO_EPISODE: Array<[RegExp, string]> = [
+  [/(?<![A-Za-z])vikunja(?![A-Za-z])|(?<![A-Za-z])todoist(?![A-Za-z])|(?<![A-Za-z])trello(?![A-Za-z])/iu, 'vikunja'],
   [/(?<![A-Za-z])zammad(?![A-Za-z])|問い合わせ管理|ヘルプデスク/iu, 'zammad'],
   [/(?<![A-Za-z])leantime(?![A-Za-z])|プロジェクト管理|工程表|ガントチャート/iu, 'leantime'],
   [/合意形成|合意点|意見募集|パブリックコメント/iu, 'goui'],
