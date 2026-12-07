@@ -16,6 +16,8 @@
     数字は記事の本文にあるものだけを書く（画像のために作らない）。題名は下の段に省略せず入れる。
   - **図の画像（2026-10-16〜）**：og_figure に記事の図（例 assets/ak-stages.png。vwork/blog からの相対）を書くと、
     図を大きく入れた構図「fig」で作る（og_stat より優先）。図の縦横比は変えない（contain）。題名は下の段に省略せず入れる。
+  - **できあがった看板（2026-12-08〜）**：og_image に 1200×630 の画像（vwork/blog からの相対）を書くと、それをそのまま使う（最優先）。
+    製品の看板と同じ絵を記事のトップに出すとき用。検索キーワードが一番大きい文字で入っている画像にする。
 
 使い方:
   python3 scripts/make_vibeblog_eyecatch.py            # 無いものだけ作る
@@ -40,7 +42,11 @@ SENT = "/home/kojima/work/kpayload/outputs/vibeblog-eyecatch-sent.json"
 
 
 def input_key(p):
-    return hashlib.sha1(json.dumps([p.get(k) for k in ("title", "kw", "stat", "stat_label", "stat_note", "fig", "tags")], ensure_ascii=False, default=str).encode()).hexdigest()[:12]
+    vals = [p.get(k) for k in ("title", "kw", "stat", "stat_label", "stat_note", "fig", "tags")]
+    if p.get("img"):   # og_image があるときだけ材料に足す（無い記事の指紋は前と同じ＝作り直しにならない）
+        f = os.path.join(VWORK_BLOG, p["img"])
+        vals.append(["img", p["img"], hashlib.sha1(open(f, "rb").read()).hexdigest() if os.path.exists(f) else ""])
+    return hashlib.sha1(json.dumps(vals, ensure_ascii=False, default=str).encode()).hexdigest()[:12]
 
 
 def file_md5(path):
@@ -163,7 +169,7 @@ def load_posts():
             continue
         slug = name[:-3]
         posts.append(dict(slug=slug, title=title, kw=g("head_keyword"),
-                          stat=g("og_stat"), stat_label=g("og_stat_label"), stat_note=g("og_stat_note"), fig=g("og_figure"),
+                          stat=g("og_stat"), stat_label=g("og_stat_label"), stat_note=g("og_stat_note"), fig=g("og_figure"), img=g("og_image"),
                           tags=g("tags") or g("topics"), date=(re.match(r"(\d{4})-(\d{2})-(\d{2})", slug) or [None]*4)))
     return posts
 
@@ -227,6 +233,16 @@ def render_fig(page, p, path, pal):
 
 def render(page, p, path):
     key, pal = theme_of(p)
+    if p.get("img"):   # 2026-12-08: できあがった看板（1200×630）をそのまま使う。製品の看板と記事のトップ画像を同じ絵にするため
+        from PIL import Image
+        f = os.path.join(VWORK_BLOG, p["img"])
+        if not os.path.exists(f):
+            raise SystemExit(f"og_image の画像が無い: {p['slug']} {f}")
+        im = Image.open(f)
+        if im.size != (1200, 630):
+            raise SystemExit(f"og_image は 1200×630 で用意する（変形させない）: {p['slug']} {im.size}")
+        im.convert("RGB").save(path, optimize=True)
+        return key, "image", os.path.getsize(path)
     if p.get("fig"):
         return key, "fig", render_fig(page, p, path, pal)
     if p.get("stat") and p.get("stat_label"):
