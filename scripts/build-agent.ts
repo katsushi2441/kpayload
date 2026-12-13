@@ -35,6 +35,10 @@ const data = JSON.parse(await fs.readFile(path.join(root, 'data', 'agent', 'item
 const launches = data.launches
 const repos = data.repos.filter((r) => r.what)   // 日本語の説明が付いたものだけ載せる
 const lname = Object.fromEntries(launches.map((l) => [l.slug, `${l.maker} の ${l.name}`]))
+// 当社の日本語導入キットがある OSS（data/agent/kits.json）。リポジトリのページにキットの案内を出す（2026-12-13）
+type Kit = { id: string; title: string; what: string }
+const kits = JSON.parse(await fs.readFile(path.join(root, 'data', 'agent', 'kits.json'), 'utf8')) as Record<string, Kit>
+const kitOf = (r: Repo): Kit | null => (r.repo.toLowerCase() in kits && !r.repo.startsWith('_') ? kits[r.repo.toLowerCase()] : null)
 
 const FOOT = `<a href="${SITE}/company">会社概要</a>　<a href="${BASE}/">${NAME}</a>　<a href="${SITE}/ai-it-komon.html#ref=${REF}-foot">AI-IT顧問</a>　<a href="https://kappstore.exbridge.jp/#ref=${REF}-foot">Kurage App Store</a>　<a href="${SITE}/contact.php">お問い合わせ</a>`
 type OgSpec = { name: string; title: string; sub: string; chips: string[]; badge: string }
@@ -132,6 +136,7 @@ for (const r of repos) {
 <dt>★の数</dt><dd>${num(r.stars)}（1日あたり約${num(r.per_day)}${r.d1 != null ? `・前日から＋${num(r.d1)}` : ''}${r.d7 != null ? `・1週間で＋${num(r.d7)}` : ''}）</dd>
 <dt>言語</dt><dd>${h(r.lang || '—')}</dd><dt>ライセンス</dt><dd>${h(r.license || '表示なし')}</dd><dt>最後の更新</dt><dd>${ymd(r.pushed)}</dd>
 ${r.desc ? `<dt>本人の説明</dt><dd>${h(r.desc)}</dd>` : ''}</dl><div>${tags(r)}</div></div></section>
+${kitOf(r) ? `<section class="ag-sec"><h2>${h(short(r))}を日本語で使う</h2><div class="ag-cta">${h(kitOf(r)!.what)}<br><a href="https://kappstore.exbridge.jp/app.php?id=${kitOf(r)!.id}#ref=${REF}-kit-${r.slug}">${h(kitOf(r)!.title)}（Kurage App Store）</a></div></section>` : ''}
 ${r.pinned?.memo ? `<section class="ag-sec"><h2>当社で試したこと</h2><div class="ag-box memo"><p>${h(r.pinned.memo)}</p></div></section>` : ''}
 <section class="ag-sec"><h2>会社で使う前に確かめること</h2><div class="ag-box warn"><ul>${(warn.length ? warn : ['README から、外部へ送る作りかどうかは読み取れませんでした。社内の情報を扱う前に、通信先を確かめてください。']).map((w) => `<li>${w}</li>`).join('')}</ul></div></section>
 ${rel.length ? `<section class="ag-sec"><h2>関係する大手の製品</h2><div class="ag-grid">${rel.map((l) => launchCard(l, `r-${r.slug}`)).join('')}</div><p class="note">この OSS の説明に ${rel.map((l) => h(lname[l.slug])).join('・')} の名前が出てきます。大手の製品と同じことを、自分の環境で動かす選択肢です。</p></section>` : ''}
