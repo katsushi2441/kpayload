@@ -82,7 +82,7 @@ const SHELL = {
   ogImage: `${SITE}/images/vibeblog-ogp.png`,
   // 右上は ai-agent-automation.html と同じ3つ（2026-10-10 ユーザー指示）。右端に Kurage App Store（2026-11-13 ユーザー指示）
   topLinks: `<a href="${SITE}/ai-it-komon.html?ref=vibeblog-nav">AI-IT顧問</a><a href="${SITE}/ai-sns-komon.html?ref=vibeblog-nav">AI-SNS顧問</a><a href="${SITE}/sales-partner.html?ref=vibeblog-nav">代理店募集</a><a href="${KURAGE}/vibe-prototype.html?ref=vibeblog-nav">バイブプロトタイプ</a><a href="https://kappstore.exbridge.jp/?ref=vibeblog-nav">Kurage App Store</a>`,
-  footerLinks: `<a href="${SITE}/company">会社概要</a>　<a href="${SITE}/contact.php?ref=exbridge-vibeblog">無料相談</a>　<a href="${BASE}/">記事一覧</a>　<a href="${BASE}/#search">記事を検索</a>　<a href="${BASE}/feed.xml">RSS</a>　<a href="${KURAGE}/oss/?ref=exbridge-vibeblog">業務OSSカタログ</a>　<a href="${SITE}/ai-system/?ref=exbridge-vibeblog">AIでできること</a>　<a href="${SITE}/system-development-cost.html?ref=exbridge-vibeblog">業務システムの受託開発（名古屋・概算見積無料）</a>`,
+  footerLinks: `<a href="${SITE}/company">会社概要</a>　<a href="${SITE}/contact.php?ref=exbridge-vibeblog">無料相談</a>　<a href="${BASE}/">記事一覧</a>　<a href="${BASE}/#search">記事を検索</a>　<a href="${BASE}/feed.xml">RSS</a>　<a href="${KURAGE}/oss/?ref=exbridge-vibeblog">業務OSSカタログ</a>　<a href="${SITE}/ai-system/?ref=exbridge-vibeblog">AIでできること</a>　<a href="https://www.exdirect.net/mind/ai-kiban#ref=vibeblog-foot">電子書籍『AIシステム基盤の作り方』</a>　<a href="${SITE}/system-development-cost.html?ref=exbridge-vibeblog">業務システムの受託開発（名古屋・概算見積無料）</a>`,
 }
 const shell = (t: string, d: string, u: string, b: string, l: unknown[], og?: string) =>
   baseShell(t, d, u, b, l, { ...SHELL, ogImage: og || SHELL.ogImage }).replace('</head>',
@@ -815,7 +815,8 @@ function searchUi(): string {
 // 記事の最後の「この記事を書いた人」にだけ、AIシステム基盤×AI-IT顧問契約の提案を出す（2026-11-28 ユーザー指示「提案を拡散させたい」）。
 // ブログには価格を書かない決まりなので、料金は書かずに AI-IT顧問のページへ案内する。
 const KIBAN_OFFER = `<div class="vb-aoffer"><a class="vb-aimg" href="https://exbridge.jp/ai-it-komon.html#ref=vibeblog-author-kiban"><img src="https://exbridge.jp/pdf/ai-system-kiban.png" width="992" height="1404" alt="AIシステム基盤の説明資料（A4）" loading="lazy"></a><span class="vb-aobody"><span class="vb-aok">ご提案</span><b>AIシステム基盤を、AI-IT顧問契約で作りませんか</b><span class="vb-aop">Copilot・Gemini・ChatGPT を入れただけでは、業務は自動化されません。AIが受注・メール・会計などの業務システムを直接操作できる土台を、AI-IT顧問契約の中で、御社の業務に合わせて作っていきます。業務システムは1つ平均3時間で作れます。</span><span class="vb-aols"><a class="vb-aol" href="https://exbridge.jp/ai-it-komon.html#ref=vibeblog-author-kiban">AI-IT顧問契約を見る<span>→</span></a><a class="vb-aol vb-aol2" href="https://kappstore.exbridge.jp/ai-2days#ref=vibeblog-author-kiban-2days">AI業務システムを2日で作る<span>→</span></a></span></span></div>
-  <a class="vb-alink" href="https://exbridge.jp/pdf/ai-system-kiban.pdf#ref=vibeblog-author-kiban" target="_blank" rel="noopener">AIシステム基盤の資料（A4・1枚・PDF）<span>→</span></a>`
+  <a class="vb-alink" href="https://exbridge.jp/pdf/ai-system-kiban.pdf#ref=vibeblog-author-kiban" target="_blank" rel="noopener">AIシステム基盤の資料（A4・1枚・PDF）<span>→</span></a>
+  <a class="vb-alink" href="https://www.exdirect.net/mind/ai-kiban#ref=vibeblog-author-book">電子書籍『AIシステム基盤の作り方』（下書きを読む・応援する）<span>→</span></a>`
 function authorBox(offer = false): string {
   return `<aside class="vb-author" aria-label="書いている人">
   <div class="vb-acards">
