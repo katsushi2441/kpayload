@@ -494,6 +494,8 @@ section h2{font-size:18.5px;padding-left:11px;border-left:4px solid #0a9a8f;marg
 .vb-bkl{font-size:12.5px;font-weight:700;color:#b35c00}
 .vb-bkl span{margin-left:4px}
 .vb-bka:hover b{color:#b35c00}
+.vb-mbook{display:none}
+@media (max-width:900px){.vb-mbook{display:block;margin:4px 0 14px;padding:10px 12px;background:#fff;border:1px solid #dfe8ec;border-radius:12px}.vb-mbook .vb-book{margin-top:0;padding-top:0;border-top:0}.vb-mbook .vb-bka img{width:72px}}
 .vb-social{margin:28px 0 8px;padding:16px 18px;background:#f4f8fd;border:1px solid #dbe6f3;border-radius:12px}
 .vb-social h2{font-size:18px;margin:0 0 6px}
 .vb-social>p{font-size:14px;line-height:1.8;margin:0 0 12px}
@@ -716,6 +718,7 @@ ${desc ? `<p class="lead">${h(desc)}</p>` : ''}
 </div>
 </div>
 <div class="vb-aside">${authorBox()}</div>
+<div class="vb-mbook">${BOOK_PICK}</div>
 </div>
 ${answerBox(p)}
 <article class="post">${withPromo(p)}${/2days/.test(p.slug) ? '' : ai2daysPanel(`vibeblog-2days-${p.slug}`, ai2daysCategoryForText(`${p.title} ${(p.topics || []).join(' ')}`), undefined)}${faqBlock(p)}</article>
