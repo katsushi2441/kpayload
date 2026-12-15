@@ -43,6 +43,8 @@ SENT = "/home/kojima/work/kpayload/outputs/vibeblog-eyecatch-sent.json"
 
 def input_key(p):
     vals = [p.get(k) for k in ("title", "kw", "stat", "stat_label", "stat_note", "fig", "tags")]
+    if p.get("mascot"):   # og_mascot があるときだけ材料に足す（無い記事の指紋は前と同じ）
+        vals.append(["mascot", p["mascot"]])
     if p.get("img"):   # og_image があるときだけ材料に足す（無い記事の指紋は前と同じ＝作り直しにならない）
         f = os.path.join(VWORK_BLOG, p["img"])
         vals.append(["img", p["img"], hashlib.sha1(open(f, "rb").read()).hexdigest() if os.path.exists(f) else ""])
@@ -53,6 +55,19 @@ def file_md5(path):
     return hashlib.md5(open(path, "rb").read()).hexdigest()
 MASCOT = "data:image/png;base64," + base64.b64encode(
     open("/home/kojima/work/kurage_web/images/kurage-mascot-cutout.png", "rb").read()).decode()
+# Kurage AI Mail（貝メール）の記事は、くらげと貝の2人組（frontmatter に og_mascot: kai。2026-12-15 ユーザー指示「貝のキャラクタをOGP画像とかに使って」）
+MASCOT_KAI = "data:image/png;base64," + base64.b64encode(
+    open("/home/kojima/work/kurage_web/images/kai-mail-characters-cutout.png", "rb").read()).decode()
+
+
+def mascot_of(p):
+    return MASCOT_KAI if p.get("mascot") == "kai" else MASCOT
+
+
+def widen_mascot(page, p):
+    """2人組は横に長いので、枠の幅を1.3倍にして1人のときと同じくらいの大きさに見せる"""
+    if p.get("mascot") == "kai":
+        page.evaluate("document.querySelectorAll('img.mascot').forEach(e=>{e.style.width=(parseFloat(e.style.width)*1.3)+'px'})")
 LOGO = "data:image/png;base64," + base64.b64encode(
     open("/home/kojima/work/exbridge_jp/images/logo-mark-128.png", "rb").read()).decode()
 
@@ -170,7 +185,7 @@ def load_posts():
         slug = name[:-3]
         posts.append(dict(slug=slug, title=title, kw=g("head_keyword"),
                           stat=g("og_stat"), stat_label=g("og_stat_label"), stat_note=g("og_stat_note"), fig=g("og_figure"), img=g("og_image"),
-                          tags=g("tags") or g("topics"), date=(re.match(r"(\d{4})-(\d{2})-(\d{2})", slug) or [None]*4)))
+                          tags=g("tags") or g("topics"), mascot=g("og_mascot"), date=(re.match(r"(\d{4})-(\d{2})-(\d{2})", slug) or [None]*4)))
     return posts
 
 
@@ -202,10 +217,11 @@ def fit_text(page, tid, bid, sizes, wbs=("auto-phrase", "normal")):
 
 
 def render_stat(page, p, path, pal, date):
-    vals = dict(pal, logo=LOGO, mascot=MASCOT, title=nobreak(p["title"]), date=date,
+    vals = dict(pal, logo=LOGO, mascot=mascot_of(p), title=nobreak(p["title"]), date=date,
                 stat=html.escape(p["stat"]), stat_label=nobreak(p["stat_label"]), stat_note=html.escape(p["stat_note"] or ""))
     page.set_content(f"<html lang='ja'><head><meta charset='utf-8'><style>{CSS % pal}</style></head>"
                      f"<body>{STAT % vals}</body></html>")
+    widen_mascot(page, p)
     fs = fit_text(page, "s", "sbox", (190, 170, 150, 130, 112, 96, 84, 72), ("normal",))
     fl = fit_text(page, "l", "lbox", (46, 42, 38, 35, 32, 29, 26))
     ft = fit_text(page, "t", "box", (36, 33, 30, 28, 26, 24, 22, 20))
@@ -253,10 +269,11 @@ def render(page, p, path):
     layout = list(LAYOUTS)[int(hashlib.md5(p["slug"].encode()).hexdigest(), 16) % len(LAYOUTS)]
     d = p["date"]
     date = f"{d[1]}.{d[2]}.{d[3]}" if d and d[0] else ""
-    vals = dict(pal, logo=LOGO, mascot=MASCOT, title=nobreak(p["title"]),
+    vals = dict(pal, logo=LOGO, mascot=mascot_of(p), title=nobreak(p["title"]),
                 kw=html.escape(p["kw"] or ""), date=date)
     page.set_content(f"<html lang='ja'><head><meta charset='utf-8'><style>{CSS % pal}</style></head>"
                      f"<body>{LAYOUTS[layout] % vals}</body></html>")
+    widen_mascot(page, p)
     # 題が枠に収まるまで文字を小さくする（省略はしない）
     # 文節で折る（auto-phrase）と長い文節が割れず、44px 未満まで縮むことがある。
     # そのときは普通の折り返しに切り替えて大きい字を優先する（英数字と数字＋助数詞は nobreak で守る）
