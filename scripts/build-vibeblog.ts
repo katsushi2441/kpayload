@@ -484,6 +484,16 @@ section h2{font-size:18.5px;padding-left:11px;border-left:4px solid #0a9a8f;marg
 .vb-abio{font-size:13px;line-height:1.75;color:#3a4a52;margin:10px 2px}
 .vb-alink{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;margin-top:6px;border:1px solid #17242b;border-radius:8px;color:#17242b;text-decoration:none;font-size:13px;font-weight:700}
 .vb-alink span{color:#e0831a}
+.vb-book{margin-top:12px;padding-top:10px;border-top:1px dashed #dfe8ec}
+.vb-bk{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;color:#0a8f85;margin:0 2px 6px}
+.vb-bka{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:#17242b}
+.vb-bka img{width:84px;height:auto;flex:none;border:1px solid #dfe8ec;border-radius:4px;box-shadow:0 3px 10px rgba(20,38,50,.15);background:#fff}
+.vb-bkb{display:flex;flex-direction:column;gap:4px;min-width:0}
+.vb-bka b{font-size:14.5px;line-height:1.45}
+.vb-bkp{font-size:12px;line-height:1.65;color:#4a5a61}
+.vb-bkl{font-size:12.5px;font-weight:700;color:#b35c00}
+.vb-bkl span{margin-left:4px}
+.vb-bka:hover b{color:#b35c00}
 .vb-social{margin:28px 0 8px;padding:16px 18px;background:#f4f8fd;border:1px solid #dbe6f3;border-radius:12px}
 .vb-social h2{font-size:18px;margin:0 0 6px}
 .vb-social>p{font-size:14px;line-height:1.8;margin:0 0 12px}
@@ -817,6 +827,10 @@ function searchUi(): string {
 const KIBAN_OFFER = `<div class="vb-aoffer"><a class="vb-aimg" href="https://exbridge.jp/ai-it-komon.html#ref=vibeblog-author-kiban"><img src="https://exbridge.jp/pdf/ai-system-kiban.png" width="992" height="1404" alt="AIシステム基盤の説明資料（A4）" loading="lazy"></a><span class="vb-aobody"><span class="vb-aok">ご提案</span><b>AIシステム基盤を、AI-IT顧問契約で作りませんか</b><span class="vb-aop">Copilot・Gemini・ChatGPT を入れただけでは、業務は自動化されません。AIが受注・メール・会計などの業務システムを直接操作できる土台を、AI-IT顧問契約の中で、御社の業務に合わせて作っていきます。業務システムは1つ平均3時間で作れます。</span><span class="vb-aols"><a class="vb-aol" href="https://exbridge.jp/ai-it-komon.html#ref=vibeblog-author-kiban">AI-IT顧問契約を見る<span>→</span></a><a class="vb-aol vb-aol2" href="https://kappstore.exbridge.jp/ai-2days#ref=vibeblog-author-kiban-2days">AI業務システムを2日で作る<span>→</span></a></span></span></div>
   <a class="vb-alink" href="https://exbridge.jp/pdf/ai-system-kiban.pdf#ref=vibeblog-author-kiban" target="_blank" rel="noopener">AIシステム基盤の資料（A4・1枚・PDF）<span>→</span></a>
   <a class="vb-alink" href="https://www.exdirect.net/mind/ai-kiban#ref=vibeblog-author-book">電子書籍『AIシステム基盤の作り方』（下書きを読む・応援する）<span>→</span></a>`
+// 右のプロフィール欄のおすすめ書籍（2026-12-16 ユーザー指示「おすすめ書籍として、AIシステム基盤の作り方、表紙画像付きで」）
+const BOOK_PICK = `<div class="vb-book"><span class="vb-bk">おすすめ書籍</span>
+  <a class="vb-bka" href="https://www.exdirect.net/mind/ai-kiban#ref=vibeblog-side-book"><img src="https://www.exdirect.net/mind/pub/ai-kiban/cover.jpg" width="960" height="1536" alt="電子書籍『AIシステム基盤の作り方』の表紙" loading="lazy"><span class="vb-bkb"><b>AIシステム基盤の作り方</b><span class="vb-bkp">AIが受注・メール・会計などの業務システムを直接操作できる土台の作り方を、当社の実例で書いた電子書籍です。</span><span class="vb-bkl">本のページを見る<span>→</span></span></span></a>
+</div>`
 function authorBox(offer = false): string {
   return `<aside class="vb-author" aria-label="書いている人">
   <div class="vb-acards">
@@ -826,7 +840,7 @@ function authorBox(offer = false): string {
   <p class="vb-abio">株式会社エクスブリッジ代表取締役。1995年から業務システムを作り、いまは名古屋で、AIとシステム開発で社会の課題を解くシステムを開発しています。このブログには、その仕事でやったこと・測ったこと・やめたことを、そのまま書いています。</p>
   <a class="vb-alink" href="https://kurage.exbridge.jp/#ref=vibeblog-author">プロフィールと開発しているシステム<span>→</span></a>
   <a class="vb-alink" href="${SITE}/profile.html#ref=vibeblog-author">運営：株式会社エクスブリッジ（名古屋・2004年設立）<span>→</span></a>
-  ${offer ? KIBAN_OFFER : ''}
+  ${offer ? KIBAN_OFFER : BOOK_PICK}
 </aside>`
 }
 
