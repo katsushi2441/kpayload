@@ -1,5 +1,2019 @@
 [
  {
+  "slug": "2026-12-17-onlyoffice-kumikomi-jwt-callback-key",
+  "title": "ONLYOFFICE の編集画面を自社システムに組み込む｜JWT の署名・保存の受け取り（callbackUrl）・同じ key で古い版が出る罠（10.0.0.1 で実測）",
+  "desc": "Word・Excel・PowerPoint をブラウザで編集できる ONLYOFFICE Docs（10.0.0.1）の編集画面を、社内の Web システムや文書管理に組み込むときのやりとりを確かめた記録です。JWT で署名する設定のいちば",
+  "date": "2026-12-17",
+  "src": "articles",
+  "tags": [
+   "onlyoffice",
+   "jwt",
+   "docker",
+   "nginx",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-17-n8n-csv-mojibake-shift-jis",
+  "title": "n8n で CSV が文字化けする｜Shift_JIS の CSV を読む・書き出す Code ノードの見本（n8n 3.5.6 で実測）",
+  "desc": "業務の自動化の n8n（3.5.6）で、基幹システムや会計ソフトの Shift_JIS の CSV を扱うと、読むと文字化けし、Shift_JIS を指定して書き出しても BOM 付きの UTF-8 で出ます。髙・﨑・㈱・①・～ と引用符の",
+  "date": "2026-12-17",
+  "src": "articles",
+  "tags": [
+   "n8n",
+   "csv",
+   "shiftjis",
+   "automation",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-17-dify-chatbot-shanai-kitei-api",
+  "title": "Dify で社内規程に答えるチャットボットを作る｜規程に無いことを断らせるプロンプトと API の呼び方（Dify 1.21.0・gemma4）",
+  "desc": "Dify 1.21.0 と社内の Ollama（gemma4）で、就業規則や経費精算規程に日本語で答える社内チャットボットを作るときの、答え方の決まり（規程に無いことを作らせないプロンプト）、実際の答えと秒数、自社の質問で当たりを数える方法",
+  "date": "2026-12-17",
+  "src": "articles",
+  "tags": [
+   "dify",
+   "chatbot",
+   "rag",
+   "ollama",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-17-bunseki-data-kanri-gcms-hplc-sem-eds",
+  "title": "分析データ管理を、機器の書き出しファイルから作る｜GC-MS・HPLC・SEM・EDS を1つの台帳で読む仕組みの作り方",
+  "desc": "GC-MS・HPLC・SEM・EDS が書き出したファイルを、依頼・試料ごとの台帳に取り込む分析データ管理システム Kurage 分析データ台帳を開発しました。島津 GCMSsolution と LabSolutions の ASCII 書",
+  "date": "2026-12-17",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-16-nagoya-influenza-gakkyu-w50",
+  "title": "名古屋市の学級閉鎖は433件、インフルエンザは守山区が定点当たり42.50——区ごとの数字（第50週）",
+  "desc": "名古屋市の集団かぜによる学級閉鎖・学年閉鎖・休校は、今シーズン（9月〜）12月15日判明分までで433件。区ごとのインフルエンザは、第50週（12月7日〜12月13日）の定点当たりで守山区42.50がいちばん多く、市全体は22.24でした。",
+  "date": "2026-12-16",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-16-shanai-bunsho-ai-kensaku-fess-bge-m3",
+  "title": "過去の見積と技術資料を AI に聞ける社内検索｜全文検索 Fess と bge-m3 を混ぜて、言い換えにも型番にも当てる",
+  "desc": "社内の技術資料と過去の見積を AI チャットに聞けば出典つきで答える仕組みを、全文検索の Fess と意味の検索の bge-m3 を順位で混ぜて作った話です。架空の見積40件と技術記事45件・24問で、正しい資料が上位5件に入ったのは Fe",
+  "date": "2026-12-16",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-16-onlyoffice-nihongo-font-dounyu-kit",
+  "title": "ONLYOFFICE を日本語で使う｜游明朝やメイリオが中国語・韓国語のフォントになる罠と、保存・社内のAIまで実測",
+  "desc": "Word・Excel・PowerPoint をブラウザで編集できるオープンソース ONLYOFFICE Docs（10.0）を自社のサーバーに立てて確かめた記録です。游明朝・メイリオ・ＭＳ 明朝の文書が韓国語や中国語のフォントで描かれ、フォ",
+  "date": "2026-12-16",
+  "src": "articles",
+  "tags": [
+   "onlyoffice",
+   "docker",
+   "ollama",
+   "font",
+   "oss"
+  ]
+ },
+ {
+  "slug": "2026-12-16-google-workspace-studio-mail-jidou-shori-hikaku",
+  "title": "Google Workspace Studio（旧 Flows）のメール自動処理と、自社サーバーで回す AI駆動メールを比べる｜業務システムとのつなぎ方は MCP か Webhook か",
+  "desc": "Google Workspace Studio（旧 Workspace Flows）のメール自動処理でできることを、Google の公式の案内に沿って整理し、自社のメールサーバーと Roundcube のまま AI と回す Kurage A",
+  "date": "2026-12-16",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-16-btob-web-juchu-system-fax-chumon",
+  "title": "FAX・電話の注文を WEB 受注に移す BtoB 受注システム｜得意先別の単価と状態の決まり、AI（MCP）に任せない操作",
+  "desc": "FAX・電話で受けている BtoB の注文を、取引先が自分で WEB から入れられるようにする受注システムを、PHP 8 と SQLite だけで動く Kurage Web Order の実装に沿って説明します。会社単位の登録と招待コード、",
+  "date": "2026-12-16",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "nagoya-gakkyu-heisa",
+  "title": "名古屋市の学級閉鎖 最新——インフルエンザなどの学級閉鎖・学年閉鎖を毎日更新",
+  "desc": "12月16日更新（名古屋市の12月16日付けの発表を取り込み済み）。名古屋市で12月16日に判明した、集団かぜ（インフルエンザなど）による学級閉鎖・学年閉鎖・休校は5件です。直近7日は61件で、その前の7日（40件）より増えています。今シー",
+  "date": "2026-12-16",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-15-stripe-karibaiage-ai-kudo-netsuhan",
+  "title": "Stripe の仮売上（オーソリ）で受けて、人が「売上を確定」するネットショップ｜PHP と SQLite のカートと、AI に渡さなかった操作",
+  "desc": "ネットショップのカード払いを Stripe の仮売上（capture_method=manual）で受け、在庫・納期・送料を確かめてから人が「売上を確定」する作りを、PHP と SQLite だけで動く Kurage Vibe-Cart の",
+  "date": "2026-12-15",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-15-n8n-nihongo-local-ai-dounyu-kit",
+  "title": "n8n を日本語で使う｜Docker で立てて社内のAIで問い合わせを振り分け、Shift_JIS の CSV とバックアップの罠を実測",
+  "desc": "業務の自動化をつないで作るオープンソース n8n（3.5.6）を、日本語の画面と社内の生成AI（Ollama の gemma4）で動かした記録です。問い合わせ10件の振り分け、考えごとを止めると6倍速くなること、Shift_JIS の CS",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "n8n",
+   "ollama",
+   "docker",
+   "automation",
+   "oss"
+  ]
+ },
+ {
+  "slug": "2026-12-15-dify-local-llm-rag-nihongo-dounyu-kit",
+  "title": "Dify をローカルLLMで使う｜Ollama の gemma4 と日本語の RAG を Docker で実測（埋め込みモデルで当たりが倍違った）",
+  "desc": "AI アプリを画面で組み立てるオープンソース Dify（1.21.0）を Docker で自社のサーバーに立て、Ollama の gemma4 と日本語の社内規程で問い合わせに答えさせた記録です。gemma4 の考えごとが答えに混ざる問題と",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "dify",
+   "ollama",
+   "rag",
+   "llm",
+   "oss"
+  ]
+ },
+ {
+  "slug": "2026-12-15-access-kaiseki-bot-ai-kudo-marketing",
+  "title": "アクセス解析の訪問数の8割近くが巡回ロボットだった｜広告・検索・受注の数字を並べる前に決めた「数え方」",
+  "desc": "アクセス解析の訪問数が増えていたので調べたら、8割近くが参照元の分からない巡回でした。広告費・検索の言葉・来た人・受注を同じ場所に並べ、AI に集計させる前に決めた数え方（巡回の除き方、税込と税抜、日付の区切り、あとから足される成果）と、A",
+  "date": "2026-12-15",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-15-ai-mail-gosoushin-boushi-kurage-ai-mail",
+  "title": "AIにメールを送らせるときの誤送信対策｜下書きの合言葉と、手順書の「止まるところ」の作り方",
+  "desc": "AI にメールの返信を任せるときの誤送信対策を、Kurage AI Mail の作りから説明します。人が読んだ下書きと1字でも違えば送られない「確認の合言葉」、窓口を読むだけ・下書きまで・送るに分ける設定、状態をメールそのものに付けてデータ",
+  "date": "2026-12-15",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-15-x402-jpyc-jissou",
+  "title": "x402 で JPYC 決済を実装する｜AIエージェントが払うしくみと、作るときに確かめたこと",
+  "desc": "AI エージェントが JPYC（Polygon）で払って買えるお店や有料 API を、x402 で作りました。facilitator を分けてお店に秘密鍵を置かない形、額と送り先を1 wei まで確かめること、確かめる → 中身を作る → ",
+  "date": "2026-12-15",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-15-alaveteli-nyumon-ebook",
+  "title": "Alaveteli 入門｜情報公開請求の請求文と開示文書を公開するサイトを Docker で日本語化して立てる本",
+  "desc": "情報公開請求の請求文と回答を公開・検索できる英国発のオープンソース Alaveteli を、Docker で立てて日本語の画面で動かすまでを書いた電子書籍の紹介です。1,553項目のうち1,467項目を訳し、Ubuntu 22.04・Doc",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "alaveteli",
+   "電子書籍",
+   "oss",
+   "情報公開請求",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-15-anythingllm-nyumon-ebook",
+  "title": "AnythingLLM 入門｜社内文書に日本語で答えるAIを、自社サーバーとローカルLLM（Ollama）で持つための本",
+  "desc": "社内の規程やマニュアルに日本語で出典付きで答えるAIを、オープンソースの AnythingLLM と社内の Ollama で持つまでを書いた電子書籍『AnythingLLM 入門』の紹介です。1.20.0 を gemma4 につなぎ、架空の",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "anythingllm",
+   "電子書籍",
+   "oss",
+   "rag",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-15-appsmith-nyumon-ebook",
+  "title": "Appsmith 入門｜社内の管理画面をローコードで自社サーバーに。導入・日本語データ・初回起動の破損からの復旧",
+  "desc": "社内の管理画面を部品を並べて作るオープンソース Appsmith を、自社のサーバーに Docker で立て、既にあるデータベースにつないで使い始めるまでを書いた電子書籍の紹介です。初回起動の中断で API がすべて502になる不具合をデー",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "appsmith",
+   "電子書籍",
+   "oss",
+   "ローコード",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-15-baserow-nyumon-ebook",
+  "title": "Baserow 入門｜Excel の台帳を社内の Web データベースに移す（日本語化・Excel 取り込み・運用の本）",
+  "desc": "Excel の顧客・案件・備品の台帳を、オープンソースの Baserow で社内の Web データベースに移すまでを書いた電子書籍『Baserow 入門』の紹介です。2.4.1 を立てて、画面の98.4%を日本語にした手順と、Excel の",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "baserow",
+   "電子書籍",
+   "oss",
+   "データベース",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-15-billionmail-nyumon-ebook",
+  "title": "BillionMail 入門｜メルマガ配信を自社の VPS で始める（SPF・DKIM・DMARC・OP25B まで日本語で解説した電子書籍）",
+  "desc": "オープンソースのメール配信システム BillionMail を自社の VPS に立て、自社のドメインからメルマガを送れるようにするまでを解説した電子書籍『BillionMail 入門』の紹介です。v4.9.0 を実際に入れて確かめたことと、",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "billionmail",
+   "電子書籍",
+   "oss",
+   "メール配信",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-15-budibase-nyumon-ebook",
+  "title": "Budibase 入門｜申請・承認の社内アプリを自社サーバーで作る本（日本語の画面・Excel の取り込み・落ち続けない設定）",
+  "desc": "ローコードのオープンソース Budibase を自社のサーバーに Docker で立て、社員が日本語の画面で申請し、承認者が承認・差戻しするところまでを書いた電子書籍『Budibase 入門』の紹介です。v3.50.0 で本体が18秒ごとに",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "budibase",
+   "電子書籍",
+   "oss",
+   "ローコード",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-15-codealmanac-nyumon-ebook",
+  "title": "CodeAlmanac 入門｜Claude Code に社内の判断と経緯を覚えさせる wiki を Linux で動かす本",
+  "desc": "Claude Code に「コードには書けない社内の判断と文脈」を覚えさせるオープンソース CodeAlmanac を、Linux に入れてチームで使い続けるまでを書いた電子書籍の紹介です。当社が本家に送った systemd 対応（PR #",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "codealmanac",
+   "電子書籍",
+   "oss",
+   "claudecode",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-15-decap-cms-nyumon-ebook",
+  "title": "Decap CMS 入門｜GitHub Pages のサイトに日本語の管理画面を付け、担当者が自分でお知らせを更新する本",
+  "desc": "オープンソースの Decap CMS で、静的なホームページに日本語の管理画面を付け、GitHub ログインの中継を PHP 1枚で置くまでを解説した電子書籍『Decap CMS 入門』の紹介です。当社の xb4g.com で踏んだログイン",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "decapcms",
+   "電子書籍",
+   "oss",
+   "cms",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-15-docmost-nyumon-ebook",
+  "title": "Docmost 入門｜社内 Wiki を自社サーバーに立て、日本語の検索で見つかる書き方まで決める本",
+  "desc": "Notion・Confluence の代わりに、オープンソースの社内 Wiki「Docmost」を自社のサーバーに docker で立て、日本語で社内に広げるまでを解説した電子書籍『Docmost 入門』の紹介です。v0.95.0 で確かめ",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "docmost",
+   "電子書籍",
+   "oss",
+   "社内wiki",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-15-docspell-nyumon-ebook",
+  "title": "Docspell 入門｜スキャン書類とメール添付を自動で取り込む書類管理を、日本語の画面で自社サーバーに",
+  "desc": "書類管理のオープンソース「Docspell」を自社のサーバーに Docker で立て、日本語の画面で社員に使ってもらうまでを解説した電子書籍『Docspell 入門』の紹介です。当社が訳して本家に取り込まれた日本語の画面を v0.43.0 ",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "docspell",
+   "電子書籍",
+   "oss",
+   "書類管理",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-15-docuseal-nyumon-ebook",
+  "title": "DocuSeal 入門｜電子契約を自社サーバーで。日本語の管理画面と「﨑」が消える PDF の直し方まで確かめた本",
+  "desc": "電子契約のオープンソース「DocuSeal」を自社のサーバーに Docker で立て、日本語の管理画面で契約書を送り、相手に入力と手書きの署名をしてもらうまでを解説した電子書籍『DocuSeal 入門』の紹介です。v3.3.5 で管理画面の",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "docuseal",
+   "電子書籍",
+   "oss",
+   "電子契約",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-15-espocrm-nyumon-ebook",
+  "title": "EspoCRM 入門｜顧客管理とテレアポの通話記録を、共有レンタルサーバーに日本語で立てる本",
+  "desc": "オープンソースの顧客管理システム「EspoCRM」を、共有レンタルサーバーに日本語で立てて、テレアポの通話記録と商談の管理に使い始めるまでを解説した電子書籍『EspoCRM 入門』の紹介です。EspoCRM 10.0.6 で、同梱の .ht",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "espocrm",
+   "電子書籍",
+   "oss",
+   "crm",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-15-excalidraw-nyumon-ebook",
+  "title": "Excalidraw 入門｜手書き風ホワイトボードを自社サーバーに立て、共同編集と共有リンクを社外に出さずに使う本",
+  "desc": "手書き風のホワイトボード「Excalidraw」を自社のサーバーに Docker で立て、会議や設計の図を社外のクラウドに出さずに、共同編集と共有リンクを社内で使えるようにするまでを解説した電子書籍『Excalidraw 入門』の紹介です。",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "excalidraw",
+   "電子書籍",
+   "oss",
+   "ホワイトボード",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-15-fixmystreet-nyumon-ebook",
+  "title": "FixMyStreet 入門｜道路の穴・不法投棄を住民が地図で通報する仕組みを、日本語と日本の市区町村の境界で立てる本",
+  "desc": "道路の穴や不法投棄、切れた街灯を住民が地図と写真で通報するオープンソース「FixMyStreet」を、Docker で立て、日本語の画面と日本の市区町村・区の境界で受け付けられるようにするまでを解説した電子書籍『FixMyStreet 入門",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "fixmystreet",
+   "電子書籍",
+   "oss",
+   "住民通報",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-15-freescout-nyumon-ebook",
+  "title": "FreeScout 入門｜info@・support@ の問い合わせメールをチームで管理するヘルプデスクを共有レンタルサーバーに日本語で立てる本",
+  "desc": "問い合わせメールをチームで扱うオープンソースのヘルプデスク FreeScout を、共有レンタルサーバーに日本語で立てて使い始めるまでを書いた電子書籍『FreeScout 入門』の紹介です。FreeScout 1.8.236 を実際に入れ、",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "freescout",
+   "電子書籍",
+   "oss",
+   "ヘルプデスク",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-15-guacamole-nyumon-ebook",
+  "title": "Apache Guacamole 入門｜VPN を配らずにブラウザから社内の PC・サーバーへ SSH・RDP・VNC でつなぐ本（日本語・2段階認証・総当たり対策）",
+  "desc": "ブラウザだけで社内の PC・サーバーに SSH・RDP・VNC でつなぐオープンソース Apache Guacamole を、自社のサーバーに Docker で立てて社員に使ってもらうまでを書いた電子書籍『Apache Guacamole ",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "guacamole",
+   "電子書籍",
+   "oss",
+   "リモート接続",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-15-kouchou-ai-nyumon-ebook",
+  "title": "広聴AI 入門｜アンケートやパブコメの意見をAPIキーなし・完全ローカルでAI分析する本（導入・gemma4:e4b・落とし穴11個）",
+  "desc": "アンケートの自由記述やパブリックコメントを AI でグループ分けして地図とレポートにするオープンソース「広聴AI」を、OpenAI の API キーなしで自社の機械の中だけで動かすまでを書いた電子書籍『広聴AI 入門』の紹介です。GPU な",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "kouchouai",
+   "電子書籍",
+   "oss",
+   "意見分析",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-15-krayin-nyumon-ebook",
+  "title": "Krayin CRM 入門｜商談をかんばんで動かす顧客管理を共有レンタルサーバーに日本語で立てる本（404・500・真っ白の直し方）",
+  "desc": "MIT ライセンスのオープンソースの顧客管理 Krayin CRM を、共有レンタルサーバーのサブディレクトリに日本語で立て、商談をかんばんのカードで動かすまでを書いた電子書籍『Krayin CRM 入門』の紹介です。全部のページが 404",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "krayin",
+   "電子書籍",
+   "oss",
+   "crm",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-15-leantime-nyumon-ebook",
+  "title": "Leantime 入門｜Excel の工程表をやめて案件管理を自社サーバーで日本語で回す本（マイルストーン・タイムシート・CSV 移行）",
+  "desc": "プロジェクト管理のオープンソース Leantime を自社のサーバーに Docker で立て、10〜30人の会社の案件管理を日本語の画面で回すまでを書いた電子書籍『Leantime 入門』の紹介です。v3.13.2 で本家の日本語訳を数え、",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "leantime",
+   "電子書籍",
+   "oss",
+   "プロジェクト管理",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-15-libredesk-nyumon-ebook",
+  "title": "LibreDesk 入門｜メールとチャットの問い合わせを1つの受信トレイで受けるヘルプデスクを自社の VPS に日本語で立てる本（導入・日本語化・使い方）",
+  "desc": "メールとサイトのチャットを1つの受信トレイにまとめるオープンソースのヘルプデスク LibreDesk を、自社の VPS に日本語で立てて使い始めるまでを書いた電子書籍『LibreDesk 入門』の紹介です。公式のイメージでは日本語にならな",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "libredesk",
+   "電子書籍",
+   "oss",
+   "ヘルプデスク",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-15-listmonk-nyumon-ebook",
+  "title": "listmonk 入門｜メルマガ・お知らせ配信を自社サーバーで日本語で（導入・特定電子メール法の表示・配信停止）",
+  "desc": "メール配信のオープンソース listmonk を自社のサーバーに Docker で立て、日本語の画面でお知らせやメルマガを配信し、配信停止を自動で受け付けるまでを書いた電子書籍『listmonk 入門』の紹介です。v6.2.0 で、日本語訳",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "listmonk",
+   "電子書籍",
+   "oss",
+   "メール配信",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-15-nocodb-nyumon-ebook",
+  "title": "NocoDB 入門｜Excel の顧客・案件・備品台帳を社内の Web データベースに移す本（日本語化・Excel 取り込み・バックアップ）",
+  "desc": "NocoDB 2026.10.1 を Docker で立て、Excel の顧客・案件・備品台帳を社員がブラウザで同時に使える台帳に移すまでを書いた電子書籍の紹介です。画面の日本語を数えて80.1%から97.8%にし、Excel の日付が数字",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "nocodb",
+   "電子書籍",
+   "oss",
+   "データベース",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-15-ocrmypdf-nyumon-ebook",
+  "title": "OCRmyPDF 入門｜スキャンした請求書・契約書・FAX・縦書きを、日本語で検索できる PDF にする本",
+  "desc": "オープンソースの OCRmyPDF で、スキャンした請求書・契約書・FAX・縦書きの書類を日本語で検索できる PDF にし、フォルダに入れるだけで回すまでを書いた電子書籍の紹介です。自作の日本語見本6種を docker 版と pip 版で9",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "ocrmypdf",
+   "電子書籍",
+   "oss",
+   "ocr",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-15-ohif-orthanc-nyumon-ebook",
+  "title": "OHIF Viewer＋Orthanc 入門｜DICOM ビューアを院内サーバーに立て、日本語の画面で CT・MRI を開く本",
+  "desc": "ブラウザで動く DICOM ビューア OHIF Viewer と画像サーバー Orthanc を、院内のサーバー1台に Docker Compose で立てる電子書籍『OHIF Viewer＋Orthanc 入門』の紹介です。v3.13.1",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "ohif",
+   "電子書籍",
+   "oss",
+   "医療画像",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-15-openvpm-nyumon-ebook",
+  "title": "OpenVPM 日本語版 入門｜動物病院の電子カルテを自院のサーバーで動かす本（紙カルテの移行・バックアップ・AI と導入）",
+  "desc": "動物病院向けのオープンソースの電子カルテ OpenVPM を当社が日本語にした「OpenVPM 日本語版」を、自院のサーバーに Docker で立て、紙カルテを CSV で取り込み、毎日のバックアップを回すまでを書いた電子書籍の紹介です。本",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "openvpm",
+   "電子書籍",
+   "oss",
+   "動物病院",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-15-paperless-ngx-nyumon-ebook",
+  "title": "paperless-ngx 入門｜日本語の請求書・契約書を自社サーバーで検索できる形に貯める本（導入・日本語OCR・自動分類）",
+  "desc": "文書管理のオープンソース paperless-ngx を自社のサーバーに Docker で立て、日本語の請求書・契約書を検索できる形で貯めるまでを書いた電子書籍『paperless-ngx 入門』の紹介です。日本語の OCR に要る3つの設",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "paperless-ngx",
+   "電子書籍",
+   "oss",
+   "文書管理",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-15-pdfmathtranslate-nyumon-ebook",
+  "title": "PDFMathTranslate 入門｜英語の論文・仕様書の PDF を数式と図表を保ったまま、社外に出さず日本語にする本",
+  "desc": "英語の PDF を数式・図表を保ったまま日本語にする OSS「PDFMathTranslate（pdf2zh）」を、自社のサーバーに入れて社外に出さずに使うまでを書いた電子書籍の紹介です。pdf2zh 1.9.11 で英語の論文15ページを",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "pdfmathtranslate",
+   "電子書籍",
+   "oss",
+   "pdf翻訳",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-15-penpot-nyumon-ebook",
+  "title": "Penpot 入門｜デザインの共有を自社サーバーで。日本語の書体・取引先の招待・社外に出さない設定まで確かめた電子書籍",
+  "desc": "Figma の代わりになるオープンソースのデザインシステム Penpot を、自社のサーバーに Docker で立てて取引先と共有するまでを書いた電子書籍『Penpot 入門』の紹介です。2.19.5 を実際に立て、書き出しで日本語が豆腐に",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "penpot",
+   "電子書籍",
+   "oss",
+   "デザイン",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-15-planka-nyumon-ebook",
+  "title": "Planka 入門｜Trello の代わりのカンバンを自社サーバーで日本語で使う本（導入・白画面の直し方・ライセンス）",
+  "desc": "カンバンのオープンソース Planka を自社のサーバーに Docker で立て、日本語の画面で社員に使ってもらうまでを書いた電子書籍『Planka 入門』の紹介です。BASE_URL の食い違いで画面が真っ白になる落とし穴、翻訳率約88%",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "planka",
+   "電子書籍",
+   "oss",
+   "カンバン",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-15-rustdesk-nyumon-ebook",
+  "title": "RustDesk 入門｜リモートデスクトップの中継サーバーを自社に立てる本（鍵の強制・社内配布・取引先への一時接続）",
+  "desc": "TeamViewer や AnyDesk の代わりに、RustDesk の中継サーバー（hbbs/hbbr）を自社のサーバーに Docker で立て、社員と取引先のPCを自社経由でつなぐまでを書いた電子書籍『RustDesk 入門』の紹介で",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "rustdesk",
+   "電子書籍",
+   "oss",
+   "リモートデスクトップ",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-15-sculta-nyumon-ebook",
+  "title": "Sculta 入門｜AI に日本語で頼んで部品の3D CADデータを作る本（導入・使い方・STEP書き出し）",
+  "desc": "部品の形を文章で書いて3Dにするオープンソースの AI CAD「Sculta」を、Claude Code に日本語で頼んで使い、社内の CAD で開ける STEP にするまでを書いた電子書籍『Sculta 入門』の紹介です。面取りを穴のあと",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "sculta",
+   "電子書籍",
+   "oss",
+   "cad",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-15-theyworkforyou-nyumon-ebook",
+  "title": "TheyWorkForYou 入門｜国会会議録を日本語で全文検索できるサイトを自前で立てる本（取り込み・郵便番号から議員・参議院の賛否）",
+  "desc": "英国 mySociety のオープンソース TheyWorkForYou を日本の国会会議録で動かし、議員の発言を日本語で全文検索できるサイトを自前で立てるまでを書いた電子書籍『TheyWorkForYou 入門』の紹介です。2026年6月",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "theyworkforyou",
+   "電子書籍",
+   "oss",
+   "国会会議録",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-15-vaultwarden-nyumon-ebook",
+  "title": "Vaultwarden 入門｜社内のパスワード管理を自社サーバーで（部署ごとの共有・退職時の手順・2段階認証の必須化）",
+  "desc": "Bitwarden 互換のパスワード管理 Vaultwarden を自社のサーバーに Docker で立て、社員のパスワードと部署で共有しているアカウントを部署ごとに分けて管理するまでを書いた電子書籍『Vaultwarden 入門』の紹介で",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "vaultwarden",
+   "電子書籍",
+   "oss",
+   "パスワード管理",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-15-vikunja-nyumon-ebook",
+  "title": "Vikunja 入門｜Todoist・Trello の代わりのタスク管理を自社サーバーで日本語で使う本（導入・設計・バックアップ）",
+  "desc": "タスク管理のオープンソース Vikunja を自社のサーバーに Docker で立て、日本語の画面で社員に使ってもらうまでを書いた電子書籍『Vikunja 入門』の紹介です。v2.6.0 で日本語の翻訳を数えて残る英語の消し方を2つに分けた",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "vikunja",
+   "電子書籍",
+   "oss",
+   "タスク管理",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-15-zammad-nyumon-ebook",
+  "title": "Zammad 入門｜問い合わせ窓口を自社サーバーで回すヘルプデスクの本（導入・日本語化・自動返信・SLA と祝日）",
+  "desc": "問い合わせ管理（ヘルプデスク）のオープンソース Zammad を自社のサーバーに Docker で立て、日本語の画面で部署ごとに問い合わせを受け、受付番号つきで自動返信し、返事の遅れを営業時間で見るまでを書いた電子書籍『Zammad 入門』",
+  "date": "2026-12-15",
+  "src": "articles",
+  "tags": [
+   "zammad",
+   "電子書籍",
+   "oss",
+   "ヘルプデスク",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-14-claude-code-mcp-ebook",
+  "title": "Claude Code 活用事例｜MCP対応の電子書籍を読ませて、AIと業務システムを導入する『AIシステム基盤の作り方』",
+  "desc": "電子書籍『AIシステム基盤の作り方』は MCP に対応しています。購入すると自分専用の URL が届き、Claude Code に1行で足せば、AI が本を読んで解説しながら、本で紹介している15の業務システムを GitHub から取ってき",
+  "date": "2026-12-14",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-14-ai-system-kiban-ouen",
+  "title": "『AIシステム基盤の作り方』を下書きの版から応援して読めるようにしました｜完全版まで・EPUB・AIと一緒に読む",
+  "desc": "電子書籍『AIシステム基盤の作り方 ── 会社の業務をAIで自動化する MCP対応の業務システムとAI手順書』を、X-Direct Kurage Mind で下書きの版から応援（購入）して読めるようにしました。応援してくださった方は完全版が",
+  "date": "2026-12-14",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-14-xdirect-kurage-mind",
+  "title": "X-Direct Kurage Mind を始めました｜電子書籍の制作を、ファンが応援する場所",
+  "desc": "X-Direct Kurage Mind を始めました。作者が書いている途中の電子書籍を下書きの版から公開し、読者（ファン）に応援してもらう場所です。応援は本の購入で、そのお金が作者の制作を支えます。応援した方は完全版が出たあともずっと読め",
+  "date": "2026-12-14",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-14-kurage-mind-store",
+  "title": "電子書籍の販売システム Kurage Mind-Store を開発しました｜書いている途中から、ファンが応援して読める",
+  "desc": "書いている途中の電子書籍を「下書きの版」から公開し、ファンに応援（購入）してもらいながら、同じ場所で完全版まで書き進める販売システム Kurage Mind-Store を開発しました。応援した人は完全版が出たあともずっと読め、EPUB で",
+  "date": "2026-12-14",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-13-digital-democracy-ai-seiji-system",
+  "title": "デジタル民主主義とAI政治のシステム｜国会トラッカー・広聴AI・合意形成AIを名古屋で作る（南京と名古屋のご縁から）",
+  "desc": "名古屋でAIシステムを開発している株式会社エクスブリッジが作ってきた、国会と政治のためのシステムを全部紹介します。国会の質疑と答弁をテーマごとに集める国会トラッカー、国会議員の発言ログ、質問主意書アシスト、省庁トラッカー、住民の声を地図にす",
+  "date": "2026-12-13",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-12-shihonshugi-mondai-kabuand-kakoku-rodo",
+  "title": "資本主義の問題とカブアンド｜株主101万人が手にした株より、価値のある本を届けたい。過酷な労働から、AIで人を解放するために",
+  "desc": "資本を持つ人が得をし、いちばん下で働く人ほど過酷な労働を強いられる。中身ではなく、成功者の物語でお金が動く。私は、いまの資本主義には問題があると考えています。多重下請けの現場で体をこわし、人を雇う側でも満足な給料を払えず、夜の病院では激務が",
+  "date": "2026-12-12",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-11-ai-system-kiban-ebook",
+  "title": "電子書籍『AIシステム基盤の作り方』を準備しています｜会社の業務をAIで自動化する、MCP対応の業務システムとAI手順書",
+  "desc": "電子書籍『AIシステム基盤の作り方 ── 会社の業務をAIで自動化する MCP対応の業務システムとAI手順書』を準備しています。AIが業務システムを直接扱えるようにし、会社の決まりを手順書にしてAIに渡すと、AIは会社のやり方を守りながら仕",
+  "date": "2026-12-11",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-11-sagyou-tejunsho-gyoumu-manual-kanri-kurage-ai-tejunsho",
+  "title": "作業手順書・業務マニュアルを版で管理｜AIも人も1行ずつ記録する Kurage AI 手順書（デモあり）",
+  "desc": "作業手順書・業務マニュアルを、直した理由つきの版で管理し、作業のたびに1行ずつ「済み・まだ・対象外」と確かめたことを残すシステム「Kurage AI 手順書」を開発しました。AI（MCP）は手順書を読んで記録し、直す案を出せますが、書き換え",
+  "date": "2026-12-11",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-11-oss-contribute-docspell-pr-merge-build",
+  "title": "OSS コントリビュートの実録｜Docspell の日本語化のプルリクエストがマージされた直後に、本家のビルドを壊して直した話",
+  "desc": "書類管理OSS「Docspell」に出した日本語化のプルリクエスト（160ファイル）が、出してから98日後にマージされました。ところが同じ時間に別のプルリクエストが画面の文言を足していて、マージの直後から本家の master のビルドが落ち",
+  "date": "2026-12-11",
+  "src": "articles",
+  "tags": [
+   "oss",
+   "github",
+   "elm",
+   "docspell",
+   "翻訳"
+  ]
+ },
+ {
+  "slug": "2026-12-11-sculta-ai-cad-nihongo-dounyu-kit",
+  "title": "AI CAD の Sculta を日本語で使う｜STEP の穴を円筒のまま残す決まり・日本語の刻印・AI に頼むときの注意を実測",
+  "desc": "AI に3Dの部品を作らせるオープンソース Sculta（v0.4.6）を、町工場でよく作る部品10個で確かめた記録です。STEP の穴が本物の円筒になる条件（面取りの順番）、日本語の文字が使えないことと書体から作る方法、AI から使う窓口",
+  "date": "2026-12-11",
+  "src": "articles",
+  "tags": [
+   "sculta",
+   "cad",
+   "3d",
+   "mcp",
+   "oss"
+  ]
+ },
+ {
+  "slug": "2026-12-10-kokumin-minshuto-kojin-joho-roei-keii",
+  "title": "国民民主党の個人情報漏えい｜1か月前に党サポマイページの本人確認を指摘していた経緯",
+  "desc": "国民民主党は2026年12月9日、党サポマイページの総合受付フォームへの不正アクセスで、党員・サポーター最大924名の個人情報が漏えいしたと公表しました。当社は11月8日に、同じ党サポマイページの本人確認の作りとセキュリティヘッダーについて",
+  "date": "2026-12-10",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-10-ai-ni-shigoto-wo-makaseru-shikumi-ai-dake-no-kaisha",
+  "title": "AIに仕事を全部任せられる仕組みを作った｜AIだけが仕事をする会社の財務会計・開発・メール・通販・広告",
+  "desc": "財務会計、システム開発、メール業務、タスク管理、ネット通販業務、プロモーション、マーケティング（Search Console・Google アナリティクス・Google 広告）まで、AIに仕事を全部任せられる仕組みを作りました。業務ごとのA",
+  "date": "2026-12-10",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-10-keihi-seisan-system-on-premise-kurage-keihi-seisan",
+  "title": "経費精算システムをオンプレミスで｜領収書を撮ると日付と金額が入る Kurage 経費精算（デモあり）",
+  "desc": "旅費交通費や立て替えた経費を、スマホで申請し、上司が承認し、経理が確認して支払うまで進める経費精算システム「Kurage 経費精算」を開発しました。領収書の写真からOSSのOCRで日付・金額・支払先・登録番号を入れ、弥生会計に取り込める仕訳",
+  "date": "2026-12-10",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-09-nagoya-influenza-gakkyu-w49",
+  "title": "名古屋市の学級閉鎖は379件、インフルエンザは南区が定点当たり36.33——区ごとの数字（第49週）",
+  "desc": "名古屋市の集団かぜによる学級閉鎖・学年閉鎖・休校は、今シーズン（9月〜）12月9日判明分までで379件。区ごとのインフルエンザは、第49週（11月30日〜12月6日）の定点当たりで南区36.33がいちばん多く、市全体は18.74でした。市の",
+  "date": "2026-12-09",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-09-docling-nihongo-pdf-hyo-jissoku",
+  "title": "Docling の使い方と実測｜日本語の注文書 PDF を表ごと Markdown にする実装と、スキャン PDF で OCR に回ったときの結果",
+  "desc": "Docling（PDF や Office の書類を、表ごと構造化して Markdown などにする Python のライブラリ）を、AI-OCR の製品「Kurage OCR Work」の中でどう呼んでいるかの記録です。変換の設定、Tess",
+  "date": "2026-12-09",
+  "src": "articles",
+  "tags": [
+   "docling",
+   "pdf",
+   "python",
+   "ocr",
+   "markdown"
+  ]
+ },
+ {
+  "slug": "2026-12-09-chrome-devtools-mcp-nashi-cdp-python",
+  "title": "Chrome DevTools MCP を入れずに、CDP に websocket で直接つなぐ Python を Claude Code に書かせる｜スマホ幅は window-size では出ない（実測）",
+  "desc": "当社は Chrome DevTools MCP を入れていません。Chrome DevTools Protocol（CDP）に websocket で直接つなぐ短い Python のスクリプトを Claude Code に書かせ、走らせて結",
+  "date": "2026-12-09",
+  "src": "articles",
+  "tags": [
+   "chrome",
+   "cdp",
+   "claudecode",
+   "python",
+   "e2e"
+  ]
+ },
+ {
+  "slug": "2026-12-09-pdf-markdown-henkan-hikaku-jissoku",
+  "title": "PDF to Markdown｜PDF を Markdown に変換する方法を日本語の PDF で比べた（pypdfium2・pdfplumber・MarkItDown・Docling・OCR の使い分け）",
+  "desc": "PDF を Markdown に変換する方法を、同じ日本語の PDF に当てて比べた記録です。文字の入った注文書、4ページの報告書、スキャンした注文書を、pypdfium2・pdfplumber・MarkItDown・Docling・OCR",
+  "date": "2026-12-09",
+  "src": "articles",
+  "tags": [
+   "pdf",
+   "markdown",
+   "python",
+   "pdfplumber",
+   "ocr"
+  ]
+ },
+ {
+  "slug": "2026-12-09-puppeteer-gamen-rokuga-cdp-ffmpeg",
+  "title": "Puppeteer で Web アプリの操作を録画して mp4 にする｜page.screencast() が動かず、CDP の Page.startScreencast と ffmpeg で束ねた実装",
+  "desc": "Puppeteer（puppeteer-core）でブラウザのゲームを自動で操作し、その画面を録画して mp4 にする実装の記録です。組み込みの page.screencast() が当社の環境で動かなかったので、CDP の Page.st",
+  "date": "2026-12-09",
+  "src": "articles",
+  "tags": [
+   "puppeteer",
+   "chrome",
+   "ffmpeg",
+   "nodejs",
+   "cdp"
+  ]
+ },
+ {
+  "slug": "2026-12-09-markitdown-nihongo-excel-pdf-jissoku",
+  "title": "MarkItDown の使い方と実測｜日本語の Excel・Word・PowerPoint・PDF を Markdown に変換して、スキャン PDF は空で返ると確かめた記録",
+  "desc": "MarkItDown（Microsoft の、PDF や Office の書類を Markdown にする Python のライブラリ）を、日本語の見積書・報告書・提案資料・注文書で動かして測った記録です。Excel の結合セルと複数シート",
+  "date": "2026-12-09",
+  "src": "articles",
+  "tags": [
+   "markitdown",
+   "markdown",
+   "python",
+   "pdf",
+   "ocr"
+  ]
+ },
+ {
+  "slug": "2026-12-09-qwen-vs-gemma4-japanese-judgment",
+  "title": "Qwen と Gemma 4 を日本語の判定で比べた記録｜短い即断は Qwen3.5-4B、長文の賛否の読み取りは Ollama の Gemma 4 にした理由",
+  "desc": "Qwen3.5-4B と Gemma 4 を、当社のサーバーで日本語の判定の仕事に使って比べた記録です。8択の表情えらびは Qwen3.5-4B が約110ミリ秒で10問中10問、長いコメントの賛否の読み取りは 45〜50% にとどまり、O",
+  "date": "2026-12-09",
+  "src": "articles",
+  "tags": [
+   "qwen",
+   "gemma4",
+   "ollama",
+   "ローカルllm",
+   "python"
+  ]
+ },
+ {
+  "slug": "2026-12-09-claude-code-hooks-stop-hook-jitsurei",
+  "title": "Claude Code hooks の設定と実例｜Stop フックで AI の返事を機械に確かめさせ、決まりを忘れても止まるようにした記録",
+  "desc": "Claude Code の hooks（フック）を、当社が実際に設定して使っている1本を例に書いた記録です。返事が終わるたびに動く Stop フックの設定、呼ばれる Python のスクリプト、止めた回数の記録、使ってみて分かった判定の限界",
+  "date": "2026-12-09",
+  "src": "articles",
+  "tags": [
+   "claudecode",
+   "hooks",
+   "python",
+   "ai",
+   "mcp"
+  ]
+ },
+ {
+  "slug": "2026-12-09-claude-code-subagent-kurage-ocr-work",
+  "title": "Claude Code subagent（サブエージェント）の使い方と実例｜技術記事7本を7つに分けて書かせ、返ってきた報告を親が確かめ直した記録",
+  "desc": "Claude Code のサブエージェント（subagent）に仕事を分けた実例の記録です。当社は自作の定義ファイルを置かず、組み込みの汎用のサブエージェントに依頼文で役目を渡しています。技術記事7本の下書きを7つに分けたときの依頼文の型、",
+  "date": "2026-12-09",
+  "src": "articles",
+  "tags": [
+   "claudecode",
+   "subagent",
+   "aiagent",
+   "paddleocr",
+   "開発手法"
+  ]
+ },
+ {
+  "slug": "2026-12-09-claude-code-skills-kurage-ai-mail",
+  "title": "Claude Code skills の書き方と実例｜Agent Skills の SKILL.md でメール送信の作法を AI に守らせた Kurage AI Mail",
+  "desc": "Claude Code の skills（Agent Skills）を、製品に同梱して使っている実例の記録です。AI駆動メール「Kurage AI Mail」に入れている SKILL.md の中身と、その skill が呼ぶ MCP の窓口",
+  "date": "2026-12-09",
+  "src": "articles",
+  "tags": [
+   "claudecode",
+   "agentskills",
+   "mcp",
+   "python",
+   "メール"
+  ]
+ },
+ {
+  "slug": "2026-12-09-gemma4-ollama-api-think-false-kurage-light-chatbot",
+  "title": "Gemma 4 を Ollama API で使う実装｜think: false を付けないと応答が空になる穴と、AIチャットボット Kurage Light ChatBot での指定",
+  "desc": "Gemma 4 を Ollama の API から業務システムで呼ぶときの実装の記録です。Gemma 4 は思考型のモデルなので、think: false を付けないと response が空で done_reason が length に",
+  "date": "2026-12-09",
+  "src": "articles",
+  "tags": [
+   "gemma4",
+   "ollama",
+   "ローカルllm",
+   "php",
+   "python"
+  ]
+ },
+ {
+  "slug": "2026-12-09-hyperframes-html-douga-pv-jidou-seisei",
+  "title": "HyperFrames で HTML から動画をレンダリング｜spec の JSON 1枚から製品PVを組み立てる kpvgen の実装（縦長 1080×1920・GSAP）",
+  "desc": "HyperFrames で HTML から動画をレンダリングする実装の記録です。場面・テロップ・ナレーションを書いた JSON 1枚から、Python で HTML と GSAP のタイムラインを組み立て、npx hyperframes r",
+  "date": "2026-12-09",
+  "src": "articles",
+  "tags": [
+   "hyperframes",
+   "gsap",
+   "python",
+   "ffmpeg",
+   "動画生成"
+  ]
+ },
+ {
+  "slug": "2026-12-09-mcp-server-tsukurikata-php-kurage-tenken",
+  "title": "MCPサーバーの作り方｜PHP 1ファイル・依存ライブラリなしで自作した stdio ブリッジと、認証つきの窓口（設備点検アプリ Kurage 点検の実装）",
+  "desc": "MCPサーバーを PHP 1ファイル・依存ライブラリなしで自作した記録です。手元のパソコンに置く stdio のブリッジと、製品側に開ける HTTP の窓口（?api=mcp）の2つに分け、合言葉での認証、間違いが続いた接続元を止める仕組み",
+  "date": "2026-12-09",
+  "src": "articles",
+  "tags": [
+   "mcp",
+   "php",
+   "claudecode",
+   "jsonrpc",
+   "ai"
+  ]
+ },
+ {
+  "slug": "2026-12-09-paddleocr-nihongo-ocr-kurage-ocr-work",
+  "title": "PaddleOCR で日本語の注文書を読む実装｜pypdfium2・Tesseract・Docling と使い分けた AI-OCR の Kurage OCR Work",
+  "desc": "PaddleOCR で日本語の注文書を読む実装の記録です。PDF は pypdfium2 で画像にし、PaddleOCR 3.7 を CPU で動かし、読んだ文字を行にまとめ直して項目を拾います。Tesseract・OCRmyPDF・Doc",
+  "date": "2026-12-09",
+  "src": "articles",
+  "tags": [
+   "paddleocr",
+   "ocr",
+   "python",
+   "pypdfium2",
+   "docling"
+  ]
+ },
+ {
+  "slug": "2026-12-09-playwright-claude-code-gamen-kakunin-kurage-tenken",
+  "title": "Playwright MCP を入れずに、Claude Code に Playwright のスクリプトで画面を確かめさせる｜スマホ幅・偽カメラ・横はみ出しを Kurage 点検で確認",
+  "desc": "Claude Code に作らせた画面を、実際のブラウザで確かめさせている方法の記録です。当社は Playwright MCP を入れていません。Playwright（Python）と Chrome のスクリプトを AI に書かせて走らせ、",
+  "date": "2026-12-09",
+  "src": "articles",
+  "tags": [
+   "playwright",
+   "claudecode",
+   "e2e",
+   "python",
+   "chrome"
+  ]
+ },
+ {
+  "slug": "2026-12-09-whisper-mojiokoshi-whisper-cpp-kurage-ai-mom",
+  "title": "Whisper の文字起こしを自社サーバーで実装｜whisper.cpp と large-v3-turbo で作った AI議事録システム Kurage AI MOM",
+  "desc": "Whisper の文字起こしを、自社のサーバーの中だけで動かした実装の記録です。whisper.cpp をビルドし、large-v3-turbo のモデルを置き、ffmpeg で 16kHz モノラルに直して whisper-cli を呼び",
+  "date": "2026-12-09",
+  "src": "articles",
+  "tags": [
+   "whisper",
+   "whispercpp",
+   "文字起こし",
+   "ffmpeg",
+   "php"
+  ]
+ },
+ {
+  "slug": "2026-12-09-qr-code-sumaho-app-kaihatsu-2days-kurage-tenken",
+  "title": "QRコードのスマホアプリ開発を2日で｜iPhone・Android 両対応の設備点検アプリを、御社の設備に合わせてつくる Kurage 点検",
+  "desc": "設備に貼った QRコードをスマホのカメラで撮ると、その設備の点検表が開き、良・不良と写真を記録できる業務アプリを、1日4時間×2日で、御社と一緒にバイブコーディングで開発します。iPhone でも Android でも、アプリを入れずにブラ",
+  "date": "2026-12-09",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-09-qr-yomitori-browser-getusermedia-zxing",
+  "title": "QRコード読み取りをブラウザで実装｜getUserMedia と ZXing で iPhone・Android 両対応にした設備点検アプリ Kurage 点検",
+  "desc": "スマホのブラウザだけで QRコードを読み取る実装の記録です。getUserMedia でカメラの映像を出し、使えない端末では input の capture で写真入力へ切り替え、読み取りはサーバー側の ZXing（PHP）で行います。iP",
+  "date": "2026-12-09",
+  "src": "articles",
+  "tags": [
+   "getusermedia",
+   "zxing",
+   "qrコード",
+   "php",
+   "javascript"
+  ]
+ },
+ {
+  "slug": "2026-12-08-setsubi-tenken-app-qr-kurage-tenken",
+  "title": "設備点検アプリをQRコードで｜紙の点検表をスマホの記録に変える Kurage 点検（デモあり）",
+  "desc": "設備に貼ったQRコードをスマホで撮ると、その設備の点検表が開く設備点検アプリ「Kurage 点検」を作りました。消火器・AED・フォークリフト・社用車の日常点検を良・不良と写真で記録し、点検を忘れている設備と不良のある設備が一覧の上に数で出",
+  "date": "2026-12-08",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-08-ai-kudo-mail-kurage-ai-mail",
+  "title": "AI駆動メールとは｜メール・タスク管理・AI をひとつに。メールで来た仕事を、手順書どおりに AI が進める Kurage AI Mail",
+  "desc": "AI駆動メールとは、メール・タスク管理・AI をひとつにして、メールで来た仕事を、会社の手順書どおりに AI が進める考え方です。メールが届くと仕事の1件になり、AI が手順書を引いて進め、止まるところで人が決め、やったことが1行ずつ残りま",
+  "date": "2026-12-08",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-08-mail-kyoyu-system-hikaku-dragapp-kurage-ai-mail",
+  "title": "メール共有システム比較｜DragApp にない「手順書」。AI を会社のやり方どおりに進めさせる Kurage AI Mail",
+  "desc": "メール共有システムの DragApp と Kurage AI Mail を比較しました。どちらもメールを看板（カンバン）で管理し、MCPサーバーで AI が操作できます。一番の違いは手順書です。Kurage AI Mail は、業務の流れと",
+  "date": "2026-12-08",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-07-claude-code-smartphone-onsei-kurage-ai-mail",
+  "title": "Claude Code をスマホから音声入力で使う｜メーラーの中に「AI に頼む」画面を作った Kurage AI Mail",
+  "desc": "Kurage AI Mail の新しい機能「AI に頼む」の紹介です。メーラーの中から、メールの URL を付けて Claude Code に仕事を頼めます。スマホでも使え、音声入力で頼んで、返事を読み上げで聞けます。道具を使う前の確認は、",
+  "date": "2026-12-07",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-07-ai-tejunsho-mail-kurage-ai-mail",
+  "title": "AIへの指示を手順書にする｜メールのURLと「出荷連絡して」だけで、やること・確かめること・止まるところが決まる Kurage AI Mail",
+  "desc": "Kurage AI Mail の新しい機能「手順書」の紹介です。問合せ・注文・出荷のメールごとに、AI がやること・確かめること・止まるところを書いておくと、メールの URL や短い指示だけで AI が手順書を引いて進め、1行ずつ記録を付け",
+  "date": "2026-12-07",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-07-mcp-server-claude-skills-ai-mail-kurage-ai-mail",
+  "title": "AIが操作する、タスク管理できるWebメーラー｜MCPサーバーとClaude Skillsに対応した Kurage AI Mail",
+  "desc": "Kurage AI Mail は、AI が操作する、タスク管理できる Web メーラーです。ウェブメール Roundcube の受信箱を「要対応・相手待ち・完了」の看板にし、MCP サーバーでつないだ AI が、メールを読む・返信の下書きを",
+  "date": "2026-12-07",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-07-freescout-nihongo-customize-2days",
+  "title": "FreeScoutを日本語で導入・カスタマイズ｜問い合わせメールの共有を、御社の窓口に合わせて2日で使える形に",
+  "desc": "info@ や support@ に届く問い合わせメールを、チームで担当を決めて返せるオープンソースのヘルプデスク FreeScout を、御社の共有レンタルサーバーに日本語で入れ、メールボックスの受信と送信の接続、担当の割り当て、受付の自",
+  "date": "2026-12-07",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-07-copilot-tsukaenai-gyomu-koritsuka-tsugi",
+  "title": "Copilotが使えないと感じたら｜契約しただけでは業務効率化にならない理由と、次に入れるもの（AIシステム基盤とClaude Code）",
+  "desc": "Microsoft 365 Copilot を契約したのに使えない、業務効率化にならないと感じる理由は、Copilot が受注・在庫・請求などの業務のデータに手が届かないからです。非エンジニアの社員に任せるだけでは、確かめる手間が増えます。",
+  "date": "2026-12-07",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-07-ai-consultant-system-consul-chigai",
+  "title": "AIコンサルタントとシステムコンサルの違い｜経営コンサルにも開発会社にも届かないところを、経営コンサルAIエンジニアがやる",
+  "desc": "AIコンサルタントやシステムコンサルに頼むとき、だれに頼むと何が違うのか。経営コンサルは経営の課題を見つけられ、開発会社は崩れないシステムを作れます。経営の相談を聞き、作る物を決め、その場でAIで作り、動かし続けるところまでを1人でやるのが",
+  "date": "2026-12-07",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-07-keieisha-to-ai-dake-ga-shigoto-suru-kaisha",
+  "title": "経営者とAIだけが仕事する会社 エクスブリッジ｜AIでシステム開発の仕事はなくなるのか。4か月で業務システム約40個を作って分かった、これから増える仕事",
+  "desc": "AIでシステム開発の仕事はなくなるのか。4か月・120時間で中小企業の業務システムをAIで約40個作った経験から考えると、なくなるのは予算が付いていた開発の仕事で、予算が付かずに作れなかった業務システムの需要は無数にあります。増えるのは、経",
+  "date": "2026-12-07",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-07-kokumin-sokabunushi-shihon-no-bunsan",
+  "title": "国民総株主とは？みんなが株主になれば、みんなが豊かになるのか｜資本の希少価値と、カブアンドの「資本の分散」を数字で考える",
+  "desc": "国民総株主とは、国民みんなが株を持つ社会を目指す考え方です。資本家が得をするのは、資本主義の仕組みの上で、株を持つ人が少なく、資本に希少価値があるからです。みんなが株主になれば希少価値は薄まり、全員が金持ちになることは起こりません。日本の個",
+  "date": "2026-12-07",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-06-decap-nihongo-customize-2days",
+  "title": "Decap CMSを日本語で導入・カスタマイズ｜WordPressの保守から抜けて、担当者が自分で更新できるサイトを2日で",
+  "desc": "静的サイトに更新画面を付けるオープンソース Decap CMS を、日本語の管理画面で御社のサイトに入れます。難所の GitHub ログインの中継は、共有レンタルサーバーに置ける PHP 1枚で済ませ、お知らせ・実績・ブログなど御社の項目の",
+  "date": "2026-12-06",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-06-libredesk-nihongo-customize-2days",
+  "title": "LibreDeskを日本語で導入・カスタマイズ｜メールとサイトのチャットの問い合わせを、御社の窓口に合わせて2日で使える形に",
+  "desc": "メール・サイトのチャット・ヘルプセンターを1つの画面にまとめるオープンソース LibreDesk を、御社の VPS に日本語で入れ、メールの受信箱とサイトのチャットのつなぎ込み、担当の割り当てと自動化のルール、画面に残る英語の始末や社内の",
+  "date": "2026-12-06",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-06-ocrmypdf-nihongo-customize-2days",
+  "title": "OCRmyPDFを日本語で導入・カスタマイズ｜紙の請求書・契約書を、文字で検索できるPDFにする仕組みを御社の書類に合わせて2日で",
+  "desc": "スキャンした紙の書類を、文字で検索できる PDF にするオープンソース OCRmyPDF を、日本語と縦書きが読める設定で御社のサーバーに入れます。御社の書類で正答率を測ってオプションを決め、複合機の保存先のフォルダに入れるだけで検索できる",
+  "date": "2026-12-06",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-06-espocrm-nihongo-customize-2days",
+  "title": "EspoCRMを日本語で導入・カスタマイズ｜営業・テレアポの顧客管理を、御社の要件に合わせて2日で使える形に",
+  "desc": "営業・テレアポの顧客管理に使えるオープンソース EspoCRM を、御社の共有レンタルサーバーに日本語で入れ、公式の訳の誤りの修正、通話の結果の選択肢と次回の予定の項目、朝の架電リストになる一覧、kintone や Excel からの移行な",
+  "date": "2026-12-06",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-06-kouchou-ai-nihongo-customize-2days",
+  "title": "広聴AIを自社サーバーで導入・カスタマイズ｜アンケートの自由記述を、意見を外に出さずに論点の地図に",
+  "desc": "デジタル民主主義2030 のオープンソース「広聴AI」を、OpenAI などの外部の API を使わずに御社のサーバーで動かし、アンケートの自由記述・パブリックコメント・問い合わせの意見を、論点の抽出・グループ分け・概観の文まで AI でま",
+  "date": "2026-12-06",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-06-paperless-ngx-nihongo-customize-2days",
+  "title": "paperless-ngxを日本語で導入・カスタマイズ｜紙とPDFの書類を、検索できる形で御社のサーバーに2日で",
+  "desc": "紙と PDF の書類を検索できる形で一か所に貯めるオープンソース paperless-ngx を、御社のサーバーに入れ、日本語の請求書・契約書・納品書が OCR で読める設定、書類の種類と取引先の自動分類、スキャナーやメールからの取り込みの",
+  "date": "2026-12-06",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-06-ai-dake-ga-shigoto-suru-kaisha",
+  "title": "AIだけが仕事する会社｜通販サイトの運営・システム開発・販売管理・マーケティング・財務会計・総務を、チャットでAIに指示するだけにした業務自動化の事例",
+  "desc": "エクスブリッジでは、ネット通販サイトの運営、システム開発、販売管理、マーケティング、財務会計、総務のすべての業務を、チャットでAIに指示するだけで回しています。人がするのは判断と確認と「送って」の指示です。この仕組みにするために開発してきた",
+  "date": "2026-12-06",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-06-alaveteli-nihongo-customize-2days",
+  "title": "Alaveteliを日本語で導入・カスタマイズ｜情報公開請求の請求と回答を公開するオープンソースを、御社の要件に合わせて2日で使える形に",
+  "desc": "情報公開請求（行政文書の開示請求）の請求文と行政機関からの回答を、サイトで公開・検索できるオープンソース Alaveteli（英国 mySociety・WhatDoTheyKnow の中身）を、御社のサーバーに日本語で入れ、行政機関の登録、",
+  "date": "2026-12-06",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-06-anythingllm-nihongo-customize-2days",
+  "title": "AnythingLLMを日本語で導入・カスタマイズ｜社内文書に答えるAIを、御社のサーバーと文書に合わせて2日で使える形に",
+  "desc": "社内の文書に答えるAIのオープンソース AnythingLLM を、御社のサーバーと社内の Ollama で動かし、日本語で当たる埋め込みと区切り方の設定、部署ごとのワークスペースと権限、文書に無いことは無いと答えさせる日本語の指示文、社外",
+  "date": "2026-12-06",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-06-baserow-nihongo-customize-2days",
+  "title": "Baserowを日本語で導入・カスタマイズ｜Excelの台帳を社内のWebデータベースに、御社の要件に合わせて2日で使える形に",
+  "desc": "ノーコードのデータベース Baserow を、御社のサーバーに日本語で入れ、顧客・案件・備品などの台帳の設計、Excel の整形と取り込み、同じ管理番号の行を上書きする入れ直し、取引先や現場の人が入力する公開フォーム、パスワード付きの共有ビ",
+  "date": "2026-12-06",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-06-budibase-nihongo-customize-2days",
+  "title": "Budibaseを日本語で導入・カスタマイズ｜申請・承認の社内アプリを、御社の要件に合わせて2日で使える形に",
+  "desc": "ローコードの業務アプリ基盤 Budibase を御社のサーバーに入れ、顧客・案件・備品などの台帳と、社員が日本語で使う一覧・詳細・入力フォーム、申請から承認・差戻し（理由つき）・記録までの画面、Excel からの取り込み、Webhook と",
+  "date": "2026-12-06",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-06-docmost-nihongo-customize-2days",
+  "title": "Docmostを日本語で導入・カスタマイズ｜社内Wikiのオープンソースを、御社の書き方に合わせて2日で使える形に",
+  "desc": "社内Wikiのオープンソース Docmost を、御社のサーバーに日本語で入れ、部署ごとのスペースとページの階層、議事録・手順書・顧客メモのテンプレート、日本語で検索して見つかる書き方の決まり、Notion・Confluence・Markd",
+  "date": "2026-12-06",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-06-docspell-nihongo-customize-2days",
+  "title": "Docspellを日本語で導入・カスタマイズ｜書類管理のオープンソースを、御社の書類の流れに合わせて2日で使える形に",
+  "desc": "書類管理のオープンソース Docspell を、当社が作った日本語の画面で御社のサーバーに入れ、スキャナ・監視フォルダ・メールからの自動取り込みの設計、取引先・タグ・金額や支払期限の項目の設計、日本語の書類が検索で出るための設定、御社の要件",
+  "date": "2026-12-06",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-06-docuseal-nihongo-customize-2days",
+  "title": "DocuSealを日本語で導入・カスタマイズ｜電子契約のオープンソースを、御社の契約書に合わせて2日で使える形に",
+  "desc": "電子契約のオープンソース DocuSeal を、御社のサーバーに日本語で入れ、御社の契約書のテンプレート化、相手と自社の署名の順番、日本語の氏名が消えない完成PDF、バックアップ、Webhook で完成した契約書を社内のシステムに取り込む連",
+  "date": "2026-12-06",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-06-excalidraw-nihongo-customize-2days",
+  "title": "Excalidrawを日本語で導入・カスタマイズ｜手書き風のホワイトボードを、社外に図を出さずに御社の使い方に合わせて2日で使える形に",
+  "desc": "手書き風のホワイトボードのオープンソース Excalidraw を、御社のサーバーに日本語で入れ、共同編集と共有リンクの保存先を社内に置き、図を社外に出さない設定と確かめ方、図の置き場所と名前の決まり、社内の部品集や見本の図など御社の要件に",
+  "date": "2026-12-06",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-06-fixmystreet-nihongo-customize-2days",
+  "title": "FixMyStreetを日本語で導入・カスタマイズ｜地域の困りごとを地図と写真で受け付けるオープンソースを、御社の要件に合わせて2日で使える形に",
+  "desc": "道路の穴・不法投棄・街路灯の故障などを、住民が地図にピンを置いて写真つきで通報し、担当へ自動で回り、対応の状況が公開されるオープンソース FixMyStreet を、御社のサーバーに日本語で入れ、日本の市区町村と政令市の区の境界、対応機関と",
+  "date": "2026-12-06",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-06-guacamole-nihongo-customize-2days",
+  "title": "Apache Guacamoleを日本語で導入・カスタマイズ｜ブラウザから社内のPC・サーバーにつなぐ仕組みを、御社の要件に合わせて2日で使える形に",
+  "desc": "VPN やリモート接続のソフトを社員に配らずに、ブラウザだけで社内のPC・サーバーに RDP・SSH・VNC でつなぐオープンソース Apache Guacamole を、御社のサーバーに日本語で立て、SSH の日本語の表示、部署ごとの接続",
+  "date": "2026-12-06",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-06-krayin-nihongo-customize-2days",
+  "title": "Krayin CRMを日本語で導入・カスタマイズ｜営業の案件をかんばんで動かすオープンソースを、御社の営業に合わせて2日で使える形に",
+  "desc": "営業の案件をかんばんで動かすオープンソース Krayin CRM を、御社の共有レンタルサーバーに日本語で入れ、かんばんの段階の名前、リードに足す項目、権限を絞った利用者、Excel や kintone からの移行、見積の書式やメールの取り",
+  "date": "2026-12-06",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-06-listmonk-nihongo-customize-2days",
+  "title": "listmonkを日本語で導入・カスタマイズ｜メール配信のオープンソースを、御社の配信の仕方に合わせて2日で使える形に",
+  "desc": "メール配信のオープンソース listmonk を、御社のサーバーに日本語で入れ、顧客・見込み・休眠のリスト設計、Excel の名簿の取り込み、特定電子メール法の表示を入れたテンプレートと配信停止、ステップ配信の組み方や基幹・CRM との連携",
+  "date": "2026-12-06",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-06-nocodb-nihongo-customize-2days",
+  "title": "NocoDBを日本語で導入・カスタマイズ｜Excelの台帳を、御社の回し方に合わせて2日で社内のWebデータベースに",
+  "desc": "ノーコードのデータベース NocoDB を、御社のサーバーに日本語で入れ、顧客・案件・備品などの台帳の型の設計、日付や全角数字が崩れない Excel からの移行、社外から入力してもらう公開フォーム、パスワード付きの共有ビュー、役割の決め方、",
+  "date": "2026-12-06",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-06-ohif-nihongo-customize-2days",
+  "title": "OHIF Viewerを日本語で導入・カスタマイズ｜ブラウザで CT・MRI を開く DICOM ビューアを、院内のサーバーに2日で使える形に",
+  "desc": "ブラウザで動く DICOM ビューアのオープンソース OHIF Viewer を、画像をためるサーバー Orthanc と一緒に院内のサーバーへ日本語で入れ、ビューアの入口の認証、Orthanc への読むだけの中継、手元の DICOM や装",
+  "date": "2026-12-06",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-06-openvpm-nihongo-customize-2days",
+  "title": "OpenVPMを日本語で導入・カスタマイズ｜動物病院の電子カルテのオープンソースを、御院の要件に合わせて2日で使える形に",
+  "desc": "動物病院の電子カルテのオープンソース OpenVPM を、当社が日本語にした OpenVPM 日本語版で御院のサーバーに入れ、円・消費税10%・東京時間の設定、病院の情報・診療項目と料金・在庫・スタッフ・予約の種類と診察室の設定、表計算ソフ",
+  "date": "2026-12-06",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-06-pdfmathtranslate-nihongo-customize-2days",
+  "title": "PDFMathTranslateの導入・カスタマイズ｜英語のPDFを社外に出さずに日本語にする仕組みを、御社の要件に合わせて2日で使える形に",
+  "desc": "英語の論文・技術文書・海外メーカーの仕様書を、レイアウト・数式・図表を保ったまま日本語の PDF にするオープンソース PDFMathTranslate（pdf2zh）を、御社のサーバーに入れ、文書を社外に出さないローカルLLM または完全",
+  "date": "2026-12-06",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-06-penpot-nihongo-customize-2days",
+  "title": "Penpotを日本語で導入・カスタマイズ｜デザインのオープンソースを、御社の使い方に合わせて2日で使える形に",
+  "desc": "デザイン・試作のオープンソース Penpot（Figma の代わり）を、御社のサーバーに日本語で入れ、書き出しで文字が化けない日本語の書体の登録、テレメトリや社外の書体への通信を止める設定、チーム・権限・取引先の招待と共有リンクの決まり、H",
+  "date": "2026-12-06",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-06-planka-nihongo-customize-2days",
+  "title": "Plankaを日本語で導入・カスタマイズ｜Trelloと同じ使い勝手のカンバンを、御社の回し方に合わせて2日で使える形に",
+  "desc": "Trello と同じプロジェクト・ボード・リスト・カードの形で使えるカンバン Planka を、御社のサーバーに日本語で入れ、部署と案件に合わせたボードとラベルの設計、Trello からの移行、残っている英語の始末や通知の連携など御社の要件",
+  "date": "2026-12-06",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-06-rustdesk-nihongo-customize-2days",
+  "title": "RustDeskを日本語で導入・カスタマイズ｜リモートデスクトップの中継を、御社のサーバーで2日で使える形に",
+  "desc": "リモートデスクトップのオープンソース RustDesk の中継サーバー（hbbs/hbbr）を御社のサーバーに立て、鍵の強制、社員のPCに配る設定、無人アクセスの固定パスワード、取引先へのワンタイムパスワードでの一時接続、止めずに取るバック",
+  "date": "2026-12-06",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-06-theyworkforyou-nihongo-customize-2days",
+  "title": "TheyWorkForYouを日本語で導入・カスタマイズ｜国会会議録を日本語で引ける議会透明化のオープンソースを、御社の要件に合わせて2日で使える形に",
+  "desc": "英国で2004年から使われている議会透明化のオープンソース TheyWorkForYou を、日本の国会会議録で動かして御社のサーバーに入れ、日本語の全文検索、衆議院議員289人の選挙区・会派つきの一覧、郵便番号か住所から選挙区と議員を引く",
+  "date": "2026-12-06",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-06-vaultwarden-nihongo-customize-2days",
+  "title": "Vaultwardenを日本語で導入・カスタマイズ｜社内のパスワード管理を、御社の部署と退職時の手順に合わせて2日で使える形に",
+  "desc": "パスワード管理のオープンソース Vaultwarden（Bitwarden 互換）を、御社のサーバーに HTTPS で立て、部署ごとのコレクションでの共有、Chrome の書き出しや Excel の一覧からの移行、2段階認証の必須化、退職者",
+  "date": "2026-12-06",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-06-vikunja-nihongo-customize-2days",
+  "title": "Vikunjaを日本語で導入・カスタマイズ｜タスク管理のオープンソースを、御社の回し方に合わせて2日で使える形に",
+  "desc": "タスク管理のオープンソース Vikunja を、御社のサーバーに日本語で入れ、プロジェクト・チーム・ラベルの設計、Todoist・Trello・Microsoft To-Do からの移行、iPhone・Android のカレンダーとの同期、",
+  "date": "2026-12-06",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-06-zammad-nihongo-customize-2days",
+  "title": "Zammadを日本語で導入・カスタマイズ｜問い合わせ管理のオープンソースを、御社の窓口に合わせて2日で使える形に",
+  "desc": "問い合わせ管理（ヘルプデスク）のオープンソース Zammad を、御社のサーバーに日本語で入れ、部署・担当者・受付アドレス、受付番号つきの日本語の自動返信、平日9〜18時と日本の祝日で数える SLA、定型文・マクロ、Web フォームとよくあ",
+  "date": "2026-12-06",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-06-leantime-nihongo-customize-2days",
+  "title": "Leantimeを日本語で導入・カスタマイズ｜プロジェクト管理のオープンソースを、御社の要件に合わせて2日で使える形に",
+  "desc": "プロジェクト管理のオープンソース Leantime を、御社のサーバーに日本語で入れ、部署・案件・役割の設計、Excel・Trello・Asana からの移行、優先度の表記や画面の言葉など御社の要件に合わせた改修まで、1日4時間×2日で、エ",
+  "date": "2026-12-06",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "covid-ryuko-joukyou",
+  "title": "新型コロナの流行状況 最新——都道府県別の定点あたり報告数を毎週更新",
+  "desc": "2026年第49週（11月30日〜12月6日）の新型コロナウイルス感染症の報告は、全国で定点あたり1.02人（3,801人）でした。前の週（0.81人）より増えています。多いのは北海道4.56、青森県4.02、岩手県2.21です。国の感染症",
+  "date": "2026-12-06",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "influenza-ryuko-joukyou",
+  "title": "インフルエンザの流行状況 最新——都道府県別の定点あたり報告数を毎週更新",
+  "desc": "2026年第49週（11月30日〜12月6日）のインフルエンザの報告は、全国で定点あたり22.63人（84,539人）でした。前の週（15.74人）より増えています。多いのは長野県50.98、埼玉県37.59、山梨県34.09です。注意報レ",
+  "date": "2026-12-06",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-gouikeisei-ai-2days-kurage-consensus",
+  "title": "合意形成AIを2日で｜アンケート・意見募集の自由記述から、意見の割れ方と、それでも一致する点を出す、Kurage 合意形成AI（合意点マップ）",
+  "desc": "アンケート・意見募集・問い合わせの自由記述を CSV で読み、賛成・反対を押せる論点を立て、1件ずつ賛否を読み取って、意見グループと、どのグループから見ても賛成が高い合意点・グループで割れる対立点を出す仕組みを、1日4時間×2日で、御社と一",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-kouenkai-meibo-kanri-2days-kurage-chinjo-meibo",
+  "title": "後援会名簿の管理を2日で｜支持者名簿・訪問計画・陳情の進み具合・行事の出欠を事務所の中の1つの仕組みにする、Kurage 陳情・名簿",
+  "desc": "後援会員・支持者の名簿（CSV で取り込み・重複と家族の判定・宛名を世帯で1通）、地区や「3か月訪問していない」で絞った訪問の計画と地図・記録、陳情・相談の受付から行政への照会・回答・完了までの板、行事の案内と出欠を、1つにまとめる仕組みを",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-shuro-keizoku-shien-jigyosho-navi-2days-kurage-shuro",
+  "title": "就労継続支援の事業所ナビを2日で｜住所から通えるA型・B型を近い順に、公表データから消えた事業所まで見せる、Kurage 就労継続支援ナビ",
+  "desc": "住所を入れると、通える範囲の就労継続支援A型・B型・就労移行支援・就労定着支援の事業所を近い順に、定員・営業時間・電話・サイトつきで出し、市区町村ごとに半年ごとの公表件数の推移と、前は載っていていまは載っていない事業所を見せる仕組みを、1日",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-nisa-simulation-2days-kurage-nisa",
+  "title": "NISAシミュレーションを自社サイトに2日で｜枠の残り・売った分の翌年の復活・積立の幅を計算する、Kurage NISA 枠計算・試算",
+  "desc": "取引を入れると、新しいNISAの年間投資枠（つみたて120万円・成長240万円）と非課税保有限度額（簿価で1,800万円、うち成長1,200万円）の残り、売却した簿価が翌年に復活する額を年ごとに計算し、積立の幅（良かった場合・悪かった場合）",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-youkaigo-nintei-chousa-koumoku-2days-kurage-nintei",
+  "title": "要介護認定の調査項目ナビを2日で｜認定調査55問を原文のまま、区分の境目と申請の窓口まで案内する、Kurage 要介護認定ナビ",
+  "desc": "要介護認定の認定調査（基本調査）55問を、選択肢・調査項目の定義・選択肢の選択基準つきで、厚生労働省の認定調査員テキストの原文のまま見せ、区分（要支援1〜要介護5）の境目と根拠の省令、申請から認定までの流れ、全国1,912市区町村の申請の窓",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-nakunatta-ato-no-tetsuzuki-2days-kurage-aftercare-navi",
+  "title": "亡くなった後の手続き一覧を2日で｜故人の状況から当てはまる手続きだけを期限の順に、条文つきでご遺族に渡す、Kurage AfterCare Navi",
+  "desc": "故人の状況（健康保険・年金・世帯主だったか・持ち家・山林・農地・車・事業など37項目）をえらぶと、亡くなった後の手続き48件から当てはまるものだけを期限の順に残し、期限・窓口・届け出る人・持っていくもの・根拠の条文を添える仕組みを、1日4時",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-bousai-system-2days-kurage-bousai-ai-chat",
+  "title": "防災システムを2日で｜施設の住所で警報・キキクル・避難情報・ハザードを集め、警戒レベル相当といまやることを答える、Kurage 防災AIチャット",
+  "desc": "住所か現在地を入れて「逃げた方がいい？」「川が氾濫しそう？」「台風は直撃する？」と聞くと、気象庁の警報・注意報、キキクル、最寄りのアメダスの雨量、台風の接近、市区町村の避難情報と近い避難先、その場所の洪水・内水・高潮・土砂災害・津波の想定を",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-youto-chiiki-shirabekata-2days-kurage-toshikeikaku",
+  "title": "用途地域の調べ方を自社サイトに2日で｜住所から建ぺい率・容積率・市街化調整区域まで一度に返す、Kurage 都市計画ナビ",
+  "desc": "住所を入れると、その地点の用途地域と建ぺい率・容積率、市街化区域／市街化調整区域、防火地域・準防火地域、高度地区、地区計画、立地適正化計画、約20m以内の都市計画道路を一度に返す仕組みを、1日4時間×2日で、御社と一緒にバイブコーディングで",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-juyo-jikou-setsumei-hazard-map-2days-kurage-jusetsu",
+  "title": "重要事項説明のハザードマップ確認を2日で｜住所から災害4項目を根拠条文とデータ時点つきで1枚にする、Kurage 重説 災害項目チェック",
+  "desc": "物件の住所をひとつ入れると、宅地建物取引業法施行規則 第16条の4の3 が定める災害の4項目（造成宅地防災区域・土砂災害警戒区域・津波災害警戒区域・水害ハザードマップにおける所在地）を、根拠条文とデータの時点を添えて1枚の調査記録にする仕組",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-hoikushi-haichi-kijun-2days-kurage-kintai-hoiku",
+  "title": "保育士の配置基準チェックを2日で｜顔打刻の勤怠とシフトから、配置基準の不足を15分ごとに判定する、Kurage 勤怠 保育園版",
+  "desc": "入口のタブレットで顔打刻した勤怠から、クラスごとの出席児童数に対して必要な保育士の数（配置基準）を日ごと・15分ごとに判定し、不足した時間帯を赤で示し、シフトの予定でも同じ判定をして打刻の前に不足を知らせる保育園の勤怠管理を、1日4時間×2",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-shinseisho-jidou-kinyu-2days-kurage-fillout",
+  "title": "申請書の自動記入を2日で｜役所・取引先の Word・Excel・PDF の様式の空欄を、日付と会社情報だけ書式そのままで埋める、Kurage 申請書記入アシスト",
+  "desc": "役所や取引先から届く申請書の Word・Excel・PDF（旧形式の .doc・.xls も）を上げると、空欄を見つけて、日付・保存した会社情報・その申請だけの値という分かるところだけを埋め、表や余白を崩さずに元の書式のまま返す仕組みを、1",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-koukoku-hyougen-check-2days-kurage-hyogen",
+  "title": "広告表現チェックを2日で｜ホームページの No.1・最安・〇〇円〜・見積無料・許可の表示を、景品表示法と業種の決まりで点検する、Kurage 広告表現チェック",
+  "desc": "ホームページの URL を入れると、サイトを巡回して業種を判定し、「No.1」「地域最安」「〇〇円〜」「見積無料」「設立より前からの実績」「許可番号の表示」などの表現を、景品表示法・特定商取引法・業種ごとの許可の決まりに照らして、確かめたほ",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-hourei-checksheet-2days-kurage-law-checksheet",
+  "title": "法令チェックシートを2日で｜ISMS・プライバシーマーク・HACCP の法令の洗い出しを、AI のインタビューに答えるだけでチェックシートにする、Kurage 法令チェックシートAI",
+  "desc": "ジャンル（情報・個人情報、食品衛生 …）を選んで AI の質問に答えると、会社の業務や設備に当てはまる法令のチェック項目だけが、根拠の条文・やること・頻度・確かめ方・残す記録つきで並ぶ法令チェックシートの仕組みを、1日4時間×2日で、御社と",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-kensetsugyo-kyoka-koushin-kanri-2days-kurage-kensetsu",
+  "title": "建設業許可の更新管理を2日で｜顧客の許可の更新申請と決算変更届の期限を近い順に並べ、期限前にメールで知らせる、Kurage 建設業許可 期限管理",
+  "desc": "顧客の建設会社ごとに建設業許可の許可日と決算月を登録すると、有効期間の満了日・更新申請の期限・次の決算変更届の期限を建設業法と施行規則のとおりに数え、期限の近い順に並べ、期限の前にメールで知らせ、カレンダーにも入れる期限管理の仕組みを、1日",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-nyusatsu-jouhou-service-2days-kurage-nyusatsu",
+  "title": "入札情報サービスを2日で｜官公需情報ポータルサイトの入札公告を毎日取り込み、発注機関ごとに一覧・検索できる、Kurage 入札情報ナビ",
+  "desc": "中小企業庁「官公需情報ポータルサイト」の検索APIで国・自治体・独立行政法人の入札公告を毎日取り込み、発注機関ごと・都道府県ごとに一覧にし、キーワード・分類（工事・役務・物品）で探せる自社の入札情報サービスを、1日4時間×2日で、御社と一緒",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-hojokin-kensaku-2days-kurage-hojokin",
+  "title": "補助金検索を2日で｜Jグランツの公開データを毎日取り込み、会社の条件でいま応募できる補助金と締切を出す、Kurage 補助金ナビ",
+  "desc": "デジタル庁が運営する補助金申請システム「Jグランツ」の公開データを毎日取り込み、会社の地域・業種・従業員数・やりたいことから、いま応募できる補助金と、補助率・上限額・受付期間・公式ページを、地元のものを先に、締切の近い順に出す補助金検索の仕",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-houkaisei-calendar-2days-kurage-seidocal",
+  "title": "法改正カレンダーを2日で｜会社に関係する制度の変更を施行日の順に並べ、従業員数から自社の期限とやることを出す、Kurage 経営者の制度カレンダー",
+  "desc": "取適法（旧 下請法）・最低賃金・社会保険の適用拡大（106万円の壁・企業規模の要件）・カスタマーハラスメント対策の義務化・ストレスチェック・雇用保険の週10時間・子ども子育て支援金・インボイスの2割特例など、会社に降ってくる制度の変更を施行",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-chinage-joseikin-saitei-chingin-2days-kurage-chingin",
+  "title": "賃上げ助成金と最低賃金の計算を2日で｜給与台帳の時給から、下回る人・人件費の増加・業務改善助成金の目安を出す、Kurage 最低賃金・賃上げ助成金チェック",
+  "desc": "従業員の時給の一覧（給与台帳の書き出し）から、新しい地域別最低賃金を下回る人と不足額、最低賃金まで上げたときの月・年の人件費の増加、業務改善助成金を申請できるかと50・70・90円コースごとの引上げ後の最低時給・人数・助成上限・助成額の目安",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-toritekihou-taiou-2days-kurage-toriteki",
+  "title": "取適法の対応を2日で｜外注先から対象の取引先を洗い出し、発注書・支払期日・手形・価格協議の点検と記録を残す、Kurage 取適法チェック",
+  "desc": "2026年1月1日施行の取適法（中小受託取引適正化法・旧 下請法）について、取引の内容と両社の資本金・常時使用する従業員から対象の取引先を洗い出し、4つの義務と11の禁止行為（発注書の明示・60日以内の支払・手形払いの禁止・協議に応じない代",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-invoice-touroku-bangou-kakunin-2days-kurage-torihiki",
+  "title": "インボイス登録番号の確認を2日で｜取引先の一覧を国税庁の公表データとまとめて照合し、取消・失効・登記の閉鎖を見つける、Kurage 取引先チェック",
+  "desc": "取引先の一覧（会社名・13桁の法人番号・T＋13桁の登録番号のどれでも）を貼るだけで、国税庁の法人番号公表サイトと適格請求書発行事業者公表サイトの全件データから、インボイスの登録・取消・失効と、登記の閉鎖（清算・合併による解散）・商号や所在",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-kaizan-kenchi-2days-kurage-security-watch",
+  "title": "ホームページの改ざん検知を2日で｜レンタルサーバーを毎時見張り、置かれたPHP・書き換えをメールで知らせる、Kurage Security Watch",
+  "desc": "レンタルサーバー（管理者の権限が無い共有サーバー）に置いたホームページの全ファイルの大きさ・更新日時・ctime・権限を毎時見比べ、増えた・変わった PHP や .htaccess、日時を戻した書き換えを見つけ、中身をマルウェアの規則（ph",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-zeijakusei-shindan-2days-kurage-security-check",
+  "title": "ホームページの脆弱性診断を2日で｜URLだけで外から見える守りを診断・直し方を重い順に、Kurage Security Check",
+  "desc": "URL を入れるだけで、https で開けるか・証明書の期限、CSP や埋め込みの禁止などブラウザへの守りの指示、サポートの切れた PHP・古い WordPress・既知の脆弱性がある jQuery などの古い部品、入力欄の送り先を外から調",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-google-koukoku-nippo-2days-kurage-koukoku-ai-bunseki",
+  "title": "Google広告の日報を2日で｜成果ゼロの検索語・除外の衝突・予算負けを毎朝指摘、変更は承認制、Kurage 広告AI分析",
+  "desc": "Google 広告の実績を毎朝取り込み、急な増減、お金だけ使って成果ゼロの検索語、除外キーワードが入札キーワードを止めている衝突、予算や順位で表示を逃している割合、低い品質スコアを規則で指摘し、日報を LINE とメールに届け、除外キーワー",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-denwa-ai-bunseki-2days-kurage-tsuwa-ai-bunseki",
+  "title": "電話のAI分析を2日で｜失注の理由・電話で言えていないこと・折り返し漏れを毎朝LINEへ、Kurage 通話AI分析",
+  "desc": "IP 電話の着信通知メールと現場の会話の文字起こしを毎朝読み、成約・失注・検討、失注の理由、名乗り・料金の目安・到着の時刻など電話で言えていないこと、折り返しが確認できない不在着信、現場の金額トラブルの兆しをまとめて、経営者の LINE と",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-kirinuki-douga-2days-kurage-kirinuki",
+  "title": "切り抜き動画をAIで自動作成する仕組みを2日で｜テロップ付きのダイジェストと縦のショート、Kurage 切り抜き",
+  "desc": "採用動画・社員インタビュー・セミナーの録画・社長のメッセージなど、撮ったまま1本で置いてある動画から、面白い部分を AI が選び、見出しとテロップを入れたダイジェスト（横）と、話す人が真ん中に来る縦のショートを自動で作る仕組みを、御社のサー",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-qr-anketo-2days-kurage-okyakusama-anketo",
+  "title": "QRコードの来店アンケートを2日で｜4か国語・低い評価はすぐメール・集計とAIのまとめ、Kurage お客様アンケート",
+  "desc": "席やレジに置いた QR コードから、お客様がアプリなしで1分で答えられる来店アンケートを、日本語・英語・中国語・韓国語の自動切り替え、低い評価はその場でお店にメール、席や担当ごとの集計、ひと言の AI まとめ、Google の口コミへの返信",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-seo-shindan-2days-kurage-track-geo-seo",
+  "title": "SEO診断を2日で｜Google検索・AIの回答・AI検索をまとめて診断し、AIクローラーの訪問まで測る仕組み、Kurage Track & GEO & SEO",
+  "desc": "URL を1回入れるだけで、Google 検索向けの SEO、AI の回答に引用されやすいかの AEO、AI 検索に読まれるかの GEO をまとめて診断し、直すことを重い順に並べ、GPTBot・ClaudeBot などの AI クローラーが",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-aio-taisaku-2days-kurage-ai-mention-tracker",
+  "title": "AIO対策を2日で｜ChatGPTなどのAIに自社が勧められるかを毎週記録し、強化すべきキーワードを洗い出す仕組み、Kurage AI言及トラッカー",
+  "desc": "ChatGPT などの AI に「名古屋で◯◯を頼める会社は？」と聞かれたとき、自社が何番目に勧められるかを毎週記録し、ホームページから強化すべきキーワードを洗い出して、直すページと下書きまで出す AIO 対策（LLMO）の仕組みを、1日4",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-yoken-teigisho-2days-kurage-architect",
+  "title": "要件定義書を2日で｜AIと会話して目的・機能要件・未決事項を整理し、設計書まで出す仕組み、Kurage Architect",
+  "desc": "AI と会話しながら、目的・使う人・やること／やらないこと・機能要件と受入条件・データ・決めたこと・まだ決まっていないことを整理し、要件定義書と設計書（Markdown・HTML・PDF・構成図）を出す仕組みを、1日4時間×2日で、御社と一",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-anken-kanri-2days-kurage-deal-desk",
+  "title": "案件管理を2日で｜商談の記録とかんばんに、自社の製品情報を根拠にしたAIへの相談を足す仕組み、Kurage Deal Desk",
+  "desc": "顧客のメールアドレスごとに商談をまとめ、記録を残し、かんばんで段階を管理し、止まっている商談に色を付ける案件管理に、自社の製品・価格・資料を根拠にした AI への相談を足して、1日4時間×2日で、御社と一緒にバイブコーディングで進めます。K",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-daiyoryo-file-soshin-2days-kurage-fileshare",
+  "title": "大容量ファイル送信を2日で｜取引先ごとのフォルダと期限つきリンクで、図面や写真を自社サーバーから送って受け取る仕組み、Kurage ファイル共有",
+  "desc": "図面・写真・動画・見積書など、メールに添付できない大きなファイルを、取引先ごとの専用フォルダと期限つきの共有リンクで、御社のサーバーから送り、取引先からも受け取る仕組みを、1日4時間×2日で、御社と一緒にバイブコーディングで進めます。Kur",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-groupware-2days-kurage-vibe-groupware",
+  "title": "グループウェアを2日で｜メッセージ・施設予約・稟議を自社サーバーにまとめ、AIが朝のまとめを作る仕組み、Kurage Vibe Groupware",
+  "desc": "メッセージ・掲示板・施設予約・ToDo・稟議のワークフロー・共有スケジュールがそろったグループウェアを、御社のサーバーに置き、Claude などの AI からも読めるようにする作業を、1日4時間×2日で、御社と一緒にバイブコーディングで進め",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-hikitsugisho-2days-kurage-hr-post",
+  "title": "引き継ぎ書を2日で｜職ごとに職務・目標・タスクの記録が残り、後任がAIで前任の記録を読める仕組み、Kurage HR Post",
+  "desc": "「品質管理責任者」「安全衛生推進者」のような職に、職務・職責・目標をぶら下げ、目標に対する日々のタスクを記録する仕組みを、1日4時間×2日で、御社と一緒にバイブコーディングで開発します。担当が代わっても記録は職に残り、後任は前任の記録を読む",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-kaiin-kanri-system-2days-kurage-db-agent",
+  "title": "会員管理システムを2日で｜Excel の台帳を、AI に触らせる範囲を決めた画面にする、Kurage DB Agent",
+  "desc": "Excel や古いデータベースにある会員・顧客・在庫の台帳を、見せる表・列と、追加・更新・削除の可否を決めた画面にし、Claude などの AI からも同じ範囲だけ読み書きできる台帳を、1日4時間×2日で、御社と一緒にバイブコーディングで開",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-sfa-teleapo-2days-kurage-callcrm",
+  "title": "SFAを2日で｜テレアポ営業の架電リスト・再コール・商談かんばん・アポ率を自社サーバーにまとめる仕組み、Kurage テレアポCRM・SFA",
+  "desc": "架電リストを取り込み、続けて電話をかけて結果と次の電話の日時を残し、アポが取れたら顧客にして商談をかんばんで追い、担当ごとの架電数・アポ率を集計するテレアポ営業の SFA を、1日4時間×2日で、御社と一緒にバイブコーディングで進めます。K",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-shoken-bunseki-2days-kurage-shoken",
+  "title": "商圏分析を2日で｜住所ひとつで徒歩10分圏の人口と事業所数が分かる仕組みを自社サーバーに、Kurage 商圏分析",
+  "desc": "住所を入れると、道路に沿った徒歩・車で何分の到達圏について、国勢調査の人口・年齢構成・世帯数と、経済センサスの事業所数・従業者数を1画面で出す商圏分析を、御社のサーバーに、1日4時間×2日で、御社と一緒にバイブコーディングで開発します。Ku",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-yoyaku-system-2days-kurage-reserve",
+  "title": "予約システムを2日で｜ネット予約と電話予約を1つの台帳にまとめ、空きはAIに聞ける仕組み、Kurage 予約・受付",
+  "desc": "お客様がメニュー・日・時間を選んでネットで予約でき、電話で受けた予約も同じ台帳に入れられる予約システムを、御社のメニュー・営業時間・定休日に合わせて、1日4時間×2日で、御社と一緒にバイブコーディングで進めます。Kurage 予約・受付のソ",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-ec-site-kouchiku-2days-kurage-vibe-cart",
+  "title": "ECサイト構築を2日で｜受注・在庫・帳票まで入った自社のネットショップを AI と運営する、Kurage Vibe-Cart",
+  "desc": "商品の登録・受注一覧と明細・入金と発送のメール・在庫・納品書や請求書の PDF・Google ショッピングの商品フィードまで入った自社のECサイトを、御社のレンタルサーバーに、1日4時間×2日で、御社と一緒にバイブコーディングで構築します。",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-kyoyu-memo-2days-kurage-memo",
+  "title": "共有メモを2日で作る｜社内のメモを自社サーバーに置き、AIが読み書きする仕組み、Kurage Memo",
+  "desc": "取引先との話・会議の決めごと・見積の条件など、社内に散らばったメモを、御社のサーバーの中の1か所にまとめ、検索してすぐ開け、AI からも読み書きできる共有メモを、1日4時間×2日で、御社と一緒にバイブコーディングで開発します。Kurage ",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-05-kakaku-kanri-2days-kurage-price-book",
+  "title": "価格管理を2日で作る｜メーカーの価格表と掛け率で売価を点検する仕組み、Kurage Price Book",
+  "desc": "メーカーの価格表（Excel・CSV）を取り込み、メーカーごとに決めた売価の式（仕切×掛ける数＋足す額）と、いま売っている値段を突き合わせて、直すべき売価を値付けの案として並べる価格管理システムを、1日4時間×2日で、御社と一緒にバイブコー",
+  "date": "2026-12-05",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-04-line-crm-2days-kurage-line-crm",
+  "title": "LINE CRMを2日で作る｜LINE公式アカウントの相談を顧客ごとに管理する仕組み、Kurage LINE CRM",
+  "desc": "LINE公式アカウントに届いた相談を、送ってきた人ごとの台帳にため、未対応の印・打ち合わせのノート・会社名や電話の連絡先を1画面で管理し、AI からも読み書きできる LINE CRM を、1日4時間×2日で、御社と一緒にバイブコーディングで",
+  "date": "2026-12-04",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-04-ai-task-kanri-mail-2days-kurage-ai-mail",
+  "title": "AIでタスク管理をメールで｜要対応・相手待ち・督促どきが分かる仕組みを2日で作る、Kurage AI Mail",
+  "desc": "受信箱のメールを「要対応・相手待ち・完了」の看板に並べ、急ぎ・急がないの印と督促どきを出し、AI に頼めば返信したその場で列を変えるタスク管理のシステムを、1日4時間×2日で、御社と一緒にバイブコーディングで開発します。Kurage AI ",
+  "date": "2026-12-04",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-04-roundcube-mail-task-kurage-ai-mail",
+  "title": "Roundcube でメールのタスク管理｜要対応・相手待ち・督促どきが分かる Kurage AI Mail（デモあり）",
+  "desc": "ウェブメール Roundcube の受信箱の横に「要対応・相手待ち・完了」の看板を足すプラグイン「Kurage AI Mail」を作りました。急ぎ・通常・急がないの優先度、相手待ちが長引いたときの「督促どき」、完了したメールの振り分けができ",
+  "date": "2026-12-04",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-03-ai-chatbot-2days-kurage-light-chatbot",
+  "title": "AIチャットボットを2日で作る｜社内FAQ・お客様のよくある質問に御社の資料から答える Kurage Light ChatBot",
+  "desc": "御社の規程・手順書・FAQ の資料に基づいて答える AI チャットボットを、1日4時間×2日で、御社と一緒にバイブコーディングで開発します。社内向けにも、お客様向けにも。AI が質問の記録から答えられていない質問を探し、資料の下書きを作りま",
+  "date": "2026-12-03",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-03-ai-gijiroku-2days-kurage-ai-mom",
+  "title": "AI議事録を2日で作る｜会議の録音を社外に出さずに文字起こしと議事録の下書きまで、Kurage AI MOM",
+  "desc": "会議の録音を自社のマシンで文字起こしし、AIが議事録の下書き（概要・決定事項・ToDo・課題・次回）を作り、人が承認したものだけを確定議事録にするAI議事録を、1日4時間×2日で、御社と一緒にバイブコーディングで開発します。録音をクラウドに",
+  "date": "2026-12-03",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-03-ai-ocr-2days-kurage-ocr-work",
+  "title": "AI-OCRを2日で作る｜手書きFAX・注文書をAIが読んで受注登録する Kurage OCR Work、書類は社外に出さない",
+  "desc": "手書きのFAXや注文書の画像・PDFをAIが読み、注文番号・発注者・納期・明細を取り出して受注に登録するAI-OCRを、1日4時間×2日で、御社の書類に合わせてバイブコーディングで開発します。Kurage OCR Work のソースコード一",
+  "date": "2026-12-03",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-03-bi-tool-2days-kurage-bi-base",
+  "title": "BIツールを2日で作る｜売上の数字にAIが答える分析の画面を、Kurage BI Base とエンジニアが一緒に",
+  "desc": "売上・受注のデータを読み込み、AIに聞けば数字が出るBIツールを、1日4時間×2日で、御社と一緒にバイブコーディングで開発します。Kurage BI Base のソースコード一式付き。ホームページのレンタルサーバーで動きます。愛知県内の会社",
+  "date": "2026-12-03",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-03-juhacchu-system-2days-kurage-web-order",
+  "title": "受発注システムを2日で作る｜FAX・電話の注文をWEB受注にする Kurage Web Order、AIから受注を探して進める",
+  "desc": "FAXや電話で受けている注文を、取引先が自分でWEBから入れる受発注システムを、1日4時間×2日で、御社と一緒にバイブコーディングで開発します。AIから受注を探し、状態を進められます。Kurage Web Order のソースコード一式付き",
+  "date": "2026-12-03",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-03-kintai-kanri-system-2days-kurage-kintai",
+  "title": "勤怠管理システムを2日で作る｜顔認証のタイムカードと給与ソフト向けCSV、AIが打刻漏れを洗い出す Kurage Kintai",
+  "desc": "入口のタブレットで顔認証の打刻、丸めない勤怠の台帳、月の集計、給与ソフト向けの CSV までの勤怠管理システムを、1日4時間×2日で、御社と一緒にバイブコーディングで開発します。AI が打刻漏れ・長い残業・遅刻を洗い出します。Kurage ",
+  "date": "2026-12-03",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-03-kokyaku-kanri-system-2days-kurage-crm-agent",
+  "title": "顧客管理システムを2日で作る｜営業日報を書くだけでAIが顧客・商談を起票するCRM、Kurage CRM Agent",
+  "desc": "営業が日報を書くだけで、AI が顧客・商談・活動の下書きを作り、人が承認して台帳に入れる顧客管理システム（CRM）を、1日4時間×2日で、御社と一緒にバイブコーディングで開発します。期日を過ぎた商談も AI が探します。Kurage CRM",
+  "date": "2026-12-03",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-03-mitsumori-kanri-system-2days-kurage-order-desk",
+  "title": "見積管理システムを2日で作る｜見積から出荷まで「いま誰待ちか」が分かる Kurage Order Desk、AIがメールから記録",
+  "desc": "見積依頼から仕入先への確認・見積・入金待ち・発注・出荷までを、案件ごとに「いま誰待ちか」と「何日止まっているか」で並べる見積管理システムを、1日4時間×2日で、御社と一緒にバイブコーディングで開発します。AIが届いたメールを読んで案件の記録",
+  "date": "2026-12-03",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-03-anythingllm-nihongo-dounyu-kit",
+  "title": "AnythingLLM の使い方を自社サーバーで｜社内文書に日本語で答えさせるまでに、埋め込み・作り話・思考型モデルで確かめたこと",
+  "desc": "社内文書に答える AI のオープンソース AnythingLLM（1.20.0）を、自社のサーバーと社内の Ollama（gemma4:12b-it-qat）で動かし、架空の会社の文書9件と35問で確かめた記録です。既定の埋め込みでは正しい",
+  "date": "2026-12-03",
+  "src": "articles",
+  "tags": [
+   "anythingllm",
+   "rag",
+   "ollama",
+   "docker",
+   "oss"
+  ]
+ },
+ {
+  "slug": "2026-12-03-excalidraw-nihongo-dounyu-kit",
+  "title": "Excalidraw の使い方を自社サーバーで｜公式のままだと社外へ通信するホワイトボードを、宛先の差し替えで社外0件・日本語100%にした記録",
+  "desc": "手書き風のホワイトボードのオープンソース Excalidraw を自社のサーバーに立てて確かめた記録です。公式のイメージのままだと共有リンクは excalidraw.com に、共同編集は Firebase に向かい、開くだけで書体の配信と",
+  "date": "2026-12-03",
+  "src": "articles",
+  "tags": [
+   "excalidraw",
+   "ホワイトボード",
+   "docker",
+   "oss",
+   "日本語"
+  ]
+ },
+ {
+  "slug": "2026-12-03-penpot-nihongo-dounyu-kit",
+  "title": "Penpot の使い方を自社サーバーで｜日本語の書き出しが豆腐になる・社外に出さない設定・取引先の招待まで確かめたこと",
+  "desc": "ブラウザで使うオープンソースのデザイン・試作のシステム Penpot（2.19.5）を自社のサーバーに立てて確かめた記録です。画面の日本語は97.2%でもメール17種類は英語のままなこと、既定の書体のままだと PNG・PDF に書き出したと",
+  "date": "2026-12-03",
+  "src": "articles",
+  "tags": [
+   "penpot",
+   "デザイン",
+   "docker",
+   "oss",
+   "日本語"
+  ]
+ },
+ {
+  "slug": "2026-12-03-vaultwarden-nihongo-dounyu-kit",
+  "title": "Vaultwarden を Docker で自社に立てる｜部署ごとのパスワード共有・退職者・2段階認証の必須化・移行で確かめたこと",
+  "desc": "パスワード管理のオープンソース Vaultwarden（1.37.5）を Docker と Caddy の HTTPS で自社のサーバーに立て、架空の会社のデータで確かめた記録です。経理と営業でお互いの共有が見えないこと、閲覧のみの権限でも",
+  "date": "2026-12-03",
+  "src": "articles",
+  "tags": [
+   "vaultwarden",
+   "パスワード管理",
+   "docker",
+   "oss",
+   "セキュリティ"
+  ]
+ },
+ {
+  "slug": "2026-12-03-ai-gyomu-system-2days",
+  "title": "AIで業務効率化する業務システムを、エンジニアと2日(8時間)でつくる｜BIツール・受発注・AI-OCR・見積管理のソースコード付き",
+  "desc": "AIで業務効率化したい経営者向けに、Kurage App Store の業務システム1つのソースコードを土台にして、御社のデータでAIから使える業務システムを、エンジニアと一緒に1日4時間×2日でつくるサービスを始めました。いま作れるのはB",
+  "date": "2026-12-03",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-03-apache-guacamole-nihongo-dounyu-kit",
+  "title": "Apache Guacamole を自社に立てる｜ブラウザだけで社内のPC・サーバーに SSH・RDP・VNC でつなぐまでに確かめたこと",
+  "desc": "ブラウザから社内のPC・サーバーに SSH・RDP・VNC でつなぐゲートウェイ Apache Guacamole（1.6.0）を、PostgreSQL・2段階認証・総当たり対策・録画つきで自社のサーバーに立てて確かめた記録です。画面の日本",
+  "date": "2026-12-03",
+  "src": "articles",
+  "tags": [
+   "guacamole",
+   "リモートデスクトップ",
+   "docker",
+   "oss",
+   "セキュリティ"
+  ]
+ },
+ {
+  "slug": "2026-12-03-rustdesk-jisha-server-nihongo-dounyu-kit",
+  "title": "RustDesk の使い方を自社サーバーで｜中継サーバー hbbs/hbbr を立てて、社員と取引先のPCをつなぐまでに確かめたこと",
+  "desc": "リモートデスクトップのオープンソース RustDesk の中継サーバー（hbbs/hbbr 1.1.16）を自社のサーバーに立て、クライアント 1.5.3 を2台つないで確かめた記録です。hbbr は -k _ を付けないと鍵を確かめないこ",
+  "date": "2026-12-03",
+  "src": "articles",
+  "tags": [
+   "rustdesk",
+   "リモートデスクトップ",
+   "docker",
+   "oss",
+   "セキュリティ"
+  ]
+ },
+ {
+  "slug": "2026-12-03-espocrm-nihongo-teleapo-dounyu-kit",
+  "title": "EspoCRM を日本語で使う｜共有レンタルサーバーに立てて、架電の予定と結果を残す顧客管理にするまで",
+  "desc": "オープンソースの CRM「EspoCRM」（AGPL-3.0・v10.0.6）を、共有レンタルサーバーのサブディレクトリに日本語で立てた記録です。PHP 8.3.33・MySQL 8.4.8、展開後173MBで動きました。日本語は36言語の",
+  "date": "2026-12-03",
+  "src": "articles",
+  "tags": [
+   "espocrm",
+   "crm",
+   "顧客管理",
+   "oss",
+   "php"
+  ]
+ },
+ {
+  "slug": "2026-12-03-appsmith-lowcode-kaihatsu-nihongo-dounyu-kit",
+  "title": "ローコード開発ツール Appsmith を自社サーバーで｜社内の管理画面を既存のデータベースにつないで作る。画面は英語のまま、日本語の業務データと起動しない時の復旧を実測",
+  "desc": "ローコード開発のオープンソース Appsmith（Apache-2.0）を公式 docker イメージで自社サーバーに立て、日本の会社の社内の管理画面として使えるかを実測しました。Appsmith には翻訳の仕組みが無く、画面の文言1,39",
+  "date": "2026-12-03",
+  "src": "articles",
+  "tags": [
+   "appsmith",
+   "ローコード",
+   "mongodb",
+   "oss",
+   "docker"
+  ]
+ },
+ {
+  "slug": "2026-12-03-paperless-ngx-bunsho-kanri-nihongo-dounyu-kit",
+  "title": "文書管理システム paperless-ngx を日本語の請求書・契約書で使う｜書類の電子化を自社サーバーで回す組み方と導入キット",
+  "desc": "文書管理のオープンソース paperless-ngx（GPL-3.0）を公式イメージ＋PostgreSQL 18＋Tika＋Gotenberg で立て、日本語の請求書・契約書で実測しました。日本語の全文検索は追加設定なしで効き、複合語の一部",
+  "date": "2026-12-03",
+  "src": "articles",
+  "tags": [
+   "paperlessngx",
+   "文書管理",
+   "ocr",
+   "oss",
+   "docker"
+  ]
+ },
+ {
+  "slug": "2026-12-03-krayin-crm-oss-nihongo-dounyu-kit",
+  "title": "CRM OSS を日本語で、共有レンタルサーバーに｜かんばん式の顧客管理 Krayin を立てて踏んだ穴11個",
+  "desc": "オープンソースの CRM「Krayin」（MITライセンス・Laravel 12系）を、共有レンタルサーバーのサブディレクトリに日本語で立てた記録です。PHP 8.3.33・MySQL 8.4.8 で確認しました。公式手順どおり publi",
+  "date": "2026-12-03",
+  "src": "articles",
+  "tags": [
+   "crm",
+   "krayin",
+   "laravel",
+   "oss",
+   "顧客管理"
+  ]
+ },
+ {
+  "slug": "2026-12-02-nagoya-influenza-gakkyu-w48",
+  "title": "名古屋市の学級閉鎖は339件、インフルエンザは南区が定点当たり29.67——区ごとの数字（第48週）",
+  "desc": "名古屋市の集団かぜによる学級閉鎖・学年閉鎖・休校は、今シーズン（9月〜）12月2日判明分までで339件。区ごとのインフルエンザは、第48週（11月23日〜11月29日）の定点当たりで南区29.67がいちばん多く、市全体は12.88でした。市",
+  "date": "2026-12-02",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-02-roas-kagoochi-bi-tool",
+  "title": "ROASを税込どうしで出せるBIツールに｜Kurage BI Base に検索広告の費用・カゴ落ち・日本時間の日付を足した",
+  "desc": "AIが集計するBI「Kurage BI Base」を、当社の通販サイトの運用で使いながら直しました。ROASを税込どうしで出す、Search Console を日本時間の日付で数える、ダッシュボードの期間で受注の集計も切り替える、検索広告の",
+  "date": "2026-12-02",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-01-kurage-price-book-kakakuhyo-kanri",
+  "title": "価格表の管理システム｜メーカーの価格表で売価を点検する Kurage Price Book（デモあり）",
+  "desc": "メーカーの価格表（Excel・CSV）を取り込み、メーカーごとの売価の式と突き合わせて、通販サイトに載せている売価を点検する価格表・価格設定の管理システム「Kurage Price Book」を作りました。値上げの反映漏れ・定価を超えた売価",
+  "date": "2026-12-01",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-01-kurage-order-desk-mitsumori-kanri",
+  "title": "見積管理システム｜見積から出荷まで「いま誰待ちか」が分かる Kurage Order Desk（デモあり）",
+  "desc": "見積依頼から仕入先への確認・見積・入金待ち・発注・出荷までを、案件ごとに「いま誰待ちか」と「何日止まっているか」で並べる見積管理システム「Kurage Order Desk」を作りました。AI は MCP でつながり、届いたメールを読んで案",
+  "date": "2026-12-01",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-01-gyomu-system-ai-teian",
+  "title": "業務システムは、AIと一緒に業務をしていればAIが提案して作れる｜受発注と値付けの管理システムが生まれた流れ",
+  "desc": "業務システムは、経営者やシステム担当者が考えて生み出すものだと思っていました。ところが、毎日の業務を Claude Code と一緒に回していたら、AI の方から必要なシステムを提案され、そのまま受発注と値付けの管理システムを作れました。業",
+  "date": "2026-12-01",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-12-01-system-kaihatsu-hiyo-chusho-kigyo",
+  "title": "中小企業がシステム開発会社に高い費用を払う意味は、もう無い｜優秀なAIエンジニアは会社にいない",
+  "desc": "中小企業がシステム開発会社に高い費用を払ってシステムを頼む意味は、もう無いと考えています。AI を使いこなす優秀なエンジニアは、会社員より自分で稼いだほうが稼げるので、中小企業向けの開発会社にはほとんど残っていません。高い費用で開発会社に頼",
+  "date": "2026-12-01",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-11-30-tsuhan-seikyusho-ryoshusho-download",
+  "title": "通販の請求書・納品書・領収書を、お客様が自分でダウンロードできるようにした｜X-Direct（Kurage Vibe-Cart）",
+  "desc": "工具・機械の通販 X-Direct の通販システム Kurage Vibe-Cart に、注文ごとの「ご注文の確認」ページを追加しました。請求書・納品書・領収書の PDF を、お客様がログインせずにダウンロードできます。書類は振込先の案内・",
+  "date": "2026-11-30",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-11-30-kokoku-koka-bunseki-ec-bi",
+  "title": "広告効果の分析をAIに頼めるようにした｜通販サイトの広告・Googleショッピング・アクセスを Kurage BI Base につないだ",
+  "desc": "AIが集計する BI「Kurage BI Base」に、通販サイトの運用を見るためのつなぎ先を2つ足しました。Google 広告と Merchant Center（Googleショッピング）の数字、サイトに来た人と経路・Search Con",
+  "date": "2026-11-30",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-11-28-kurage-bi-base-bi-tool-ai",
+  "title": "BIツールをAIで作った｜AIが集計して、確かめた数字だけを共有する Kurage BI Base（デモあり）",
+  "desc": "Metabase のような BI ツールの役目のうち「集計を作る」を AI に任せ、数え方の定義・人の確認・ダッシュボード・定期のメールを受け持つ BI「Kurage BI Base」を作りました。AI は MCP でつながり、数字の定義集",
+  "date": "2026-11-28",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-11-28-jx-tsushinsha-kaeka-seron-chosa",
+  "title": "JX通信社とカエカの関係｜米重克洋さんの説明と、世論調査の信頼を保つためにできること",
+  "desc": "高市首相の資金管理団体から、株式会社カエカへの支出が報じられました。カエカの代表は、JX通信社の米重克洋さんの妻です。米重さんは、JX通信社とカエカに資本・事業の関係はないと説明しています。説明は筋が通っていますが、世論調査は外から正しさを",
+  "date": "2026-11-28",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-11-28-bi-tool-ai-laravel-filament",
+  "title": "BIツールは要る？｜Metabaseの代わりに、AIが集計して Laravel Filament で見せる BI を考えた（画面イメージ付き）",
+  "desc": "Metabase のような BI ツールの一番の売りは、SQL を書けない人でも画面の操作で集計できることです。その役目を AI に任せれば、BI ツールを別に入れなくても足ります。AI が数字の定義集を読んで集計し、Laravel と F",
+  "date": "2026-11-28",
+  "src": "blog",
+  "tags": []
+ },
+ {
+  "slug": "2026-11-28-appsheet-laravel-filament-mcp",
+  "title": "AppSheetの料金が気になる会社へ｜Laravel Filament と MCP で、AIが表を作って入力・集計する業務アプリを考えた（画面イメージ付き）",
+  "desc": "AppSheet や kintone は利用する人数に応じて料金がかかり、データも外のクラウドに置きます。MITライセンスの Laravel と Filament で業務アプリの土台を作り、MCP で Claude・ChatGPT・Copi",
+  "date": "2026-11-28",
+  "src": "blog",
+  "tags": []
+ },
+ {
   "slug": "2026-11-28-ai-system-kiban-gyomu-jidoka",
   "title": "AIで業務自動化するには「AIシステム基盤」が要る｜Copilot や Claude Code を入れるだけでは業務は変わらない。化学分析会社で約40の業務システムを120時間で作ってわかったこと",
   "desc": "Copilot や Claude Code を導入しただけでは、業務の自動化はできません。業務支援は生成AIでもできますが、AIに業務を任せるには、AIが業務システムを読み書きできる土台、AIシステム基盤が必要です。化学分析会社で約40の業",
@@ -120,94 +2134,6 @@
   "tags": []
  },
  {
-  "slug": "2026-11-27-bebicon-gyomuyo-compressor-erabikata-x-direct",
-  "title": "ベビコン（日立 業務用コンプレッサー）の選び方｜オイルフリーか給油式か、空気の量と電源から選ぶ",
-  "desc": "日立産機システムのベビコンを中心に、業務用のエアーコンプレッサーの選び方を説明します。オイルフリー（無給油式）か給油式か、吐出し空気量と出力、単相・三相と50Hz・60Hz、本体のみ・パッケージ形・ドライヤー内蔵などの形、冷凍式エアードライ",
-  "date": "2026-11-27",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-27-airless-toso-ki-spray-gun-erabikata-x-direct",
-  "title": "エアレス塗装機・スプレーガンの選び方｜業務用の塗装機を、塗る量・塗料・電源から選ぶ（精和産業の売れ筋から）",
-  "desc": "業務用のエアレス塗装機・スプレーガンの選び方を、塗る量（吐出量）・塗料（粘度）・電源の3つから説明します。精和産業（SEIWA）のハンドエアレス P-60・タフエアレス380、ちょー軽黒帯君 SLB-20、マルチスプレイヤー MS-6000",
-  "date": "2026-11-27",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-27-baby-castella-kikai-waffle-gyomuyo-x-direct",
-  "title": "ベビーカステラの機械（業務用）の選び方｜ワッフルメーカー・たい焼き器・たこ焼き器も X-Direct で",
-  "desc": "ベビーカステラの機械を探している方に、業務用の焼き器の選び方を紹介します。ベビーカステラを焼けるマルチベーカーPROのプレート、業務用ワッフルメーカー、たい焼き器・今川焼器、ガスと電気のたこ焼き器まで。X-Direct で扱える理由も書きま",
-  "date": "2026-11-27",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-27-yuatsu-jack-gyomuyo-erabikata-x-direct",
-  "title": "油圧ジャッキ 業務用・産業用の選び方｜揚力・ストローク・最低高さとポンプの組み合わせ（大阪ジャッキ製作所）",
-  "desc": "業務用・産業用の油圧ジャッキの選び方を、大阪ジャッキ製作所の商品で説明します。揚力・ストローク・最低高さ、単動と複動、低身・フラット・中空ジャッキ、組み合わせる手動ポンプ・電動ポンプ・高圧ホースまで。X-Direct で扱える理由も書きます",
-  "date": "2026-11-27",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-27-gyomuyo-koatsu-senjoki-erabikata-x-direct",
-  "title": "業務用 高圧洗浄機の選び方｜エンジン式・モーター式・温水、圧力と水量で選ぶ精和産業・アサダの機種",
-  "desc": "業務用の高圧洗浄機の選び方を、エンジン式・モーター式、圧力と水量、防音型・開放型、水道直結・自吸、温水の順に説明します。精和産業・アサダ・蔵王産業の機種と、有光工業の洗浄ガンなどの付属品を用途別に紹介します。",
-  "date": "2026-11-27",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-27-seigenha-inverter-erabikata-x-direct",
-  "title": "正弦波インバーターの選び方｜12V・24V・48Vと出力W数で選ぶ、電菱・未来舎の業務用機種",
-  "desc": "正弦波インバーターの選び方を、バッテリーの電圧（12V・24V・48V）、連続出力のW数、疑似正弦波との違い、50/60Hz、ファンの有無、停電時の自動切り替えの順に説明します。電菱・未来舎の業務用の機種を用途別に紹介します。",
-  "date": "2026-11-27",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "nagoya-gakkyu-heisa",
-  "title": "名古屋市の学級閉鎖 最新——インフルエンザなどの学級閉鎖・学年閉鎖を毎日更新",
-  "desc": "11月27日更新（名古屋市の11月27日付けの発表を取り込み済み）。名古屋市で11月26日に判明した、集団かぜ（インフルエンザなど）による学級閉鎖・学年閉鎖・休校は2件です。直近7日は17件で、その前の7日（27件）より減っています。今シー",
-  "date": "2026-11-27",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-26-kojima-kogyo-taitetsu-hikishimeki-x-direct",
-  "title": "小島鋼業の帯鉄引締機・バンド引締機を X-Direct で｜KK34・KK4E・KK220E など、長くご注文をいただいてきた荷造り工具",
-  "desc": "荷造り工具の小島鋼業の商品から、X-Direct でこれまでよくご注文をいただいてきたものを紹介します。帯鉄引締機 KK34、エステルバンド引締機 KK4E、封緘機 KK220E、PPバンド用の KK4・KK220 など。",
-  "date": "2026-11-26",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-26-seiwa-surface-cleaner-ace-cutter-x-direct",
-  "title": "精和産業のサーフェスクリーナー・高圧洗浄機・塗装機を X-Direct で｜エースカッター・かくはん君など、長くご注文をいただいてきた商品",
-  "desc": "高圧洗浄機・塗装機の精和産業の商品から、X-Direct でこれまでよくご注文をいただいてきたものを紹介します。サーフェスクリーナー、エースカッター、かくはん君、ハンドエアレス P-60、洗浄機の付属品など。",
-  "date": "2026-11-26",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-26-paock-air-tool-compressor-x-direct",
-  "title": "パオック（PAOCK）のエアーツール・コンプレッサーを X-Direct で取り扱い｜静音オイルレスコンプレッサ・エアインパクトレンチ・バキュームクリーナー",
-  "desc": "新潟県三条市のパオック（PAOCK）の商品を、最新の価格表に合わせて X-Direct に載せ直しました。静音オイルレスコンプレッサ・エアインパクトレンチ・バキュームクリーナーなど、主な商品を紹介します。",
-  "date": "2026-11-26",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-26-niigata-seiki-sk-digital-nogisu-x-direct",
-  "title": "新潟精機（SK）の測定工具を X-Direct で取り扱い｜デジタルノギス・シリンダゲージ・ハイトゲージ・デュロメータ",
-  "desc": "測定工具の新潟精機（SK）の商品を、最新の価格表に合わせて X-Direct に載せ直しました。デジタルノギス・シリンダゲージ・ハイトゲージ・デュロメータなど、主な商品を紹介します。",
-  "date": "2026-11-26",
-  "src": "blog",
-  "tags": []
- },
- {
   "slug": "2026-11-26-kabuand-kabushiki-heigou-hakko-kakaku",
   "title": "カブアンドの株式併合｜12月22日に10株が1株に。第5期の発行価格は80〜110円の予定、3円・6円・8円からの推移",
   "desc": "カブアンドは2026年12月22日に10株を1株にまとめる株式併合をします。持っている株の価値は変わりません。第5期（2027年5月申込み）の発行価格は、併合後の数え方で80〜110円の予定です。第1期3円・第2期6円・第3期8円・第4期8",
@@ -248,49 +2174,9 @@
   "tags": []
  },
  {
-  "slug": "2026-11-26-suntec-multi-baker-pro-msp-100-dx-x-direct",
-  "title": "マルチベーカーPRO MSP-100-DX（サンテック）｜プレート交換でベビーカステラ・鯛焼き・ワッフルを1台で焼く業務用ベーカー",
-  "desc": "サンテックの業務用ベーカー「マルチベーカーPRO MSP-100-DX」の特長と、交換できる16種類のプレート、選び方を紹介します。X-Direct は2013年からサンテックの商品を220件以上お届けしてきました。安くお届けできる理由も書",
-  "date": "2026-11-26",
-  "src": "blog",
-  "tags": []
- },
- {
   "slug": "2026-11-25-mcp-memo-ai-agent-kurage-memo",
   "title": "MCP対応のメモを作りました｜メモのURLを貼るだけでAIが読み、AIの下書きをメモに残す「Kurage Memo」",
   "desc": "自社のサーバーに置けるメモ「Kurage Memo」を MCP（Model Context Protocol）に対応させました。メモの URL を AI に貼るだけで中身を読み、AI が作った下書きは「メモに登録して」でメモに残ります。作っ",
-  "date": "2026-11-25",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-25-nishida-yuatsu-kogu-x-direct",
-  "title": "西田製作所の油圧工具を X-Direct で取り扱い｜油圧パンチ・充電式油圧工具リリアム・電線ドラムローラ",
-  "desc": "油圧工具の西田製作所の商品を、2026年3月改定の定価表に合わせて見直し、新型のリチウムイオン充電式の機種などを新しく載せました。油圧パンチ・充電式油圧工具・電線ドラムローラなど、主な商品を紹介します。",
-  "date": "2026-11-25",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-25-suzuki-kogyo-maki-stove-d51-x-direct",
-  "title": "鈴木工業の薪ストーブ D-51・D-51ロクマルを X-Direct で取り扱い｜廃材ストーブと集塵機ダスタック",
-  "desc": "焼却炉の鈴木工業の薪ストーブ D-51・D-51L・D-51ロクマル（6色）と、集塵機ダスタック・集塵袋を X-Direct に載せました。それぞれの特長と選び方を紹介します。",
-  "date": "2026-11-25",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-25-asahi-koki-itonokoban-x-direct",
-  "title": "旭工機（アサヒ）の糸鋸盤と糸鋸刃を X-Direct で取り扱い｜卓上型 AF-eco・GR-700・大型 SAB-130",
-  "desc": "糸鋸盤のメーカー、旭工機（アサヒ）の商品57点を X-Direct に載せました。卓上型・スタンド型・大型の糸鋸盤と、木工用・金工用の糸鋸刃を紹介します。",
-  "date": "2026-11-25",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-25-marvel-tsusen-kogu-x-direct",
-  "title": "マーベル（MARVEL）の通線工具を X-Direct で取り扱い｜スーパーイエロー・ケーブルキャッチャー・電線リール",
-  "desc": "電設工具のマーベル（MARVEL）の商品111点を X-Direct に載せました。通線ワイヤー・ケーブルキャッチャー・ケーブルローラー・電線リールなど、主な商品を紹介します。",
   "date": "2026-11-25",
   "src": "blog",
   "tags": []
@@ -312,106 +2198,10 @@
   "tags": []
  },
  {
-  "slug": "2026-11-25-zao-sangyo-gyomuyo-koatsu-senjoki-x-direct",
-  "title": "蔵王産業の業務用高圧洗浄機・床洗浄機・業務用掃除機と交換部品を X-Direct で取り扱い",
-  "desc": "業務用の清掃機械メーカー、蔵王産業の商品を X-Direct で扱っています。高圧洗浄機ジェットマン、床洗浄機スクラブメイト、搭乗式スイーパーのアルマジロ、業務用掃除機バックマン、カーペット用のリンサー、交換部品などを紹介します。",
-  "date": "2026-11-25",
-  "src": "blog",
-  "tags": []
- },
- {
   "slug": "2026-11-25-horei-check-sheet-ai-interview",
   "title": "法令チェックシートをAIのインタビューで作る「Kurage 法令チェックシートAI」を作りました｜ISO 27001・プライバシーマーク・HACCP",
   "desc": "ISO 27001・プライバシーマーク・HACCPの審査で求められる法令チェックシートを、AIのインタビューに答えるだけで作るシステムを作りました。分野を選ぶと、AIが仕事や設備のことを1問ずつ聞き、当てはまる法令の項目だけを一覧にします。",
   "date": "2026-11-25",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-25-nissei-annaka-hot-showcase-onzoko-oden-x-direct",
-  "title": "ニッセイ（アンナカ）の業務用ホットショーケース・遠赤外線温蔵庫・おでん鍋・焼き芋機を X-Direct で取り扱い開始",
-  "desc": "業務用の保温機器メーカー、ニッセイ（株式会社アンナカ）の商品を X-Direct で扱い始めました。ホットショーケース、遠赤外線温蔵庫、おでん鍋、焼き芋機などを紹介します。",
-  "date": "2026-11-25",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-25-imperia-pasta-machine-gyomuyo-x-direct",
-  "title": "インペリアの業務用パスタマシン（手動 R-220・電動 PRO-220・RBT-220・パスタプレスト720）を X-Direct で取り扱い開始",
-  "desc": "イタリアのパスタマシンメーカー、インペリアの商品を X-Direct で扱い始めました。手動式・電動式のパスタマシンと、麺の幅を変える専用カッターを紹介します。",
-  "date": "2026-11-25",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-25-taiji-hotcabi-oshibori-sakekanki-lamp-warmer-x-direct",
-  "title": "タイジのおしぼりウォーマー「ホットキャビ」・酒燗器・ランプウォーマー・クールプレートを X-Direct で96品掲載",
-  "desc": "業務用の保温・保冷機器のメーカー、タイジの商品を X-Direct に96品掲載しました。おしぼりウォーマー「ホットキャビ」、全自動酒燗器、ランプウォーマー、ビュッフェ用のクールプレートなどを紹介します。",
-  "date": "2026-11-25",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-25-nantsune-meat-chopper-reito-slicer-x-direct",
-  "title": "なんつね（南常鉄工）の業務用ミートチョッパー・冷凍肉スライサー・ジャカードを X-Direct で取り扱い開始",
-  "desc": "食肉加工機械のメーカー、なんつね（南常鉄工）の商品を X-Direct で扱い始めました。業務用ミートチョッパー、冷凍肉スライサー、焼豚スライサー、ジャカードのミートテンダライザーを紹介します。",
-  "date": "2026-11-25",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-25-fmi-robot-coupe-magimix-kitchenaid-x-direct",
-  "title": "エフ・エム・アイ（FMI）のロボ・クープ・マジミックス・キッチンエイド・パコジェットを X-Direct で198品掲載",
-  "desc": "業務用厨房機器の輸入元、エフ・エム・アイ（FMI）の商品を X-Direct に198品掲載しました。ロボ・クープのカッターミキサー・野菜スライサー、マジミックスのフードプロセッサー、キッチンエイドのミキサー、パコジェットと交換部品を紹介し",
-  "date": "2026-11-25",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-25-nichiwa-denki-gyomuyo-denki-fryer-x-direct",
-  "title": "ニチワ電機の業務用電気フライヤー・電気グリドル・包丁まな板殺菌庫を X-Direct で165品掲載",
-  "desc": "業務用の電気厨房機器メーカー、ニチワ電機の商品を X-Direct に165品掲載しました。業務用電気フライヤー、電気グリドル、IH調理器、包丁まな板殺菌庫などを紹介します。",
-  "date": "2026-11-25",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-25-yamakin-tetsuwan-guts-gas-table-conro-x-direct",
-  "title": "山金（山岡金属工業）の業務用ガステーブルコンロ「鉄腕ガッツ」・焼物器「赤鬼」・焼肉器を X-Direct で193品掲載",
-  "desc": "業務用ガス機器メーカーの山金（山岡金属工業）の商品を X-Direct に193品掲載しました。業務用ガステーブルコンロ「鉄腕ガッツ」シリーズ、焼物器「赤鬼」、焼肉・鉄板焼の器具ユニットなどを紹介します。",
-  "date": "2026-11-25",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-24-chiba-kogyosho-vegg-slicer-solida4-rakuten",
-  "title": "千葉工業所 ベジスライサー・キャベスラー・キャベツくん・リッタースライサー ソリダ4・回転つまきり君｜楽天より安い・楽天にない業務用スライサー",
-  "desc": "千葉県船橋市の千葉工業所の業務用スライサーを X-Direct で取り扱い始めました。ベジスライサー、手動キャベツスライサーのキャベスラー・キャベツくん、イタリア製のリッタースライサー ソリダ4（研磨器無し・研磨器付）、回転つまきり君、ベジ",
-  "date": "2026-11-24",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-24-chubu-corporation-prochef-vs500a-ss7300-rakuten",
-  "title": "中部コーポレーション 野菜脱水機 VS-500A・キャベツスライサー SS-7300・ミニスライサー SS-350A/SS-250F・バームクーヘンオーブン BUE01B｜楽天より安く買える理由",
-  "desc": "三重県桑名市の中部コーポレーションの業務用調理機器「PRO CHEF」を X-Direct で取り扱い始めました。野菜脱水機 VS-500A、キャベツスライサー SS-7300、ミニスライサー SS-350A・SS-250F と千切り・おろ",
-  "date": "2026-11-24",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-24-bras-cold-drink-dispenser-jolly-extra-rakuten",
-  "title": "ブラス（BRAS）コールドドリンクディスペンサー JOLLY8.1G・EXTRA12.1A・EXTRA12.2A｜業務用ジュースディスペンサーを楽天より安く買える理由",
-  "desc": "イタリアのブラス（BRAS）の業務用コールドドリンクディスペンサー JOLLY8.1G（1連）・EXTRA12.1A（1連）・EXTRA12.2A（2連）を X-Direct で取り扱い始めました。商品の特長と、楽天市場より安い価格で出せる",
-  "date": "2026-11-24",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-24-world-kitchen-tech-gyoza-ron-mizono-rakuten",
-  "title": "ワールドキッチンテックの電気式餃子焼器「龍」GS-1STR-N・GS-2STR-Nとアイスクリームマシン ミゾーノ 21PS・45PS｜楽天より安く買える理由",
-  "desc": "ワールドキッチンテックの電気式餃子焼器「龍（ロン）」GS-1STR-N（単相100V）・GS-2STR-N（三相200V）と、アイスクリームマシン ミゾーノ 21PS・45PS を X-Direct で取り扱い始めました。それぞれの商品の特",
-  "date": "2026-11-24",
   "src": "blog",
   "tags": []
  },
@@ -480,14 +2270,6 @@
   "tags": []
  },
  {
-  "slug": "2026-11-22-x-direct-x-follow-nebiki-campaign",
-  "title": "工具・機械の通販 X-Direct で X フォロー値引き｜@xb_bittensor をフォローして見積もりを頼むと、通常より大きく値引き",
-  "desc": "工具・機械・設備の通販サイト X-Direct の見積もり値引きキャンペーン（税別10万円以上・銀行振込）に、X フォロー特典を足しました。X の当社アカウント @xb_bittensor をフォローし、お問い合わせのときにフォローしたアカ",
-  "date": "2026-11-22",
-  "src": "blog",
-  "tags": []
- },
- {
   "slug": "2026-11-22-economist-hyoushi-2026-toshidensetsu-kensho",
   "title": "エコノミストの表紙2026の都市伝説は当たったのか｜ケーキを狙うミサイル、ドル崩壊、バツの投票箱を11月に検証。当たったのは「予定表」だった",
   "desc": "英エコノミスト誌「The World Ahead 2026」の表紙は、未来を暗示する都市伝説として毎年話題になります。建国250周年のケーキを狙うミサイル、ドルの崩壊、バツの付いた投票箱、薬と注射などの読み解きが、2026年11月の時点で当",
@@ -528,121 +2310,9 @@
   "tags": []
  },
  {
-  "slug": "2026-11-20-seiwa-gun-washer-ug3000dj",
-  "title": "スプレーガン洗浄機（ガンウォッシャー）なら精和産業 ガンウォッシュ UG-3000DJ｜45秒で2丁を自動洗浄、溶剤再生機アンコールとあわせて X-Direct で",
-  "desc": "精和産業のガンウォッシュ UG-3000DJ は、塗装後のスプレーガンを約45秒で2丁まで自動洗浄するガンウォッシャー（スプレーガン洗浄機）です。エアー駆動で電源不要、シンナーと水性洗浄液の両方に使えます。汚れた溶剤を再利用する溶剤再生機ア",
-  "date": "2026-11-20",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-20-fuji-compressor-x-direct",
-  "title": "富士コンプレッサーを買うなら X-Direct｜FSシリーズ・圧縮機本体・エンジン付など、売れ筋のエアコンプレッサーと選び方",
-  "desc": "富士コンプレッサー製作所のエアコンプレッサーを X-Direct で買う理由と、売れ筋の商品をまとめました。圧力開閉式の FS シリーズ、自動アンローダ式の FP シリーズ、入れ替え用の圧縮機本体 OF シリーズ、エンジン付の SW・NCT",
-  "date": "2026-11-20",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-20-riken-yuatsu-pump-x-direct",
-  "title": "理研機器（RIKEN）の油圧ポンプを買うなら X-Direct｜手動・足踏・電動ポンプの選び方と、よく売れているミニプレス・シリンダ・部品",
-  "desc": "理研機器（RIKEN）の油圧ポンプを X-Direct で買う理由と、手動ポンプ・足踏ポンプ・電動ポンプの選び方をまとめました。ミニプレスセット CDM-5PA、シャットオフ弁 V-13C、カプラ・継手など、X-Direct でよく売れてい",
-  "date": "2026-11-20",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-20-ac-jido-kirikaeki-act-102b-miraisha",
-  "title": "AC自動切替器 ACT-102B（未来舎 PowerTite）｜商用電源とインバーターを自動で切り替える使い方と活用事例",
-  "desc": "未来舎（PowerTite）の AC自動切替器 ACT-102B は、商用電源とインバーターの AC100V を機械式リレーで自動的に切り替える機器です。停電対策、オフグリッドの太陽光発電、キャンピングカーや船での使い方と、組み合わせる正弦",
-  "date": "2026-11-20",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-20-ricepack-riceguard-mutsumi-tokyo-medical",
-  "title": "ご飯の保温コンテナに使う吸水袋「ライスパック」「ライスガード」｜名古屋の睦化学工業と東京メディカルの炊飯用品",
-  "desc": "炊いたご飯を保温コンテナに入れるときに使う吸水袋を紹介します。名古屋市西区の睦化学工業の「ライスパック」と「魔法のシート（Z40ライスシート）」、東京メディカルの「ライスガード」です。2社の会社紹介と、ご飯がべたつかない仕組み、サイズの選び",
-  "date": "2026-11-20",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-19-x-direct-mitsumori-nebiki-campaign",
-  "title": "工具・機械の通販 X-Direct で見積もり値引きキャンペーン｜税別10万円以上・銀行振込なら特別値引きのお見積書をご提案",
-  "desc": "工具・機械・設備の通販サイト X-Direct で、見積もり値引きのキャンペーンを始めました。ご注文の合計金額が税別10万円以上で、お支払い方法が銀行振込のお客様に、特別値引きをしたお見積書をご提案します。頼み方と、値引きができる理由をまと",
-  "date": "2026-11-19",
-  "src": "blog",
-  "tags": []
- },
- {
   "slug": "2026-11-19-erabousai-kigyo-koshiki-sogo-follow",
   "title": "企業の防災備蓄は「選んで備える」選防災へ｜#企業公式相互フォロー でつながった愛知の伊藤機工商会さんと、展示会で初めて会えた日",
   "desc": "Xの #企業公式相互フォロー でつながった、愛知県小牧市の株式会社伊藤機工商会さんの防災ブランド「選防災（えらぼうさい）」。中部ライフガードTEC 2026 のブースで、Xの担当の方と初めてお会いできました。企業の防災備蓄を「選んで備える」",
-  "date": "2026-11-19",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-19-shanetsu-toryo-danest-glacoat-seiwa-airless",
-  "title": "遮熱塗料・断熱塗料「ダンネスト」とガラス用「グラコート」｜SG化学の塗料と、塗るための精和産業のエアレス塗装機",
-  "desc": "名古屋の展示会でお会いしたSG化学株式会社の遮熱・断熱塗料「ダンネスト」と、窓ガラス用の遮熱塗料「グラコート」を紹介します。ダンネストは刷毛・ローラーのほかエアーレスガンで塗れる塗料です。屋根や外壁を広く塗るときに使える精和産業（SEIWA",
-  "date": "2026-11-19",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-19-kuma-shutsubotsu-taisaku-akari-dengen",
-  "title": "クマの出没が続く秋冬の備え｜暗がりで出会わないための明かりと、電気柵を動かす12Vの太陽光電源（日動工業・電菱）",
-  "desc": "クマの出没は2025年度に全国で5万件を超え、人身被害も過去最悪になりました。2026年も4〜8月の出没件数は過去5年で最多です。クマを引き寄せない片付けと電気柵に加えて、暗がりで出会わないためのセンサーライトや投光器、電気柵を動かす12V",
-  "date": "2026-11-19",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-19-butsuryu-hitodebusoku-niyaku-unpan",
-  "title": "物流の人手不足と2026年の物流効率化法｜荷待ち・荷役を減らす現場の運搬機器（パワーリフター・ハンドパレット・台車）",
-  "desc": "2024年4月にトラックドライバーの時間外労働に上限がかかり、2026年4月からは改正物流効率化法の義務が始まりました。大手の荷主や物流事業者には、荷待ち・荷役の時間を減らす中長期計画や物流統括管理者の選任が求められています。人手が足りない",
-  "date": "2026-11-19",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-19-gesuidokan-roukyuka-haisuikan-tenken",
-  "title": "下水道管の老朽化は「建物の排水管」も同じ｜八潮の道路陥没と全国特別重点調査、排水管の点検・詰まり取りの道具（アサダ・レッキス工業）",
-  "desc": "埼玉県八潮市の道路陥没を受けた下水道管路の全国特別重点調査で、調べた約5,332kmのうち748kmが対策の必要な区間と分かりました。公共の下水道は自治体が直しますが、建物から下水道までの排水管は建物の持ち主の管理です。排水管の中を見る管内",
-  "date": "2026-11-19",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-19-teiden-sonae-inverter-ups",
-  "title": "冬の停電に備える｜正弦波インバーターでバッテリーからAC100V、UPSのバッテリーは3〜5年で交換（未来舎・電菱・GSユアサ・山洋電気）",
-  "desc": "大雪や地震で冬に停電すると、暖房も通信も止まり、命に関わることもあります。バッテリーや車からAC100Vを取り出す正弦波インバーター、商用電源と自動で切り替わるインバーター、そしていざというときに動かないことが多いUPS（無停電電源装置）の",
-  "date": "2026-11-19",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-19-freon-kaishu-kisei-asada",
-  "title": "フロン（冷媒）の規制はこれから厳しくなる｜フロン排出抑制法の見直し・HFCの段階削減と、回収・真空引き・漏れ点検の道具（アサダ）",
-  "desc": "フロン排出抑制法は2026年に施行5年の見直しに入り、環境省・経済産業省が、機器を捨てるときの冷媒回収の徹底、違法な回収業者への対策、低GWP冷媒への切り替え、家庭用エアコンへの回収規制の拡大などを検討しています。HFCの生産・消費は202",
-  "date": "2026-11-19",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-19-influenza-kanki-co2-monitor",
-  "title": "インフルエンザの学級閉鎖が増える冬の換気｜CO2モニターで「換気が足りているか」を数字で見る（マザーツール ZG106・業務用ポータブルファン）",
-  "desc": "名古屋市では今シーズン、インフルエンザなどによる学級閉鎖・学年閉鎖が288件（11月18日まで）になりました。冬は窓を開けにくく、換気が足りているかが分かりにくい季節です。CO2モニターで換気の具合を数字で見る目安（建築物は1000ppm、",
-  "date": "2026-11-19",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-19-chugokusei-solar-panel-dokuritsugata-12v",
-  "title": "中国製ソーラーパネル・パワコンのニュースと、ネットにつながない12Vの独立型太陽光｜電菱のパネル・充放電コントローラー・ディープサイクルバッテリー",
-  "desc": "中国製の太陽光パネルやパワコン（インバーター）をめぐって、仕様に書かれていない通信部品が見つかったという報道や、中国大手メーカーの赤字拡大のニュースが続いています。売電用の設備とは別に、インターネットにつながない12Vの独立型太陽光（ソーラ",
   "date": "2026-11-19",
   "src": "blog",
   "tags": []
@@ -659,14 +2329,6 @@
   "slug": "2026-11-17-gosei-no-gobyu-chokin-volunteer-shihonshugi",
   "title": "合成の誤謬とは？貯金とボランティアは資本主義の「悪」なのか——本当の悪は、お金と人の力が止まっていること",
   "desc": "合成の誤謬とは、一人ひとりには正しいことも、全員がすると全体では悪い結果になることです。貯金は節約のパラドックスで景気を冷やし、無償のボランティアは、お金が回る仕事を育ちにくくします。では貯金とボランティアは資本主義の悪なのか。本当の悪は、",
-  "date": "2026-11-17",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "2026-11-17-vitamix-container-gyomuyo-x-direct",
-  "title": "バイタミックスのコンテナと業務用ブレンダーを新しい価格で｜アドバンスコンテナ・バイタプレップ3・ドリンクマシーン・サイレントブレンダー（X-Direct）",
-  "desc": "バイタミックス（Vitamix）の交換用コンテナと業務用ブレンダー8点を、工具・機械・厨房機器の通販 X-Direct で新しい価格にしました。アドバンスコンテナ1.4L、バイタプレップ3用コンテナ、ドリンクマシーン、バイタプレップ3、サイ",
   "date": "2026-11-17",
   "src": "blog",
   "tags": []
@@ -739,22 +2401,6 @@
   "slug": "2026-11-15-chatgpt-kokkai-factcheck",
   "title": "ChatGPTが国会議員の「実績」を確かめる時代へ｜国政報告の話は、国会の記録と照らされる",
   "desc": "国会議員の国政報告で語られる「私の質疑で政府が動いた」という話は、これからChatGPTで確かめられるようになります。ChatGPTは国会会議録検索システムの画面を読めませんが、当社の国会トラッカーは8日間で188回読みに来ていました。質疑",
-  "date": "2026-11-15",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "covid-ryuko-joukyou",
-  "title": "新型コロナの流行状況 最新——都道府県別の定点あたり報告数を毎週更新",
-  "desc": "2026年第46週（11月9日〜11月15日）の新型コロナウイルス感染症の報告は、全国で定点あたり0.78人（2,900人）でした。前の週（0.76人）より増えています。多いのは北海道3.19、青森県2.29、岩手県1.71です。国の感染症",
-  "date": "2026-11-15",
-  "src": "blog",
-  "tags": []
- },
- {
-  "slug": "influenza-ryuko-joukyou",
-  "title": "インフルエンザの流行状況 最新——都道府県別の定点あたり報告数を毎週更新",
-  "desc": "2026年第46週（11月9日〜11月15日）のインフルエンザの報告は、全国で定点あたり11.94人（44,563人）でした。前の週（11.03人）より増えています。多いのは北海道30.63、宮城県24.20、福島県23.02です。注意報レ",
   "date": "2026-11-15",
   "src": "blog",
   "tags": []
@@ -905,8 +2551,8 @@
  },
  {
   "slug": "2026-11-12-govbot-gyosei-chatbot-kokkai",
-  "title": "行政のチャットボット Govbot（ガボット）とは——使ってみた結果と、国会でだれが何を指摘したか。「1回の質問あたり約2,000円から4,000円」という試算と、その後",
-  "desc": "国と地方に共通の相談チャットボット Govbot（ガボット）を、9つの質問で実際に試しました。答えが文章で返るのではなく、よくある質問の候補が並び、そこから選ぶ作りです。国会では「知られていない」「1回の質問あたり約2,000円から4,00",
+  "title": "Govbot（ガボット）とは｜5.4億円の行政チャットボットを使ってみた結果と、安野貴博氏の1時間の試作、国会の議論",
+  "desc": "2年あまりで5.4億円がかかった、国と地方に共通の相談チャットボット Govbot（ガボット）。安野貴博氏が同じような仕組みを1時間あまりで試作して話題になっています。国と地方に共通の相談チャットボット Govbot（ガボット）を、9つの質",
   "date": "2026-11-12",
   "src": "blog",
   "tags": []
@@ -2691,8 +4337,8 @@
  },
  {
   "slug": "2026-08-22-nagoya-ai-otameshi-donyu",
-  "title": "AIエージェントを中小企業に入れる試験導入を、15時間15万円で設計した理由——初日無料、開発は顧客のPCで",
-  "desc": "AI導入をどこから始めるか決められない中小企業向けに、1日3時間×5日間・計15時間・税別15万円の試験導入を設計しました。初日は無料、開発はお客様のPCとAIエージェントのアカウントで行い、成果物と開発ノウハウごとお渡しします。名古屋市内",
+  "title": "AIエージェントを中小企業に入れる試験導入を、16時間16万円で設計した理由——初日の提案は無料、開発は顧客のPCで",
+  "desc": "AI導入をどこから始めるか決められない中小企業向けに、1日4時間×4日間・計16時間・税別16万円の試験導入を設計しました。初日の提案は無料、開発はお客様のPCとAIエージェントのアカウントで行い、成果物と開発ノウハウごとお渡しします。名古",
   "date": "2026-08-22",
   "src": "blog",
   "tags": []
