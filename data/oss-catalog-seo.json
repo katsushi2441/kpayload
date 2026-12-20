@@ -111,6 +111,7 @@
     "seoTitle": "HorliXとは｜Mac用DICOMビューア（LGPLv3）と後継PHORLIX"
   },
   "openocean": {
-    "seoTitle": "OpenDolphin-2.7m（OpenOcean）とは｜オープンソースの電子カルテ"
+    "seoTitle": "OpenDolphin-2.7m（OpenOcean）とは｜オープンソースの電子カルテ",
+    "summary": "ライセンス料のかからない、無料の電子カルテとして使えるオープンソースです。日本製の電子カルテ OpenDolphin 2.7.0b を受け継いだフォーク（GPL version 3）で、猪股弘明さん（PHAZOR合同会社）が保守し、JakartaEE・Java17 で動きます。"
   }
 }
