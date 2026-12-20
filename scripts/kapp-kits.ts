@@ -49,24 +49,24 @@ export const KAPP_KITS: Record<string, KappKit> = {
   openvpm: { id: '302ada8100bb954f', label: '動物病院の電子カルテ OpenVPM 日本語版 導入キットを見る', price: '税込5,500円（オンプレミス）' },
   // 導入キットではなく「そのOSSを使って当社が作ったオンプレミスの製品」。
   // kkintai は勤怠分類(/ai-system/c/attendance/・GSC 11.8位)の出口。分類ページのカード列にも出す。
-  kkintai: { id: 'f0f56c6e4da881be', label: '顔打刻つき勤怠管理 Kurage Kintai（オンプレミス）を見る', price: '税込55,000円（オンプレミス）', product: true },
+  kkintai: { id: 'f0f56c6e4da881be', label: '顔打刻つき勤怠管理 Kurage Kintai（オンプレミス）を見る', price: '税込110,000円（オンプレミス）', product: true },
   // 2026-10-03 Kurage OCR Work が組み込んでいるOCRエンジン（MinerU は同梱しないので入れない）。
   // 「ocrmypdf 日本語」で /oss/ocrmypdf/ に検索流入があるのに、店への出口が無かった
   ocrmypdf: { id: '38cdb7bf9e3504b9', label: 'OCRmyPDF 日本語導入キット（紙の書類を検索できるPDFに）を見る', price: '税込5,500円（オンプレミス）' },
-  tesseract: { id: 'ef52a62e1c6bbe7a', label: 'AI-OCRで注文書・手書きFAXを受注登録（Kurage OCR Work）を見る', price: '税込55,000円（オンプレミス）', product: true, article: 'https://note.com/tokoname/n/nc808ea3c1de6' },
-  paddleocr: { id: 'ef52a62e1c6bbe7a', label: 'AI-OCRで注文書・手書きFAXを受注登録（Kurage OCR Work）を見る', price: '税込55,000円（オンプレミス）', product: true, article: 'https://note.com/tokoname/n/nc808ea3c1de6' },
-  whisper: { id: 'cd1eda3248c87920', label: 'Whisperで動くオンプレミスのAI議事録（Kurage AI MOM）を見る', price: '税込55,000円（オンプレミス）', product: true, article: 'https://exbridge.jp/vibeblog/2026-09-04-whisper-cpp-japanese-transcription.html' },
-  'whisper-cpp': { id: 'cd1eda3248c87920', label: 'whisper.cppで動くオンプレミスのAI議事録（Kurage AI MOM）を見る', price: '税込55,000円（オンプレミス）', product: true, article: 'https://exbridge.jp/vibeblog/2026-09-04-whisper-cpp-japanese-transcription.html' },
+  tesseract: { id: 'ef52a62e1c6bbe7a', label: 'AI-OCRで注文書・手書きFAXを受注登録（Kurage OCR Work）を見る', price: '税込110,000円（オンプレミス）', product: true, article: 'https://note.com/tokoname/n/nc808ea3c1de6' },
+  paddleocr: { id: 'ef52a62e1c6bbe7a', label: 'AI-OCRで注文書・手書きFAXを受注登録（Kurage OCR Work）を見る', price: '税込110,000円（オンプレミス）', product: true, article: 'https://note.com/tokoname/n/nc808ea3c1de6' },
+  whisper: { id: 'cd1eda3248c87920', label: 'Whisperで動くオンプレミスのAI議事録（Kurage AI MOM）を見る', price: '税込110,000円（オンプレミス）', product: true, article: 'https://exbridge.jp/vibeblog/2026-09-04-whisper-cpp-japanese-transcription.html' },
+  'whisper-cpp': { id: 'cd1eda3248c87920', label: 'whisper.cppで動くオンプレミスのAI議事録（Kurage AI MOM）を見る', price: '税込110,000円（オンプレミス）', product: true, article: 'https://exbridge.jp/vibeblog/2026-09-04-whisper-cpp-japanese-transcription.html' },
   // 全文検索×AIチャット（Namazu実績→Fessでも同構成）。出口はオンプレミスのチャットボット
-  namazu: { id: '224e141f77bd07a8', label: 'Namazu検索×AIチャットの土台（Kurage Light ChatBot・オンプレミス）を見る', price: '税込55,000円（オンプレミス）', product: true, article: 'https://exbridge.jp/vibeblog/2026-09-04-namazu-ai-chat-knowledge.html' },
-  fess: { id: '224e141f77bd07a8', label: 'Fess検索×AIチャットの土台（Kurage Light ChatBot・オンプレミス）を見る', price: '税込55,000円（オンプレミス）', product: true, article: 'https://exbridge.jp/vibeblog/2026-09-04-fess-fulltext-search-ai-chat.html' },
+  namazu: { id: '224e141f77bd07a8', label: 'Namazu検索×AIチャットの土台（Kurage Light ChatBot・オンプレミス）を見る', price: '税込110,000円（オンプレミス）', product: true, article: 'https://exbridge.jp/vibeblog/2026-09-04-namazu-ai-chat-knowledge.html' },
+  fess: { id: '224e141f77bd07a8', label: 'Fess検索×AIチャットの土台（Kurage Light ChatBot・オンプレミス）を見る', price: '税込110,000円（オンプレミス）', product: true, article: 'https://exbridge.jp/vibeblog/2026-09-04-fess-fulltext-search-ai-chat.html' },
   postgis: { id: 'a5ac4b9f1fdb6d19', label: 'PostGISで作った商圏分析システム(オンプレミス)を見る', product: true },
   kshoken: { id: 'a5ac4b9f1fdb6d19', label: '設置手順つきのオンプレミス版を見る', product: true },
   // kepler.gl（GSC 8〜10位・月100表示）は「可視化」で、到達圏と人口集計は無い。商圏分析まで欲しい人の出口を置く。
   'kepler-gl': { id: 'a5ac4b9f1fdb6d19', label: 'kepler.gl に到達圏と人口集計を足した商圏分析（Kurage 商圏分析・オンプレミス）を見る', product: true },
-  khazard: { id: '02b945f9c87c9d86', label: 'Kurage 土砂災害ハザードマップ（オンプレミス）を見る', price: '税込55,000円（オンプレミス）', product: true },
-  krefuge: { id: '162f155897390072', label: 'Kurage 避難所マップ（オンプレミス）を見る', price: '税込55,000円（オンプレミス）', product: true },
-  ktsunami: { id: '86b85a63bc426575', label: 'Kurage 津波浸水想定マップ（オンプレミス）を見る', price: '税込55,000円（オンプレミス）', product: true },
+  khazard: { id: '02b945f9c87c9d86', label: 'Kurage 土砂災害ハザードマップ（オンプレミス）を見る', price: '税込110,000円（オンプレミス）', product: true },
+  krefuge: { id: '162f155897390072', label: 'Kurage 避難所マップ（オンプレミス）を見る', price: '税込110,000円（オンプレミス）', product: true },
+  ktsunami: { id: '86b85a63bc426575', label: 'Kurage 津波浸水想定マップ（オンプレミス）を見る', price: '税込110,000円（オンプレミス）', product: true },
 }
 
 /** 商品ページへのリンク1本。該当が無ければ空文字。 */

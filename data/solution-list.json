@@ -20,27 +20,27 @@
    {
     "name": "顔打刻つき勤怠 Kurage Kintai",
     "url": "https://kappstore.exbridge.jp/app.php?id=f0f56c6e4da881be",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "請求書発行 kbilling",
     "url": "https://kappstore.exbridge.jp/app.php?id=15abb025dc2ee4f6",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "社内グループウェア kvgwc",
     "url": "https://kappstore.exbridge.jp/app.php?id=c1864cba4ab726b0",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "Kurage 避難所マップ",
     "url": "https://kappstore.exbridge.jp/app.php?id=162f155897390072",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "Kurage 津波浸水想定マップ",
     "url": "https://kappstore.exbridge.jp/app.php?id=86b85a63bc426575",
-    "price": "55,000円"
+    "price": "110,000円"
    }
   ],
   "brain": [],
@@ -68,7 +68,7 @@
    },
    {
     "q": "介護事業所向けオンプレミスのシステムの費用はいくらですか？",
-    "a": "オンプレミスの製品は、顔打刻つき勤怠 Kurage Kintai、請求書発行 kbilling、社内グループウェア kvgwcが各55,000円です。現在の周辺SaaS月額と、自社運用の担当負担を合わせて比較してください。"
+    "a": "オンプレミスの製品は、顔打刻つき勤怠 Kurage Kintai、請求書発行 kbilling、社内グループウェア kvgwcが各110,000円です。現在の周辺SaaS月額と、自社運用の担当負担を合わせて比較してください。"
    },
    {
     "q": "介護事業所の周辺業務は何から分離すべきですか？",
@@ -95,22 +95,22 @@
    {
     "name": "顔打刻つき勤怠 Kurage Kintai",
     "url": "https://kappstore.exbridge.jp/app.php?id=f0f56c6e4da881be",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "予約・受付 kreserve",
     "url": "https://kappstore.exbridge.jp/app.php?id=362c94ab4e1384f2",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "Kurage 避難所マップ",
     "url": "https://kappstore.exbridge.jp/app.php?id=162f155897390072",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "Kurage 津波浸水想定マップ",
     "url": "https://kappstore.exbridge.jp/app.php?id=86b85a63bc426575",
-    "price": "55,000円"
+    "price": "110,000円"
    }
   ],
   "brain": [],
@@ -125,7 +125,7 @@
    },
    {
     "q": "保育園向けオンプレミスのシステムの費用はいくらですか？",
-    "a": "顔打刻つき勤怠 Kurage Kintaiと予約・受付 kreserveは、それぞれオンプレミスで55,000円（税込）です。月額はかかりません。現在の月額料金だけでなく、自社運用の担当者確保や、職員の手間が増えないかも含めて判断してください。"
+    "a": "顔打刻つき勤怠 Kurage Kintaiと予約・受付 kreserveは、それぞれオンプレミスで110,000円（税込）です。月額はかかりません。現在の月額料金だけでなく、自社運用の担当者確保や、職員の手間が増えないかも含めて判断してください。"
    },
    {
     "q": "保育園の見学予約を別システムにできますか？",
@@ -151,12 +151,12 @@
    {
     "name": "予約・受付 kreserve",
     "url": "https://kappstore.exbridge.jp/app.php?id=362c94ab4e1384f2",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "Kurage 商圏分析",
     "url": "https://kappstore.exbridge.jp/app.php?id=a5ac4b9f1fdb6d19",
-    "price": "55,000円"
+    "price": "110,000円"
    }
   ],
   "brain": [],
@@ -171,7 +171,7 @@
    },
    {
     "q": "美容室向けオンプレミスの予約システムの費用はいくらですか？",
-    "a": "予約・受付 kreserveはオンプレミスで55,000円（税込）です。月額はかかりません。ただし、サロンボードの掲載費が自動的になくなるわけではありません。自社予約の比率を高め、掲載費の削減交渉の材料にする考え方です。"
+    "a": "予約・受付 kreserveはオンプレミスで110,000円（税込）です。月額はかかりません。ただし、サロンボードの掲載費が自動的になくなるわけではありません。自社予約の比率を高め、掲載費の削減交渉の材料にする考え方です。"
    },
    {
     "q": "既存客の予約を自社システムに移すには何が使えますか？",
@@ -199,12 +199,12 @@
    {
     "name": "予約・受付 kreserve",
     "url": "https://kappstore.exbridge.jp/app.php?id=362c94ab4e1384f2",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "Kurage 商圏分析",
     "url": "https://kappstore.exbridge.jp/app.php?id=a5ac4b9f1fdb6d19",
-    "price": "55,000円"
+    "price": "110,000円"
    }
   ],
   "brain": [],
@@ -219,7 +219,7 @@
    },
    {
     "q": "飲食店向けオンプレミスの予約システムの費用はいくらですか？",
-    "a": "予約・受付 kreserveはオンプレミスで55,000円（税込）です。月額はかかりません。Airレジは元々無料なので、POSを置き換えても月額削減の動機は薄いです。現在有料の予約台帳がある場合に、運用負担と比較して検討します。"
+    "a": "予約・受付 kreserveはオンプレミスで110,000円（税込）です。月額はかかりません。Airレジは元々無料なので、POSを置き換えても月額削減の動機は薄いです。現在有料の予約台帳がある場合に、運用負担と比較して検討します。"
    },
    {
     "q": "インフォマートをやめて仕入れ管理を自社運用できますか？",
@@ -284,32 +284,32 @@
    {
     "name": "社内グループウェア kvgwc",
     "url": "https://kappstore.exbridge.jp/app.php?id=c1864cba4ab726b0",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "職務・引継ぎ管理 Kurage HR Post",
     "url": "https://kappstore.exbridge.jp/app.php?id=56bf3ddd46b5a457",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "Kurage 商圏分析",
     "url": "https://kappstore.exbridge.jp/app.php?id=a5ac4b9f1fdb6d19",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "Kurage 土砂災害ハザードマップ",
     "url": "https://kappstore.exbridge.jp/app.php?id=02b945f9c87c9d86",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "Kurage 避難所マップ",
     "url": "https://kappstore.exbridge.jp/app.php?id=162f155897390072",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "Kurage 津波浸水想定マップ",
     "url": "https://kappstore.exbridge.jp/app.php?id=86b85a63bc426575",
-    "price": "55,000円"
+    "price": "110,000円"
    }
   ],
   "brain": [
@@ -338,7 +338,7 @@
    },
    {
     "q": "建設会社向けオンプレミスの製品の費用はいくらですか？",
-    "a": "社内グループウェアのkvgwcと、職務・引継ぎ管理のKurage HR Postは、それぞれ55,000円です。職人の引継ぎや多能工化の記録を月額SaaSから分離したい場合は、必要な業務だけ内製化へ移せます。"
+    "a": "社内グループウェアのkvgwcと、職務・引継ぎ管理のKurage HR Postは、それぞれ110,000円です。職人の引継ぎや多能工化の記録を月額SaaSから分離したい場合は、必要な業務だけ内製化へ移せます。"
    }
   ]
  },
@@ -360,12 +360,12 @@
    {
     "name": "予約・受付 kreserve",
     "url": "https://kappstore.exbridge.jp/app.php?id=362c94ab4e1384f2",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "AI議事録 Kurage AI MOM",
     "url": "https://kappstore.exbridge.jp/app.php?id=cd1eda3248c87920",
-    "price": "55,000円"
+    "price": "110,000円"
    }
   ],
   "brain": [
@@ -406,7 +406,7 @@
    },
    {
     "q": "クリニック向けオンプレミスのシステムの費用はいくらですか？",
-    "a": "予約・受付のkreserveと、AI議事録のKurage AI MOMは、それぞれ55,000円です。予約受付やカンファレンスの音声記録だけを月額SaaSから分離すれば、電子カルテやレセプトを維持したまま固定費を見直せます。"
+    "a": "予約・受付のkreserveと、AI議事録のKurage AI MOMは、それぞれ110,000円です。予約受付やカンファレンスの音声記録だけを月額SaaSから分離すれば、電子カルテやレセプトを維持したまま固定費を見直せます。"
    }
   ]
  },
@@ -438,27 +438,27 @@
    {
     "name": "AI名刺解析 Kurage AI Meishi",
     "url": "https://kappstore.exbridge.jp/app.php?id=4679d4cf90699580",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "Kurage 商圏分析",
     "url": "https://kappstore.exbridge.jp/app.php?id=a5ac4b9f1fdb6d19",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "Kurage 土砂災害ハザードマップ",
     "url": "https://kappstore.exbridge.jp/app.php?id=02b945f9c87c9d86",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "Kurage 避難所マップ",
     "url": "https://kappstore.exbridge.jp/app.php?id=162f155897390072",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "Kurage 津波浸水想定マップ",
     "url": "https://kappstore.exbridge.jp/app.php?id=86b85a63bc426575",
-    "price": "55,000円"
+    "price": "110,000円"
    }
   ],
   "brain": [
@@ -482,7 +482,7 @@
    },
    {
     "q": "不動産向けCRMの導入費用はいくらですか？",
-    "a": "EspoCRM日本語導入キットとKrayin CRM日本語導入キットは、それぞれ5,500円です。AI名刺解析のKurage AI Meishiは55,000円です。別途、OSSを自社運用する環境と管理方法も含めて比較する必要があります。"
+    "a": "EspoCRM日本語導入キットとKrayin CRM日本語導入キットは、それぞれ5,500円です。AI名刺解析のKurage AI Meishiは110,000円です。別途、OSSを自社運用する環境と管理方法も含めて比較する必要があります。"
    }
   ]
  },
@@ -505,17 +505,17 @@
    {
     "name": "予約・受付 kreserve",
     "url": "https://kappstore.exbridge.jp/app.php?id=362c94ab4e1384f2",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "AIチャットボット klchatbot",
     "url": "https://kappstore.exbridge.jp/app.php?id=224e141f77bd07a8",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "請求書発行 kbilling",
     "url": "https://kappstore.exbridge.jp/app.php?id=15abb025dc2ee4f6",
-    "price": "55,000円"
+    "price": "110,000円"
    }
   ],
   "brain": [],
@@ -530,7 +530,7 @@
    },
    {
     "q": "塾の予約受付や請求書発行をオンプレミスにすると費用はいくらですか？",
-    "a": "予約・受付のkreserve、AIチャットボットのklchatbot、請求書発行のkbillingは、それぞれオンプレミスで55,000円（税込）です。月額はかかりません。必要な業務だけを選び、生徒数に応じた月額課金から分離できます。"
+    "a": "予約・受付のkreserve、AIチャットボットのklchatbot、請求書発行のkbillingは、それぞれオンプレミスで110,000円（税込）です。月額はかかりません。必要な業務だけを選び、生徒数に応じた月額課金から分離できます。"
    },
    {
     "q": "塾向けSaaSを継続したほうがよいのはどんな場合ですか？",
@@ -557,12 +557,12 @@
    {
     "name": "DB管理ツール kdbagent",
     "url": "https://kappstore.exbridge.jp/app.php?id=719429354f079793",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "情報監視 kcheckit",
     "url": "https://kappstore.exbridge.jp/app.php?id=232b3c1d11b6a730",
-    "price": "55,000円"
+    "price": "110,000円"
    }
   ],
   "brain": [],
@@ -577,7 +577,7 @@
    },
    {
     "q": "物流の在庫管理画面や監視をオンプレミスにすると費用はいくらですか？",
-    "a": "既存の在庫データベース向け管理画面に使えるkdbagentと、在庫閾値の監視通知に使えるkcheckitは、それぞれオンプレミスで55,000円（税込）です。月額はかかりません。必要な役割だけ追加できます。"
+    "a": "既存の在庫データベース向け管理画面に使えるkdbagentと、在庫閾値の監視通知に使えるkcheckitは、それぞれオンプレミスで110,000円（税込）です。月額はかかりません。必要な役割だけ追加できます。"
    },
    {
     "q": "ハコベルをOSSに置き換えることはできますか？",
@@ -611,7 +611,7 @@
    {
     "name": "AIチャットボット klchatbot",
     "url": "https://kappstore.exbridge.jp/app.php?id=224e141f77bd07a8",
-    "price": "55,000円"
+    "price": "110,000円"
    }
   ],
   "brain": [
@@ -667,7 +667,7 @@
    {
     "name": "AI議事録 Kurage AI MOM",
     "url": "https://kappstore.exbridge.jp/app.php?id=cd1eda3248c87920",
-    "price": "55,000円"
+    "price": "110,000円"
    }
   ],
   "brain": [
@@ -692,7 +692,7 @@
    },
    {
     "q": "オンプレミスのAI議事録システムはいくらですか？",
-    "a": "AI議事録のKurage AI MOMはオンプレミスで55,000円（税込）です。月額はかかりません。録音をアップロードし、文字起こしと議事録の下書きを作成して、人が承認した内容だけを確定議事録にできます。"
+    "a": "AI議事録のKurage AI MOMはオンプレミスで110,000円（税込）です。月額はかかりません。録音をアップロードし、文字起こしと議事録の下書きを作成して、人が承認した内容だけを確定議事録にできます。"
    },
    {
     "q": "Nottaやスマート書記を継続したほうがよいのはどんな場合ですか？",
@@ -727,12 +727,12 @@
    {
     "name": "案件管理・商談管理 Kurage Deal Desk",
     "url": "https://kappstore.exbridge.jp/app.php?id=63000166082c7a26",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "入力ゼロCRM kcrmagent",
     "url": "https://kappstore.exbridge.jp/app.php?id=f6fab083d826739f",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "EspoCRM 日本語導入キット",
@@ -747,7 +747,7 @@
    {
     "name": "AI名刺解析 Kurage AI Meishi",
     "url": "https://kappstore.exbridge.jp/app.php?id=4679d4cf90699580",
-    "price": "55,000円"
+    "price": "110,000円"
    }
   ],
   "brain": [
@@ -771,7 +771,7 @@
    },
    {
     "q": "オンプレミスのCRMの導入費用はいくらですか？",
-    "a": "EspoCRM 日本語導入キットとKrayin CRM 日本語導入キットは各5,500円、入力ゼロCRM kcrmagentとAI名刺解析 Kurage AI Meishiは各55,000円のオンプレミスで、月額はかかりません。"
+    "a": "EspoCRM 日本語導入キットとKrayin CRM 日本語導入キットは各5,500円、入力ゼロCRM kcrmagentとAI名刺解析 Kurage AI Meishiは各110,000円のオンプレミスで、月額はかかりません。"
    },
    {
     "q": "営業日報からCRMへ自動入力できますか？",
@@ -805,12 +805,12 @@
    {
     "name": "顔打刻つき勤怠 Kurage Kintai",
     "url": "https://kappstore.exbridge.jp/app.php?id=f0f56c6e4da881be",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "職務・引継ぎ管理 Kurage HR Post",
     "url": "https://kappstore.exbridge.jp/app.php?id=56bf3ddd46b5a457",
-    "price": "55,000円"
+    "price": "110,000円"
    }
   ],
   "brain": [],
@@ -825,7 +825,7 @@
    },
    {
     "q": "オンプレミスの勤怠管理の費用はいくらですか？",
-    "a": "顔打刻つき勤怠 Kurage Kintaiと職務・引継ぎ管理 Kurage HR Postは、それぞれオンプレミスで55,000円（税込）です。月額はかかりません。人数課金から離れたい成長企業ほど、固定費を見直す効果が大きくなります。"
+    "a": "顔打刻つき勤怠 Kurage Kintaiと職務・引継ぎ管理 Kurage HR Postは、それぞれオンプレミスで110,000円（税込）です。月額はかかりません。人数課金から離れたい成長企業ほど、固定費を見直す効果が大きくなります。"
    },
    {
     "q": "勤怠と人事評価だけを自社運用できますか？",
@@ -857,17 +857,17 @@
    {
     "name": "請求書発行 kbilling",
     "url": "https://kappstore.exbridge.jp/app.php?id=15abb025dc2ee4f6",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "注文・請求・決済 kpaylink",
     "url": "https://kappstore.exbridge.jp/app.php?id=5b55bb2c808eead4",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "領収書メール送信 kinvoice",
     "url": "https://kappstore.exbridge.jp/app.php?id=61febea74f9c74b0",
-    "price": "55,000円"
+    "price": "110,000円"
    }
   ],
   "brain": [],
@@ -882,7 +882,7 @@
    },
    {
     "q": "オンプレミスの請求書システムの費用はいくらですか？",
-    "a": "請求書発行 kbilling、注文・請求・決済 kpaylink、領収書メール送信 kinvoiceは、それぞれオンプレミスで55,000円（税込）です。月額はかかりません。請求業務を分離すれば、発行枚数課金から抜ける余地があります。"
+    "a": "請求書発行 kbilling、注文・請求・決済 kpaylink、領収書メール送信 kinvoiceは、それぞれオンプレミスで110,000円（税込）です。月額はかかりません。請求業務を分離すれば、発行枚数課金から抜ける余地があります。"
    },
    {
     "q": "請求書をPDFで発行してメール送信できますか？",
@@ -911,7 +911,7 @@
    {
     "name": "予約・受付 kreserve",
     "url": "https://kappstore.exbridge.jp/app.php?id=362c94ab4e1384f2",
-    "price": "55,000円"
+    "price": "110,000円"
    }
   ],
   "brain": [],
@@ -926,7 +926,7 @@
    },
    {
     "q": "オンプレミスの予約システムの費用はいくらですか？",
-    "a": "予約・受付 kreserveはオンプレミスで55,000円（税込）です。月額はかかりません。集客サイトを残しつつ、公式サイト経由の予約受付を分離すれば、集客導線を保ちながら月額固定費を見直せます。"
+    "a": "予約・受付 kreserveはオンプレミスで110,000円（税込）です。月額はかかりません。集客サイトを残しつつ、公式サイト経由の予約受付を分離すれば、集客導線を保ちながら月額固定費を見直せます。"
    },
    {
     "q": "予約のダブルブッキングを防げますか？",
@@ -960,17 +960,17 @@
    {
     "name": "案件管理・商談管理 Kurage Deal Desk",
     "url": "https://kappstore.exbridge.jp/app.php?id=63000166082c7a26",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "入力ゼロCRM kcrmagent",
     "url": "https://kappstore.exbridge.jp/app.php?id=f6fab083d826739f",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "AI名刺解析 Kurage AI Meishi",
     "url": "https://kappstore.exbridge.jp/app.php?id=4679d4cf90699580",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "EspoCRM 日本語導入キット",
@@ -1000,7 +1000,7 @@
    },
    {
     "q": "広告代理店向けCRMのオンプレミス費用はいくらですか？",
-    "a": "オンプレミスでは入力ゼロCRM kcrmagentが55,000円、EspoCRMとKrayin CRMの日本語導入キットが各5,500円です。別途、サーバー運用や移行作業の負担も含めて比較します。"
+    "a": "オンプレミスでは入力ゼロCRM kcrmagentが110,000円、EspoCRMとKrayin CRMの日本語導入キットが各5,500円です。別途、サーバー運用や移行作業の負担も含めて比較します。"
    },
    {
     "q": "広告レポートやメール配信もOSS化できますか？",
@@ -1031,12 +1031,12 @@
    {
     "name": "予約・受付 kreserve",
     "url": "https://kappstore.exbridge.jp/app.php?id=362c94ab4e1384f2",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "AI議事録 Kurage AI MOM",
     "url": "https://kappstore.exbridge.jp/app.php?id=cd1eda3248c87920",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "EspoCRM 日本語導入キット",
@@ -1065,7 +1065,7 @@
    },
    {
     "q": "士業向け予約・議事録システムのオンプレミス費用はいくらですか？",
-    "a": "オンプレミスの予約・受付 kreserveとAI議事録 Kurage AI MOMは各55,000円、EspoCRM日本語導入キットは5,500円です。サーバー保守や移行作業も含めて判断します。"
+    "a": "オンプレミスの予約・受付 kreserveとAI議事録 Kurage AI MOMは各110,000円、EspoCRM日本語導入キットは5,500円です。サーバー保守や移行作業も含めて判断します。"
    },
    {
     "q": "士業の電子契約はクラウドサインからDocuSealへ移行できますか？",
@@ -1095,17 +1095,17 @@
    {
     "name": "DB管理ツール kdbagent",
     "url": "https://kappstore.exbridge.jp/app.php?id=719429354f079793",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "顔打刻つき勤怠 Kurage Kintai",
     "url": "https://kappstore.exbridge.jp/app.php?id=f0f56c6e4da881be",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "社内グループウェア kvgwc",
     "url": "https://kappstore.exbridge.jp/app.php?id=c1864cba4ab726b0",
-    "price": "55,000円"
+    "price": "110,000円"
    }
   ],
   "brain": [],
@@ -1120,7 +1120,7 @@
    },
    {
     "q": "製造業向けオンプレミスのシステムの費用はいくらですか？",
-    "a": "DB管理ツール kdbagent、顔打刻つき勤怠 Kurage Kintai、社内グループウェア kvgwcはいずれも55,000円です。サーバー保守や台帳移行の作業費は別に見積もります。"
+    "a": "DB管理ツール kdbagent、顔打刻つき勤怠 Kurage Kintai、社内グループウェア kvgwcはいずれも110,000円です。サーバー保守や台帳移行の作業費は別に見積もります。"
    },
    {
     "q": "ExcelやAccessの生産台帳をWeb化できますか？",
@@ -1153,12 +1153,12 @@
    {
     "name": "社内グループウェア kvgwc",
     "url": "https://kappstore.exbridge.jp/app.php?id=c1864cba4ab726b0",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "職務・引継ぎ管理 Kurage HR Post",
     "url": "https://kappstore.exbridge.jp/app.php?id=56bf3ddd46b5a457",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "Decap CMS 日本語導入キット",
@@ -1178,7 +1178,7 @@
    },
    {
     "q": "Web制作会社向けオンプレミスのツールの費用はいくらですか？",
-    "a": "社内グループウェア kvgwcと職務・引継ぎ管理 Kurage HR Postは各55,000円です。導入後のサーバー保守と移行工数を加え、人数課金の削減額と比較します。"
+    "a": "社内グループウェア kvgwcと職務・引継ぎ管理 Kurage HR Postは各110,000円です。導入後のサーバー保守と移行工数を加え、人数課金の削減額と比較します。"
    },
    {
     "q": "制作会社はSlackもOSSへ移行したほうがよいですか？",
@@ -1210,32 +1210,32 @@
    {
     "name": "案件管理・商談管理 Kurage Deal Desk",
     "url": "https://kappstore.exbridge.jp/app.php?id=63000166082c7a26",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "WEB受発注 Kurage Web Order",
     "url": "https://kappstore.exbridge.jp/app.php?id=88acc4be142bd444",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "請求書発行 kbilling",
     "url": "https://kappstore.exbridge.jp/app.php?id=15abb025dc2ee4f6",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "注文・請求・決済 kpaylink",
     "url": "https://kappstore.exbridge.jp/app.php?id=5b55bb2c808eead4",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "AI名刺解析 Kurage AI Meishi",
     "url": "https://kappstore.exbridge.jp/app.php?id=4679d4cf90699580",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "Kurage 商圏分析",
     "url": "https://kappstore.exbridge.jp/app.php?id=a5ac4b9f1fdb6d19",
-    "price": "55,000円"
+    "price": "110,000円"
    }
   ],
   "brain": [],
@@ -1259,7 +1259,7 @@
    },
    {
     "q": "卸売業のSaaS費用を減らすには何から始めますか？",
-    "a": "人数課金と利用者数を棚卸しし、得意先台帳、定型商品の注文・請求、名刺管理を切り分けます。オンプレミスで持てるのはkbilling、kpaylink、Kurage AI Meishiが各55,000円です。導入後の保守費も含めて比較します。"
+    "a": "人数課金と利用者数を棚卸しし、得意先台帳、定型商品の注文・請求、名刺管理を切り分けます。オンプレミスで持てるのはkbilling、kpaylink、Kurage AI Meishiが各110,000円です。導入後の保守費も含めて比較します。"
    },
    {
     "q": "展示会でもらった名刺をSansan以外で管理できますか？",
@@ -1288,17 +1288,17 @@
    {
     "name": "案件管理・商談管理 Kurage Deal Desk",
     "url": "https://kappstore.exbridge.jp/app.php?id=63000166082c7a26",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "入力ゼロCRM kcrmagent",
     "url": "https://kappstore.exbridge.jp/app.php?id=f6fab083d826739f",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "AI名刺解析 Kurage AI Meishi",
     "url": "https://kappstore.exbridge.jp/app.php?id=4679d4cf90699580",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "Krayin CRM 日本語導入キット",
@@ -1323,7 +1323,7 @@
    },
    {
     "q": "人材紹介システムの費用を抑える方法はありますか？",
-    "a": "営業担当者の人数課金が大きい場合は、求職者・求人企業の台帳と進行管理をOSSへ分離します。オンプレミスでは入力ゼロCRM kcrmagentが55,000円、Krayin CRM 日本語導入キットが5,500円です。"
+    "a": "営業担当者の人数課金が大きい場合は、求職者・求人企業の台帳と進行管理をOSSへ分離します。オンプレミスでは入力ゼロCRM kcrmagentが110,000円、Krayin CRM 日本語導入キットが5,500円です。"
    },
    {
     "q": "派遣の勤怠や抵触日管理もOSS化できますか？",
@@ -1355,17 +1355,17 @@
    {
     "name": "社内グループウェア kvgwc",
     "url": "https://kappstore.exbridge.jp/app.php?id=c1864cba4ab726b0",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "シンプルメモ Kurage Memo",
     "url": "https://kappstore.exbridge.jp/app.php?id=2186dc017968081c",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "DB管理ツール kdbagent",
     "url": "https://kappstore.exbridge.jp/app.php?id=719429354f079793",
-    "price": "55,000円"
+    "price": "110,000円"
    }
   ],
   "brain": [
@@ -1385,7 +1385,7 @@
    },
    {
     "q": "グループウェアの費用はどう減らせますか？",
-    "a": "人数課金の対象者と実際の用途を確認し、予定、掲示、ワークフローだけの部署からkvgwcへ移します。社内グループウェア kvgwcはオンプレミスで55,000円（税込）、、1ユーザー課金はありません。保守費も含めて比較します。"
+    "a": "人数課金の対象者と実際の用途を確認し、予定、掲示、ワークフローだけの部署からkvgwcへ移します。社内グループウェア kvgwcはオンプレミスで110,000円（税込）、、1ユーザー課金はありません。保守費も含めて比較します。"
    },
    {
     "q": "グループウェアは全社一斉に移行すべきですか？",
@@ -1414,7 +1414,7 @@
    {
     "name": "社内グループウェア kvgwc",
     "url": "https://kappstore.exbridge.jp/app.php?id=c1864cba4ab726b0",
-    "price": "55,000円"
+    "price": "110,000円"
    }
   ],
   "brain": [],
@@ -1429,7 +1429,7 @@
    },
    {
     "q": "プロジェクト管理SaaSの費用は何人から見直すべきですか？",
-    "a": "人数課金が効き始める10人超が移行検討の分岐点です。PlaneやOpenProjectの運用費、サーバー保守、移行作業も含めて比較します。単純な社内共有なら、オンプレミスで55,000円のkvgwcも候補です。"
+    "a": "人数課金が効き始める10人超が移行検討の分岐点です。PlaneやOpenProjectの運用費、サーバー保守、移行作業も含めて比較します。単純な社内共有なら、オンプレミスで110,000円のkvgwcも候補です。"
    },
    {
     "q": "PlaneとOpenProjectはどう選べばよいですか？",
@@ -1514,17 +1514,17 @@
    {
     "name": "請求書ソフト kbilling（発行から集金まで）",
     "url": "https://kappstore.exbridge.jp/app.php?id=15abb025dc2ee4f6",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "領収書PDF発行・メール送信 kinvoice",
     "url": "https://kappstore.exbridge.jp/app.php?id=61febea74f9c74b0",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "注文から請求書・決済まで kpaylink",
     "url": "https://kappstore.exbridge.jp/app.php?id=5b55bb2c808eead4",
-    "price": "55,000円"
+    "price": "110,000円"
    }
   ],
   "brain": [],
@@ -1586,7 +1586,7 @@
    {
     "name": "範囲を決めてAIにDBを触らせる kdbagent",
     "url": "https://kappstore.exbridge.jp/app.php?id=719429354f079793",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "AIと対話して設計書をつくる Kurage Architect",
@@ -1664,12 +1664,12 @@
    {
     "name": "範囲を決めてAIにDBを触らせる kdbagent",
     "url": "https://kappstore.exbridge.jp/app.php?id=719429354f079793",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "請求書ソフト kbilling（発行から集金まで）",
     "url": "https://kappstore.exbridge.jp/app.php?id=15abb025dc2ee4f6",
-    "price": "55,000円"
+    "price": "110,000円"
    }
   ],
   "brain": [],
@@ -1877,12 +1877,12 @@
    {
     "name": "予約・受付 kreserve",
     "url": "https://kappstore.exbridge.jp/app.php?id=362c94ab4e1384f2",
-    "price": "55,000円"
+    "price": "110,000円"
    },
    {
     "name": "AI議事録 Kurage AI MOM",
     "url": "https://kappstore.exbridge.jp/app.php?id=cd1eda3248c87920",
-    "price": "55,000円"
+    "price": "110,000円"
    }
   ],
   "brain": [],
@@ -2385,7 +2385,7 @@
    "name": "Kurage 取引先チェック",
    "url": "https://kappstore.exbridge.jp/app.php?id=3925790d5cdbe66e"
   },
-  "price": "55,000円",
+  "price": "110,000円",
   "custom": "導入版は、国税庁の全件データの取り込みと照合の一式を自社のサーバー（共有レンタルサーバー可）に置く形です。対象の都道府県の追加や、取引先マスタを毎月照合して知らせる仕組みは、バイブカスタマイズで合わせて作ります。",
   "faqs": [
    {
@@ -2594,7 +2594,7 @@
    "name": "Kurage 入札情報ナビ",
    "url": "https://kappstore.exbridge.jp/app.php?id=464a65ef3e6a3646"
   },
-  "price": "55,000円",
+  "price": "110,000円",
   "custom": "導入版は、取り込みと検索の一式を自社のサーバー（共有レンタルサーバー可）に置く形です。自社の業種・地域に合う新着を毎朝知らせる仕組みは、バイブカスタマイズで合わせて作ります。",
   "faqs": [
    {
@@ -2611,7 +2611,7 @@
    },
    {
     "q": "新しい公告をメールで受け取れますか？",
-    "a": "無料の画面にはありません。キーワード・地域・分類に合う新着を毎朝知らせる仕組みを、導入版（55,000円）にバイブカスタマイズで合わせて作ります。"
+    "a": "無料の画面にはありません。キーワード・地域・分類に合う新着を毎朝知らせる仕組みを、導入版（110,000円）にバイブカスタマイズで合わせて作ります。"
    },
    {
     "q": "無料で使えますか？",
@@ -2829,7 +2829,7 @@
   "costs": [
    {
     "name": "Kurage Light ChatBot",
-    "what": "55,000円（税込）。ソースコード同梱・MITライセンス・月額なし"
+    "what": "110,000円（税込）。ソースコード同梱・MITライセンス・月額なし"
    },
    {
     "name": "全文検索エンジン",
@@ -2920,7 +2920,7 @@
    },
    {
     "q": "どのくらいの費用がかかりますか？",
-    "a": "AIチャットボット本体（Kurage Light ChatBot）は55,000円（税込）で月額はありません。全文検索エンジンはオープンソースです。つなぎの部分と文書の取り込みは、文書の量と置き場所を伺って見積もります。初回のご相談は無料です。"
+    "a": "AIチャットボット本体（Kurage Light ChatBot）は110,000円（税込）で月額はありません。全文検索エンジンはオープンソースです。つなぎの部分と文書の取り込みは、文書の量と置き場所を伺って見積もります。初回のご相談は無料です。"
    }
   ]
  },
@@ -2988,7 +2988,7 @@
    },
    {
     "name": "Kurage Light ChatBot",
-    "what": "55,000円（税込）。ソースコード同梱・MITライセンス・月額なし"
+    "what": "110,000円（税込）。ソースコード同梱・MITライセンス・月額なし"
    },
    {
     "name": "構築",
@@ -3043,7 +3043,7 @@
    },
    {
     "q": "費用はどのくらいですか？",
-    "a": "Namazu はオープンソースで、Kurage Light ChatBot は55,000円（税込）・月額なしです。構築は文書の量と置き場所を伺って見積もります。初回のご相談は無料です。"
+    "a": "Namazu はオープンソースで、Kurage Light ChatBot は110,000円（税込）・月額なしです。構築は文書の量と置き場所を伺って見積もります。初回のご相談は無料です。"
    }
   ]
  },
@@ -3111,7 +3111,7 @@
    },
    {
     "name": "Kurage Light ChatBot",
-    "what": "55,000円（税込）。ソースコード同梱・MITライセンス・月額なし"
+    "what": "110,000円（税込）。ソースコード同梱・MITライセンス・月額なし"
    },
    {
     "name": "構築",
@@ -3172,7 +3172,7 @@
    },
    {
     "q": "費用はどのくらいですか？",
-    "a": "Fess はオープンソースで、Kurage Light ChatBot は55,000円（税込）・月額なしです。構築は文書の量・置き場所・権限を伺って見積もります。初回のご相談は無料です。"
+    "a": "Fess はオープンソースで、Kurage Light ChatBot は110,000円（税込）・月額なしです。構築は文書の量・置き場所・権限を伺って見積もります。初回のご相談は無料です。"
    }
   ]
  },
@@ -3203,7 +3203,7 @@
    },
    {
     "q": "費用はどのくらい？",
-    "a": "当社の Kurage Light ChatBot は55,000円（税込）で月額はありません。AIの利用料（クラウドのAPIは使った分だけ）と、業務に合わせた構築の費用がかかります。"
+    "a": "当社の Kurage Light ChatBot は110,000円（税込）で月額はありません。AIの利用料（クラウドのAPIは使った分だけ）と、業務に合わせた構築の費用がかかります。"
    }
   ],
   "parts": [
@@ -3242,7 +3242,7 @@
   "costs": [
    {
     "name": "Kurage Light ChatBot",
-    "what": "55,000円（税込）。PHPの1ファイル・ソースコード同梱・MITライセンス・月額なし"
+    "what": "110,000円（税込）。PHPの1ファイル・ソースコード同梱・MITライセンス・月額なし"
    },
    {
     "name": "AIの利用料",
@@ -3327,7 +3327,7 @@
    {
     "label": "Kurage Light ChatBot（Kurage App Store）",
     "url": "https://kappstore.exbridge.jp/app.php?id=224e141f77bd07a8",
-    "what": "PHP1ファイルのAIチャットボット。55,000円・月額なし"
+    "what": "PHP1ファイルのAIチャットボット。110,000円・月額なし"
    },
    {
     "label": "Kurage Light ChatBot のデモ",
@@ -3360,7 +3360,7 @@
    },
    {
     "q": "AIチャットボットの導入費用はどのくらいですか？",
-    "a": "月額制のサービスのほか、当社の Kurage Light ChatBot のように55,000円（税込）・月額なしで自社に置ける製品があります。AIの利用料と、業務に合わせた構築の費用は別にかかります。"
+    "a": "月額制のサービスのほか、当社の Kurage Light ChatBot のように110,000円（税込）・月額なしで自社に置ける製品があります。AIの利用料と、業務に合わせた構築の費用は別にかかります。"
    },
    {
     "q": "AIチャットボットが間違った答えをしませんか？",
@@ -3449,7 +3449,7 @@
    },
    {
     "name": "Kurage Light ChatBot",
-    "what": "55,000円（税込）。PHPの1ファイル・ソースコード同梱・MITライセンス・月額なし"
+    "what": "110,000円（税込）。PHPの1ファイル・ソースコード同梱・MITライセンス・月額なし"
    },
    {
     "name": "AIの利用料",
@@ -3586,7 +3586,7 @@
   "costs": [
    {
     "name": "Kurage Light ChatBot",
-    "what": "55,000円（税込）。PHPの1ファイル・ソースコード同梱・MITライセンス・月額なし"
+    "what": "110,000円（税込）。PHPの1ファイル・ソースコード同梱・MITライセンス・月額なし"
    },
    {
     "name": "AIの利用料",
@@ -3717,7 +3717,7 @@
   "costs": [
    {
     "name": "Kurage Light ChatBot",
-    "what": "55,000円（税込）。PHPの1ファイル・ソースコード同梱・MITライセンス・月額なし"
+    "what": "110,000円（税込）。PHPの1ファイル・ソースコード同梱・MITライセンス・月額なし"
    },
    {
     "name": "AIの利用料",
@@ -3747,7 +3747,7 @@
    {
     "label": "Kurage Light ChatBot（Kurage App Store）",
     "url": "https://kappstore.exbridge.jp/app.php?id=224e141f77bd07a8",
-    "what": "PHP1ファイルのAIチャットボット。55,000円・月額なし"
+    "what": "PHP1ファイルのAIチャットボット。110,000円・月額なし"
    },
    {
     "label": "AIチャットボットの導入（業務別の作り方）",
@@ -3852,7 +3852,7 @@
   "costs": [
    {
     "name": "Kurage Light ChatBot",
-    "what": "55,000円（税込）。PHPの1ファイル・ソースコード同梱・MITライセンス・月額なし"
+    "what": "110,000円（税込）。PHPの1ファイル・ソースコード同梱・MITライセンス・月額なし"
    },
    {
     "name": "AIの利用料",
@@ -3882,7 +3882,7 @@
    {
     "label": "Kurage Light ChatBot（Kurage App Store）",
     "url": "https://kappstore.exbridge.jp/app.php?id=224e141f77bd07a8",
-    "what": "PHP1ファイルのAIチャットボット。55,000円・月額なし"
+    "what": "PHP1ファイルのAIチャットボット。110,000円・月額なし"
    },
    {
     "label": "AIチャットボットの導入（業務別の作り方）",
@@ -3981,7 +3981,7 @@
   "costs": [
    {
     "name": "Kurage Light ChatBot",
-    "what": "55,000円（税込）。PHPの1ファイル・ソースコード同梱・MITライセンス・月額なし"
+    "what": "110,000円（税込）。PHPの1ファイル・ソースコード同梱・MITライセンス・月額なし"
    },
    {
     "name": "AIの利用料",
@@ -3996,7 +3996,7 @@
    {
     "label": "Kurage Light ChatBot（Kurage App Store）",
     "url": "https://kappstore.exbridge.jp/app.php?id=224e141f77bd07a8",
-    "what": "PHP1ファイルのAIチャットボット。55,000円・月額なし"
+    "what": "PHP1ファイルのAIチャットボット。110,000円・月額なし"
    },
    {
     "label": "Kurage Light ChatBot のデモ",
@@ -4041,7 +4041,7 @@
    },
    {
     "q": "費用はどのくらいですか？",
-    "a": "Kurage Light ChatBot は55,000円（税込）・月額なしです。AIの利用料は別にかかります。"
+    "a": "Kurage Light ChatBot は110,000円（税込）・月額なしです。AIの利用料は別にかかります。"
    }
   ]
  },
@@ -4105,7 +4105,7 @@
   "costs": [
    {
     "name": "Kurage Light ChatBot",
-    "what": "55,000円（税込）。PHPの1ファイル・ソースコード同梱・MITライセンス・月額なし"
+    "what": "110,000円（税込）。PHPの1ファイル・ソースコード同梱・MITライセンス・月額なし"
    },
    {
     "name": "AIの利用料",
@@ -4120,7 +4120,7 @@
    {
     "label": "Kurage Light ChatBot（Kurage App Store）",
     "url": "https://kappstore.exbridge.jp/app.php?id=224e141f77bd07a8",
-    "what": "PHP1ファイルのAIチャットボット。55,000円・月額なし"
+    "what": "PHP1ファイルのAIチャットボット。110,000円・月額なし"
    },
    {
     "label": "Kurage Light ChatBot のデモ",
@@ -4171,7 +4171,7 @@
    },
    {
     "q": "費用はどのくらいですか？",
-    "a": "Kurage Light ChatBot は55,000円（税込）・月額なしです。AIの利用料と、資料の取り込み・連携の構築は別にかかります。"
+    "a": "Kurage Light ChatBot は110,000円（税込）・月額なしです。AIの利用料と、資料の取り込み・連携の構築は別にかかります。"
    }
   ]
  },
@@ -4240,11 +4240,11 @@
   "costs": [
    {
     "name": "Kurage LINE CRM",
-    "what": "55,000円（税込）。LINEの相談を送信者ごとに記録・月額なし"
+    "what": "110,000円（税込）。LINEの相談を送信者ごとに記録・月額なし"
    },
    {
     "name": "Kurage Light ChatBot",
-    "what": "55,000円（税込）。PHPの1ファイル・ソースコード同梱・MITライセンス・月額なし"
+    "what": "110,000円（税込）。PHPの1ファイル・ソースコード同梱・MITライセンス・月額なし"
    },
    {
     "name": "AIの利用料",
@@ -4264,7 +4264,7 @@
    {
     "label": "Kurage Light ChatBot（Kurage App Store）",
     "url": "https://kappstore.exbridge.jp/app.php?id=224e141f77bd07a8",
-    "what": "PHP1ファイルのAIチャットボット。55,000円・月額なし"
+    "what": "PHP1ファイルのAIチャットボット。110,000円・月額なし"
    },
    {
     "label": "AIチャットボットの導入（業務別の作り方）",
@@ -4299,7 +4299,7 @@
    },
    {
     "q": "費用はどのくらいですか？",
-    "a": "Kurage LINE CRM は55,000円（税込）・月額なしです。AIの返答の構築とAIの利用料は別にかかります。"
+    "a": "Kurage LINE CRM は110,000円（税込）・月額なしです。AIの返答の構築とAIの利用料は別にかかります。"
    }
   ]
  },
@@ -4363,7 +4363,7 @@
   "costs": [
    {
     "name": "Kurage Light ChatBot",
-    "what": "55,000円（税込）。PHPの1ファイル・ソースコード同梱・MITライセンス・月額なし"
+    "what": "110,000円（税込）。PHPの1ファイル・ソースコード同梱・MITライセンス・月額なし"
    },
    {
     "name": "AIの利用料",
@@ -4383,7 +4383,7 @@
    {
     "label": "Kurage Light ChatBot（Kurage App Store）",
     "url": "https://kappstore.exbridge.jp/app.php?id=224e141f77bd07a8",
-    "what": "PHP1ファイルのAIチャットボット。55,000円・月額なし"
+    "what": "PHP1ファイルのAIチャットボット。110,000円・月額なし"
    },
    {
     "label": "AIチャットボットの導入（業務別の作り方）",
@@ -4419,7 +4419,7 @@
    },
    {
     "q": "費用はどのくらいですか？",
-    "a": "Kurage Light ChatBot は55,000円（税込）・月額なしです。商品情報の取り込みとAIの利用料は別にかかります。"
+    "a": "Kurage Light ChatBot は110,000円（税込）・月額なしです。商品情報の取り込みとAIの利用料は別にかかります。"
    }
   ]
  },
@@ -4487,7 +4487,7 @@
   "costs": [
    {
     "name": "Kurage Light ChatBot",
-    "what": "55,000円（税込）。PHPの1ファイル・ソースコード同梱・MITライセンス・月額なし"
+    "what": "110,000円（税込）。PHPの1ファイル・ソースコード同梱・MITライセンス・月額なし"
    },
    {
     "name": "AIの利用料",
@@ -4610,7 +4610,7 @@
   "costs": [
    {
     "name": "Kurage Light ChatBot",
-    "what": "55,000円（税込）。PHPの1ファイル・ソースコード同梱・MITライセンス・月額なし"
+    "what": "110,000円（税込）。PHPの1ファイル・ソースコード同梱・MITライセンス・月額なし"
    },
    {
     "name": "AIの利用料",
@@ -4625,7 +4625,7 @@
    {
     "label": "Kurage Light ChatBot（Kurage App Store）",
     "url": "https://kappstore.exbridge.jp/app.php?id=224e141f77bd07a8",
-    "what": "PHP1ファイルのAIチャットボット。55,000円・月額なし"
+    "what": "PHP1ファイルのAIチャットボット。110,000円・月額なし"
    },
    {
     "label": "Kurage Light ChatBot のデモ",
@@ -4665,7 +4665,7 @@
    },
    {
     "q": "費用はどのくらいですか？",
-    "a": "Kurage Light ChatBot は55,000円（税込）・月額なしです。AIの利用料は別にかかります。"
+    "a": "Kurage Light ChatBot は110,000円（税込）・月額なしです。AIの利用料は別にかかります。"
    }
   ]
  },
@@ -4729,7 +4729,7 @@
   "costs": [
    {
     "name": "Kurage Light ChatBot",
-    "what": "55,000円（税込）。PHPの1ファイル・ソースコード同梱・MITライセンス・月額なし"
+    "what": "110,000円（税込）。PHPの1ファイル・ソースコード同梱・MITライセンス・月額なし"
    },
    {
     "name": "AIの利用料",
@@ -4749,7 +4749,7 @@
    {
     "label": "Kurage Light ChatBot（Kurage App Store）",
     "url": "https://kappstore.exbridge.jp/app.php?id=224e141f77bd07a8",
-    "what": "PHP1ファイルのAIチャットボット。55,000円・月額なし"
+    "what": "PHP1ファイルのAIチャットボット。110,000円・月額なし"
    },
    {
     "label": "AIチャットボットの導入（業務別の作り方）",
@@ -4783,7 +4783,7 @@
    },
    {
     "q": "費用はどのくらいですか？",
-    "a": "Kurage Light ChatBot は55,000円（税込）・月額なしです。AIの利用料は別にかかります。"
+    "a": "Kurage Light ChatBot は110,000円（税込）・月額なしです。AIの利用料は別にかかります。"
    }
   ]
  },
@@ -4847,7 +4847,7 @@
   "costs": [
    {
     "name": "Kurage Light ChatBot",
-    "what": "55,000円（税込）。PHPの1ファイル・ソースコード同梱・MITライセンス・月額なし"
+    "what": "110,000円（税込）。PHPの1ファイル・ソースコード同梱・MITライセンス・月額なし"
    },
    {
     "name": "AIの利用料",
@@ -5018,7 +5018,7 @@
   "costs": [
    {
     "name": "Kurage OCR Work",
-    "what": "55,000円（税込）。ソースコード同梱・MITライセンス・月額なし"
+    "what": "110,000円（税込）。ソースコード同梱・MITライセンス・月額なし"
    },
    {
     "name": "OCRエンジン",
@@ -5079,7 +5079,7 @@
    },
    {
     "q": "費用はどのくらいですか？",
-    "a": "Kurage OCR Work は55,000円（税込）で月額はありません。OCRエンジンはオープンソースです。販売管理や基幹への取り込みは、取り込み先の形を伺って見積もります。初回のご相談は無料です。"
+    "a": "Kurage OCR Work は110,000円（税込）で月額はありません。OCRエンジンはオープンソースです。販売管理や基幹への取り込みは、取り込み先の形を伺って見積もります。初回のご相談は無料です。"
    }
   ],
   "kapp": {

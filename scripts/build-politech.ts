@@ -180,7 +180,7 @@ const styles = `<style>
 </style>`
 
 const vol = (n: number) => n.toLocaleString('ja-JP')
-const kappNote = '住民サービスはオンプレミスで各55,000円（税込）、導入キットは各5,500円（税込）。ソースコード同梱で、事務所のサーバーに置いて内製化できます。'
+const kappNote = '住民サービスはオンプレミスで各110,000円（税込）、導入キットは各5,500円（税込）。ソースコード同梱で、事務所のサーバーに置いて内製化できます。'
 
 function factsHtml(theme: string, slug: string): string {
   const f = FACTS.themes[theme]
