@@ -55,7 +55,9 @@ def main():
            "> 名古屋のAIシステム開発会社 株式会社エクスブリッジが、AIエージェント（Claude Code など）と"
            "オープンソースで業務システムを作り、公開データを調べた記録です。数字は国・自治体の公開データや"
            "国会会議録から取り、出典を記事に書いています。", "",
-           f"記事 {len(posts)}本。一覧: {BASE}", ""]
+           f"記事 {len(posts)}本。一覧: {BASE}", "",
+           "AI エージェントは、MCP（Streamable HTTP・鍵なし・読むだけ）でも読めます: " + BASE + "mcp"
+           "（blog_search で探す・blog_read で本文を読む・blog_steps で AI 向けの手順を読む）", ""]
     for sec in sorted({p[0] for p in posts}, key=lambda x: (x != "VWork Blog", x)):
         ps = sorted([p for p in posts if p[0] == sec], key=lambda p: p[1], reverse=True)
         out += [f"## {sec} — {secs.get(sec, sec)}", ""]

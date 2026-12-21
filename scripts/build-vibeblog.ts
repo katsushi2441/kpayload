@@ -140,6 +140,10 @@ type Post = {
   pickup: string[]
   html: string           // 本文
   chars: number
+  /** AI が読む窓口（/vibeblog/mcp）用: 本文の Markdown・タグ・印（<!-- ai-steps -->）の付いた手順 */
+  md: string
+  tags: string[]
+  steps: string
 }
 
 /** frontmatter の1行を読む。値は "..." か素の文字列。配列は [a, b] 形式。 */
@@ -180,6 +184,15 @@ function jaBold(md: string): string {
 // 一覧・キーワード・サイトマップ・RSS・関連記事には出さない。
 type Moved = { slug: string; title: string; description: string; to: string }
 const MOVED: Moved[] = []
+
+/** AI が読む窓口に渡す本文。画像と記事どうしの相対リンクを公開の URL にし、手順の印（HTML のコメント）を外す */
+function mcpMd(md: string, dir: 'articles' | 'blog'): string {
+  return md
+    .replace(/<!--\s*\/?ai-steps\s*-->\n?/g, '')
+    .replace(/(\]\()assets\//g, dir === 'blog' ? `$1${BASE}/assets/` : `$1${GHP}/${dir}/assets/`)
+    .replace(/(\]\()(\d{4}-\d{2}-\d{2}-[A-Za-z0-9._-]+\.html)/g, `$1${BASE}/$2`)
+    .trim()
+}
 
 async function load(dir: 'articles' | 'blog'): Promise<Post[]> {
   // index.md は一覧ページ、README.md は説明。どちらも記事ではない
@@ -225,6 +238,9 @@ async function load(dir: 'articles' | 'blog'): Promise<Post[]> {
       pickup: fmList(fm, 'pickup'),
       html,
       chars: md.replace(/\s/g, '').length,
+      md: mcpMd(bodyMd.replace(/^#\s+.+\n+/, ''), dir),
+      tags: [...new Set([...fmList(fm, 'tags'), ...fmList(fm, 'topics')])],
+      steps: [...bodyMd.matchAll(/<!--\s*ai-steps\s*-->([\s\S]*?)<!--\s*\/ai-steps\s*-->/g)].map((x) => mcpMd(x[1], dir).trim()).filter(Boolean).join('\n\n'),
     })
   }
   return out
@@ -515,6 +531,11 @@ section h2{font-size:18.5px;padding-left:11px;border-left:4px solid #0a9a8f;marg
 .vb-byline a{display:inline-flex;align-items:center;gap:8px;color:#3a4a52;text-decoration:none;font-size:13px;line-height:1.5}
 .vb-byline img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1px solid #dfe8ec;flex:0 0 auto}
 .vb-byline b{color:#17242b}
+.vb-ai{margin:26px 0 8px;padding:14px 18px;border:1px solid #cfe3e1;border-radius:12px;background:#f4faf9}
+.vb-ai h2{margin:0 0 6px;font-size:17px}
+.vb-ai p{margin:6px 0;font-size:14px}
+.vb-ai pre{margin:8px 0;padding:10px 12px;white-space:pre-wrap;word-break:break-all;background:#12232e;color:#e8f1f5;border-radius:8px;font-size:13px}
+.vb-ai pre code{background:none;color:inherit;padding:0}
 .vb-apost{margin:26px 0 8px}
 .vb-apost .vb-author{display:grid;grid-template-columns:300px minmax(0,1fr);gap:4px 18px;align-items:start}
 .vb-apost .vb-acards{grid-row:span 5}
@@ -631,6 +652,22 @@ const eyecatch = (slug: string): string | null => {
   return `${SITE}/images/vibeblog/${slug}.png?v=${v}`
 }
 
+/** AI が読む窓口（/vibeblog/mcp・2026-12-22）。記事の下に、つなぎ方と頼み方を出す */
+const MCP_URL = `${BASE}/mcp`
+const MCP_ADD = `claude mcp add --transport http vibeblog ${MCP_URL}`
+function aiReadBox(p: Post): string {
+  const ask = p.steps
+    ? `${p.slug} の手順を読んで、私の環境で進めて`
+    : `${p.slug} を読んで、うちの会社ならどう使えるか教えて`
+  return `<section class="vb-ai"><h2>この記事を、お使いの AI に読ませる</h2>
+<p>${p.steps
+    ? 'この記事には、AI 向けの手順があります。お使いの AI（Claude Code など）をこのブログにつなぐと、AI が手順を読み、確認を取りながらお手元で進めます。'
+    : 'お使いの AI（Claude Code など）をこのブログにつなぐと、AI が記事を探して本文を読み、質問に答えられます。'}</p>
+<pre><code>${h(MCP_ADD)}</code></pre>
+<p>つないだあとの頼み方の例：「${h(ask)}」　<a href="${MCP_URL}#ref=vibeblog-ai-${attr(p.slug)}">つなぎ方のくわしい説明</a></p>
+</section>`
+}
+
 function postHtml(p: Post, idx: number): string {
   // <title> は全角32で切れる。seo_title がそれを超えていたら記事の題より短いほうを採る
   const title = fitLength(32, p.seoTitle, p.title)
@@ -722,6 +759,7 @@ ${desc ? `<p class="lead">${h(desc)}</p>` : ''}
 </div>
 ${answerBox(p)}
 <article class="post">${withPromo(p)}${/2days/.test(p.slug) ? '' : ai2daysPanel(`vibeblog-2days-${p.slug}`, ai2daysCategoryForText(`${p.title} ${(p.topics || []).join(' ')}`), undefined)}${faqBlock(p)}</article>
+${aiReadBox(p)}
 <section class="vb-apost"><h2>この記事を書いた人</h2>${authorBox(true)}</section>
 ${(() => {
   const ts = trackersForPost(p)
@@ -988,6 +1026,78 @@ for (const m of MOVED) {
   await fs.writeFile(path.join(distRoot, 'search.js'), SEARCH_JS, 'utf8')
   console.log(`検索用ファイル: ${si.length}本`)
 }
+// AI が読む窓口（/vibeblog/mcp）。一覧 mcp-data/index.json と、記事ごとの本文 mcp-data/<slug>.json を書き出し、PHP を写す。
+// mcp-data/ は PHP だけが読む（.htaccess で外から開けない。本文の写しを検索に出さない）
+{
+  const dir = path.join(distRoot, 'mcp-data')
+  await fs.mkdir(dir, { recursive: true })
+  const strip = (x: string) => x.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim()
+  const idx = posts.map((p) => ({
+    s: p.slug, t: p.title, d: p.description, k: p.headKeyword || '', g: [...new Set([...p.tags, ...p.pickup])],
+    h: [...p.html.matchAll(/<h[23][^>]*>([\s\S]*?)<\/h[23]>/g)].map((m) => strip(m[1])).filter(Boolean).slice(0, 24),
+    dt: p.date, ...(p.steps ? { a: 1 } : {}),
+  }))
+  await fs.writeFile(path.join(dir, 'index.json'), JSON.stringify(idx), 'utf8')
+  const keep = new Set(['index.json', '.htaccess'])
+  for (const p of posts) {
+    keep.add(`${p.slug}.json`)
+    await fs.writeFile(path.join(dir, `${p.slug}.json`), JSON.stringify({ slug: p.slug, md: p.md, steps: p.steps }), 'utf8')
+  }
+  for (const n of await fs.readdir(dir)) if (!keep.has(n)) await fs.unlink(path.join(dir, n))
+  await fs.writeFile(path.join(dir, '.htaccess'),
+    '<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nOrder allow,deny\nDeny from all\n</IfModule>\n', 'utf8')
+  const here = path.dirname(fileURLToPath(import.meta.url))
+  for (const n of ['mcp.php', 'blog_mcp_core.php']) await fs.copyFile(path.join(here, 'vibeblog-mcp', n), path.join(distRoot, n))
+  await fs.writeFile(path.join(distRoot, 'mcp-guide.html'), hashRef(mcpGuideHtml(posts.filter((p) => p.steps))), 'utf8')
+  console.log(`AI が読む窓口: ${idx.length}本（手順つき ${idx.filter((x) => 'a' in x).length}本）`)
+}
+
+/** AI が読む窓口の案内（/vibeblog/mcp をブラウザで開いたとき。mcp.php がこの HTML を出す） */
+function mcpGuideHtml(withSteps: Post[]): string {
+  const url = MCP_URL
+  const title = 'このブログを AI に読ませる（MCP）'
+  const desc = 'バイブコーディング的仕事ブログは、お使いの AI（Claude Code など）から読めます。AI が記事を探して本文を読み、記事に書いた手順を、確認を取りながらお手元で進めます。つなぎ方と、AI ができることをまとめました。'
+  const body = `
+<main class="wrap">
+<nav class="crumb"><a href="${SITE}/">ホーム</a> ／ <a href="${BASE}/">バイブコーディング的仕事ブログ</a></nav>
+<h1>${h(title)}</h1>
+<div class="vb-share">
+  <button type="button" class="vb-copy" data-copy="${attr(`${title}｜バイブコーディング的仕事ブログ\n${url}`)}">
+    <span class="vb-copy-label">タイトルとURLをコピー</span></button>
+</div>
+<p class="lead">${h(desc)}</p>
+<article class="post">
+<h2>つなぎ方</h2>
+<p>つなぐ先は次の URL です。MCP（Streamable HTTP）で、鍵は要りません。</p>
+<pre><code>${h(url)}</code></pre>
+<p>Claude Code なら、次の1行でつながります。</p>
+<pre><code>${h(MCP_ADD)}</code></pre>
+<p>ほかの AI でも、MCP のサーバーを URL で足せるものなら、同じ URL を登録すれば使えます。</p>
+<h2>AI ができること</h2>
+<table><thead><tr><th>道具</th><th>できること</th></tr></thead><tbody>
+<tr><td><code>blog_search</code></td><td>言葉・タグ・日付で記事を探す</td></tr>
+<tr><td><code>blog_read</code></td><td>記事1本の本文を読む</td></tr>
+<tr><td><code>blog_steps</code></td><td>記事に書いた手順（コマンド・設定・確かめ方）だけを読む</td></tr>
+</tbody></table>
+<p>読むだけの窓口です。この窓口が、あなたの機械で何かを実行することはありません。</p>
+<h2>頼み方の例</h2>
+<ul>
+<li>「ブログから、保守契約について書いた記事を探して、要点を教えて」</li>
+<li>「この記事を読んで、うちの会社ならどこから始めればいいか考えて」</li>
+<li>「この記事の手順を読んで、私の環境で進めて」</li>
+</ul>
+<h2>記事の手順を AI に進めてもらう</h2>
+<p>手順として返すのは、書き手が「AI 向けの手順」として印を付けた記事だけです。昔の記事に書いたコマンドは、今は通らないものもあるので、印の無い記事は読むだけにしています。</p>
+<p>手順には、何をするか、どこが変わるか、どう確かめるかを書いています。AI は進める前に内容を示して確認を取ります。進めるのはあなたの手元の AI で、決めるのはあなたです。</p>
+${withSteps.length ? `<h2>AI 向けの手順がある記事</h2>
+<ul>${withSteps.slice(0, 30).map((p) => `<li><a href="${BASE}/${attr(p.slug)}.html">${h(p.title)}</a></li>`).join('')}</ul>` : ''}
+</article>
+${ctaBlock}
+</main>`
+  const ld = [{ '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#page`, name: title, description: desc, url, inLanguage: 'ja',
+    isPartOf: { '@id': `${SITE}/#website` }, publisher: { '@id': `${SITE}/#organization` } }]
+  return shell(title, desc, url, body + styles(), ld)
+}
 
 /** AI OSS技術解説の一覧（/vibeblog/oss.html）。VWork Blog の一覧と混ぜない */
 function ossIndexHtml(): string {
@@ -1032,6 +1142,7 @@ if (ossPosts.length) await fs.writeFile(path.join(distRoot, 'oss.html'), hashRef
 const sm = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>${BASE}/</loc><lastmod>${TODAY}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+<url><loc>${BASE}/mcp</loc><lastmod>${TODAY}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
 ${ossPosts.length ? `<url><loc>${BASE}/oss.html</loc><lastmod>${ossPosts[0].date || TODAY}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>` : ''}
 ${posts.map((p) => `<url><loc>${BASE}/${p.slug}.html</loc><lastmod>${p.updated || p.date || TODAY}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`).join('\n')}
 </urlset>`
