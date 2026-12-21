@@ -220,11 +220,23 @@ const CSS = `<style>
 .vu-years div{display:grid;grid-template-columns:4.5em minmax(0,1fr) 4em;align-items:center;gap:8px;font-size:13.5px;margin:3px 0}.vu-years i{display:block;height:12px;background:#c2410c;border-radius:6px}.vu-years b{text-align:right}
 .vu-cta{background:#12202f;color:#e8f1f2;border-radius:14px;padding:18px 20px;font-size:14.5px;line-height:1.85}.vu-cta a{color:#7fe0d4;font-weight:800}.vu-cta ul{margin:6px 0 0;padding-left:1.2em}
 .vu-src{font-size:12.5px;color:var(--muted);line-height:1.8}
+.hero .vu-meta{margin:10px 0 0;font-size:12.5px;line-height:1.8;opacity:.9;overflow-wrap:anywhere}.hero .vu-meta a{color:inherit}
 @media(max-width:520px){.vu-box dl{grid-template-columns:1fr}.vu-box dd{margin:0 0 6px}}
 </style>`
 
 const SRC = `<section class="vu-sec"><p class="vu-src">出典: 米国 CISA「Known Exploited Vulnerabilities Catalog」（版 ${h(data.catalog_version)}・CC0 1.0）、米国 NIST「National Vulnerability Database（NVD）」の CVSS。取り込んだ日: ${ymd(data.fetched)}。日本語の説明は当社が機械で訳したもので、元の英語を併記しています。食い違うときは元の英語とベンダーの公表が正です。This product uses data from the NVD API but is not endorsed or certified by the NVD. CISA および DHS はこのページを推奨・承認していません。悪用の手順・攻撃コードは載せていません。</p></section>`
 const DUE_NOTE = '対応の期限は、米国の連邦政府機関に CISA が求めている期限です（BOD 22-01）。日本の会社に法的な義務はありませんが、実際に攻撃に使われているものなので、同じくらいの早さで直す目安になります。'
+
+// ---------- AI の検索に出典として引かれる形（2026-12-21）。冒頭に答えの1〜2文、見出しの下に出典・最終更新日・件数、構造化データに出典と更新日。全ページ共通
+const KEV_URL = 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog'
+const nvdUrl = (cve: string) => `https://nvd.nist.gov/vuln/detail/${cve}`
+const META = (extra: string, nvd = 'https://nvd.nist.gov/') => `<p class="vu-meta">出典: <a href="${KEV_URL}" rel="noopener">CISA KEV</a>（版 ${h(data.catalog_version)}）・<a href="${attr(nvd)}" rel="noopener">NVD</a>／最終更新日: <time datetime="${h(data.fetched)}">${ymd(data.fetched)}</time>／${extra}</p>`
+const LD_SRC = (cve?: string) => [{ '@type': 'Dataset', name: 'Known Exploited Vulnerabilities Catalog', creator: { '@type': 'GovernmentOrganization', name: 'Cybersecurity and Infrastructure Security Agency (CISA)' }, url: KEV_URL, version: data.catalog_version, license: 'https://creativecommons.org/publicdomain/zero/1.0/' },
+  { '@type': 'Dataset', name: 'National Vulnerability Database', creator: { '@type': 'GovernmentOrganization', name: 'National Institute of Standards and Technology (NIST)' }, url: cve ? nvdUrl(cve) : 'https://nvd.nist.gov/' }]
+const DATASET_REF = { '@type': 'Dataset', '@id': `${BASE}/#dataset`, name: '悪用が確認された脆弱性（CISA KEV）の日本語の一覧', url: `${BASE}/` }
+/** CVE のページの冒頭の答え（データだけから組む）。 */
+const cveLead = (x: Item) => `${x.cve} は ${prodName(x)} の${typeJa(x)}です。米国 CISA が${ymd(x.added)}に「実際の攻撃で悪用が確認された脆弱性（KEV）」に登録しました。`
+  + `${x.cvss ? `深刻度は CVSS ${x.cvss.score.toFixed(1)}（${SEV[x.cvss.sev.toUpperCase()] || x.cvss.sev}・${x.cvss.src === 'NVD' ? 'NVD' : '報告元'}の評価）。` : ''}${x.ransom ? 'ランサムウェアでの利用も確認されています。' : ''}米国の連邦政府機関に求められている対応の期限は${ymd(x.due)}です。`
 
 const cta = (ref: string) => `<section class="vu-sec"><div class="vu-cta"><b>自社のサイトやサーバーに、古い部品が残っていないか</b>
 <ul><li><a href="https://kappstore.exbridge.jp/app.php?id=a96e95e176b48800#ref=${REF}-${ref}">Kurage Security Check</a>（URL を入れるだけで、ホームページの外から見える守り・古い PHP や WordPress・既知の脆弱性がある部品を重い順に出す。<a href="https://proto.exbridge.jp/kseccheck/#ref=${REF}-${ref}">デモ</a>・<a href="https://github.com/katsushi2441/kseccheck">GitHub</a>）</li>
@@ -260,7 +272,7 @@ for (const x of items) {
   checks.push(`社内やお客様向けの環境で ${h(pn)} を使っているかを確かめ、使っていればベンダーの公表に書かれた版に上げるか、回避策を入れてください。`)
   if (x.ransom) checks.push('ランサムウェアの攻撃で使われたことが確認されています。直すのと合わせて、バックアップが別の場所に取れているか、戻せるかを確かめてください。')
   if (x.cvss && /AV:N/.test(x.cvss.vector)) checks.push('ネットワーク越しに狙える種類です（CVSS の攻撃元区分がネットワーク）。インターネットに出している機器・サービスから優先して確かめてください。')
-  const body = `${CSS}<section class="hero"><div class="wrap"><p class="kicker">${NAME}｜悪用が確認された脆弱性</p><h1>${h(x.cve)}</h1><p class="lead">${h(pn)} の${h(typeJa(x))}。米国 CISA が${ymd(x.added)}に「実際の攻撃で悪用が確認された脆弱性（KEV）」に登録しました。</p></div></section>
+  const body = `${CSS}<section class="hero"><div class="wrap"><p class="kicker">${NAME}｜悪用が確認された脆弱性</p><h1>${h(x.cve)}</h1><p class="lead">${h(cveLead(x))}</p>${META(`KEV 全${num(items.length)}件`, nvdUrl(x.cve))}</div></section>
 <div class="wrap"><p class="crumb" style="font-size:13px;color:var(--muted);padding:14px 0 0"><a href="${BASE}/">${NAME}</a> › <a href="${vUrl(x)}">${h(x.vendor)}</a> › <a href="${pUrl(x)}">${h(pn)}</a> › ${h(x.cve)}</p>
 <section class="vu-sec"><h2>要点</h2><div class="vu-box"><dl>
 <dt>CVE</dt><dd>${h(x.cve)}</dd><dt>製品</dt><dd><a href="${pUrl(x)}">${h(pn)}</a>（<a href="${vUrl(x)}">${h(x.vendor)}</a>）</dd>
@@ -278,7 +290,7 @@ ${x.links.length ? `<section class="vu-sec"><h2>ベンダーの公表</h2><div c
 ${same.length ? `<section class="vu-sec"><h2>${h(pn)} のほかの悪用された脆弱性 <small><a href="${pUrl(x)}">${same.length + 1}件の一覧</a></small></h2><div class="vu-box"><ul class="vu-list">${same.slice(0, 10).map((y) => row(y, `cve-${x.cve}`, false)).join('')}</ul></div></section>` : ''}
 ${cta(`cve-${x.cve}`)}
 ${SRC}</div>`
-  const ld = [{ '@context': 'https://schema.org', '@type': 'WebPage', name: title, url, description: desc, datePublished: x.added, about: { '@type': 'SoftwareApplication', name: pn, manufacturer: x.vendor } },
+  const ld = [{ '@context': 'https://schema.org', '@type': 'WebPage', name: title, url, description: desc, datePublished: x.added, dateModified: data.fetched, about: { '@type': 'SoftwareApplication', name: pn, manufacturer: x.vendor }, isBasedOn: LD_SRC(x.cve), isPartOf: DATASET_REF },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: NAME, item: `${BASE}/` }, { '@type': 'ListItem', position: 2, name: x.vendor, item: vUrl(x) }, { '@type': 'ListItem', position: 3, name: pn, item: pUrl(x) }, { '@type': 'ListItem', position: 4, name: x.cve, item: url }] }]
   await write(`cve/${x.cve}.html`, shell(title, desc, url, body, ld, vendOg.get(vSlug(x))!))
   urls.push(url)
@@ -297,7 +309,7 @@ for (const [ps, list] of byProd) {
   const others = [...(byVend.get(vSlug(x0)) || [])].filter((y) => pSlug(y) !== ps)
   const chromeParts = isChromium(x0) ? [...new Map(others.filter(isChromium).map((y) => [pSlug(y), y])).values()].sort((a, b) => byProd.get(pSlug(b))!.length - byProd.get(pSlug(a))!.length) : []
   const otherProds = [...new Map(others.filter((y) => !chromeParts.includes(y) && !(isChromium(x0) && isChromium(y))).map((y) => [pSlug(y), y])).values()].slice(0, 12)
-  const body = `${CSS}<section class="hero"><div class="wrap"><p class="kicker">${NAME}｜製品ごと</p><h1>${h(pn)} の悪用された脆弱性</h1><p class="lead">${h(desc)}</p></div></section>
+  const body = `${CSS}<section class="hero"><div class="wrap"><p class="kicker">${NAME}｜製品ごと</p><h1>${h(pn)} の悪用された脆弱性</h1><p class="lead">${h(desc)}</p>${META(`この製品 ${list.length}件（KEV 全${num(items.length)}件）`)}</div></section>
 <div class="wrap"><p class="crumb" style="font-size:13px;color:var(--muted);padding:14px 0 0"><a href="${BASE}/">${NAME}</a> › <a href="${vUrl(x0)}">${h(x0.vendor)}</a> › ${h(pn)}</p>
 <section class="vu-sec"><h2>数字で見る</h2><div class="vu-box"><dl><dt>件数</dt><dd>${list.length}件（KEV 版 ${h(data.catalog_version)}）</dd><dt>深刻度「緊急」</dt><dd>${crit}件</dd><dt>ランサムウェアで利用</dt><dd>${rw}件</dd><dt>最初の登録</dt><dd>${ymd(list[list.length - 1].added)}</dd><dt>最新の登録</dt><dd>${ymd(x0.added)}</dd></dl></div>
 <h3 style="font-size:15px;margin:14px 0 6px">KEV に登録された年ごとの件数</h3>${yearBars(list)}</section>
@@ -307,7 +319,7 @@ ${chromeParts.length ? `<section class="vu-sec"><h2>同じ Chromium（Chrome）�
 ${otherProds.length ? `<section class="vu-sec"><h2>${h(x0.vendor)} のほかの製品</h2><div class="vu-grid">${otherProds.map((y) => `<a class="vu-card" href="${pUrl(y)}#ref=${REF}-p-${ps}"><b>${h(prodName(y))}</b><span>${byProd.get(pSlug(y))!.length}件・最新 ${ymd(byProd.get(pSlug(y))![0].added)}</span></a>`).join('')}</div></section>` : ''}
 ${cta(`p-${ps}`)}
 ${SRC}</div>`
-  const ld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url, description: desc, about: { '@type': 'SoftwareApplication', name: pn, manufacturer: x0.vendor } },
+  const ld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url, description: desc, dateModified: x0.added, about: { '@type': 'SoftwareApplication', name: pn, manufacturer: x0.vendor }, isBasedOn: LD_SRC(), isPartOf: DATASET_REF },
     { '@context': 'https://schema.org', '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.slice(0, 30).map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: cUrl(x), name: x.cve })) }]
   await write(`p/${ps}.html`, shell(title, desc, url, body, ld, vendOg.get(vSlug(x0))!))
   urls.push(url)
@@ -348,7 +360,7 @@ for (const [vs, list] of vendors) {
   const rw = list.filter((x) => x.ransom).length
   const title = `${x0.vendor} の脆弱性 ${list.length}件｜悪用が確認された製品別の一覧（CISA KEV）`
   const desc = `${x0.vendor} の製品で、実際の攻撃に悪用が確認された脆弱性（米国 CISA の KEV）は${list.length}件・${prods.length}製品（${prods.slice(0, 3).map(prodName).join('・')}など）。最新は${ymd(x0.added)}登録の ${x0.cve}。製品ごと・CVE ごとに、深刻度・対応の期限・対処を日本語で並べています。`
-  const body = `${CSS}<section class="hero"><div class="wrap"><p class="kicker">${NAME}｜ベンダーごと</p><h1>${h(x0.vendor)} の悪用された脆弱性</h1><p class="lead">${h(desc)}</p></div></section>
+  const body = `${CSS}<section class="hero"><div class="wrap"><p class="kicker">${NAME}｜ベンダーごと</p><h1>${h(x0.vendor)} の悪用された脆弱性</h1><p class="lead">${h(desc)}</p>${META(`このベンダー ${list.length}件・${prods.length}製品（KEV 全${num(items.length)}件）`)}</div></section>
 <div class="wrap"><p class="crumb" style="font-size:13px;color:var(--muted);padding:14px 0 0"><a href="${BASE}/">${NAME}</a> › ${h(x0.vendor)}</p>
 <section class="vu-sec"><h2>数字で見る</h2><div class="vu-box"><dl><dt>件数</dt><dd>${list.length}件・${prods.length}製品</dd><dt>ランサムウェアで利用</dt><dd>${rw}件</dd><dt>最新の登録</dt><dd>${ymd(x0.added)}（${h(x0.cve)}）</dd></dl><p class="vu-src">件数が多いのは、そのベンダーの製品が広く使われ、狙われやすいことの表れでもあります。件数だけで良し悪しは決まりません。</p></div>
 <h3 style="font-size:15px;margin:14px 0 6px">KEV に登録された年ごとの件数</h3>${yearBars(list)}</section>
@@ -356,7 +368,7 @@ for (const [vs, list] of vendors) {
 <section class="vu-sec"><h2>新しく登録された脆弱性 <small>新しい順・${Math.min(30, list.length)}件</small></h2><div class="vu-box"><ul class="vu-list">${list.slice(0, 30).map((x) => row(x, `v-${vs}`)).join('')}</ul></div></section>
 ${cta(`v-${vs}`)}
 ${SRC}</div>`
-  const ld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url, description: desc },
+  const ld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url, description: desc, dateModified: x0.added, isBasedOn: LD_SRC(), isPartOf: DATASET_REF },
     { '@context': 'https://schema.org', '@type': 'ItemList', numberOfItems: prods.length, itemListElement: prods.slice(0, 30).map((y, i) => ({ '@type': 'ListItem', position: i + 1, url: pUrl(y), name: prodName(y) })) }]
   await write(`v/${vs}.html`, shell(title, desc, url, body, ld, vendOg.get(vs)!))
   urls.push(url)
@@ -368,7 +380,7 @@ ${SRC}</div>`
   const url = `${BASE}/`
   const rw = items.filter((x) => x.ransom).length
   const desc = `実際の攻撃で悪用が確認された脆弱性（米国 CISA の KEV カタログ・${num(items.length)}件・${byVend.size}ベンダー・${byProd.size}製品）を、CVE ごと・製品ごと・ベンダーごとに日本語で並べています。最新は${ymd(items[0].added)}登録の ${items[0].cve}（${prodName(items[0])}）。深刻度・対応の期限・ランサムウェアでの利用・対処を毎日更新。`
-  const body = `${CSS}<section class="hero"><div class="wrap"><p class="kicker">毎日更新・米国 CISA の KEV カタログから</p><h1>${NAME}</h1><p class="lead">${h(desc)}</p></div></section>
+  const body = `${CSS}<section class="hero"><div class="wrap"><p class="kicker">毎日更新・米国 CISA の KEV カタログから</p><h1>${NAME}</h1><p class="lead">${h(desc)}</p>${META(`収録 ${num(items.length)}件・${byVend.size}ベンダー・${byProd.size}製品`)}</div></section>
 <div class="wrap">
 <section class="vu-sec"><div class="vu-box"><p><b>KEV（Known Exploited Vulnerabilities）とは</b>　米国の CISA（サイバーセキュリティ・インフラストラクチャ安全保障庁）が、<b>実際の攻撃で悪用されたことを確かめた脆弱性</b>だけを載せているカタログです。脆弱性は毎年数万件見つかりますが、ここに載るのはその一部で、「まず直すべきもの」の目安として世界中で使われています。米国の連邦政府機関には期限までに直す義務があります。</p></div></section>
 <section class="vu-sec"><h2>数字で見る</h2><div class="vu-box"><dl><dt>件数</dt><dd>${num(items.length)}件（版 ${h(data.catalog_version)}）</dd><dt>ベンダー・製品</dt><dd>${byVend.size}ベンダー・${byProd.size}製品</dd><dt>ランサムウェアで利用</dt><dd>${num(rw)}件</dd></dl></div><h3 style="font-size:15px;margin:14px 0 6px">KEV に登録された年ごとの件数</h3>${yearBars(items)}</section>
@@ -377,7 +389,7 @@ ${SRC}</div>`
 ${cta('index')}
 ${SRC}</div>`
   const ld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: NAME, url, description: desc, dateModified: TODAY },
-    { '@context': 'https://schema.org', '@type': 'Dataset', name: '悪用が確認された脆弱性（CISA KEV）の日本語の一覧', description: desc, url, license: 'https://creativecommons.org/publicdomain/zero/1.0/', isBasedOn: 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog', dateModified: data.fetched, creator: { '@type': 'Organization', name: '株式会社エクスブリッジ' } }]
+    { '@context': 'https://schema.org', '@type': 'Dataset', '@id': `${BASE}/#dataset`, name: '悪用が確認された脆弱性（CISA KEV）の日本語の一覧', description: desc, url, inLanguage: 'ja', size: `${num(items.length)}件`, version: data.catalog_version, license: 'https://creativecommons.org/publicdomain/zero/1.0/', isBasedOn: LD_SRC(), citation: [KEV_URL, 'https://nvd.nist.gov/'], dateModified: data.fetched, creator: { '@type': 'Organization', name: '株式会社エクスブリッジ' } }]
   const ogi = og({ name: 'index', title: '悪用された脆弱性', sub: `CISA KEV ${num(items.length)}件を CVE・製品・ベンダーごとに日本語で`, chips: [`${byVend.size}ベンダー`, `${byProd.size}製品`, '毎日更新'], badge: 'CISA KEV' })
   await write('index.html', shell(`${NAME}｜CISA KEV ${num(items.length)}件を製品別に日本語で`, desc, url, body, ld, ogi))
   urls.unshift(url)
