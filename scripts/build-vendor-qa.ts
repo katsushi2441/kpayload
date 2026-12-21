@@ -153,7 +153,7 @@ ${guide(`q-${x.slug}`)}
 // ---------- 一覧
 {
   const url = `${BASE}/`
-  const desc = '外注のシステム開発会社・ソフトハウス・IT ベンダーへの疑問を、1問1ページで答えます。請負と準委任、SES 契約、ベンダーロックイン、保守料、ソースコードの著作権、EOL 対応、引き継ぎを、民法・著作権法・判例・公正取引委員会の報告などの根拠と、ベンダーへ送る文の例つきで。'
+  const desc = '外注のシステム開発会社・ソフトハウス・IT ベンダーへの疑問を、1問1ページで答えます。請負と準委任、偽装請負、取適法、ベンダーロックイン、保守料と SLA、ソースコードの著作権、EOL 対応、脆弱性診断、個人情報の委託を、法律・判例・公的資料の根拠と、ベンダーへ送る文の例つきで。'
   const lead = '外注先に不満や疑問があっても、技術や契約の言葉が分からないと、言われるままになりやすいものです。ここでは中小企業のシステム担当者が調べる疑問を1問1ページにし、短い答え、法律や判例・公的資料の根拠、まずやること、ベンダーへそのまま送れる文の例をまとめました。'
   const ogi = og({ name: 'index', title: NAME, chips: data.cats.map((c) => c.name), badge: '1問1ページ' })
   const body = `${CSS}<section class="hero"><div class="wrap"><p class="kicker">外注先への不満・疑問を、根拠つきで</p><h1>${NAME}</h1><p class="lead">${h(lead)}</p>${META(['minpo', 'chosaku', 'jftc2022'], `問い ${items.length}件・${data.cats.length}区分`)}</div></section>
