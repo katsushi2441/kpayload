@@ -19,6 +19,7 @@
 #   bash scripts/deploy.sh agent      # exbridge: agent/（AIエージェント開発トラッカー・毎日）
 #   bash scripts/deploy.sh vuln       # exbridge: vuln/（悪用された脆弱性トラッカー・CISA KEV・毎日）
 #   bash scripts/deploy.sh vendor-qa  # exbridge: vendor-qa/（システム外注の疑問Q&A・1問1ページ）
+#   bash scripts/deploy.sh excel      # exbridge: excel/（業務のエクセル表・xlsx と表の画像と1業務1ページ）
 #   bash scripts/deploy.sh meigen     # exbridge: meigen/（名言トラッカー・出典つきの名言で応援）
 #   bash scripts/deploy.sh news       # exbridge: news/（ニュースと国会の記録カード・毎時）
 #   bash scripts/deploy.sh all
@@ -176,6 +177,15 @@ if [ "$what" = "vendor-qa" ] || [ "$what" = "all" ]; then
   /usr/bin/python3 "$SD/make_vendor_qa_ogp.py" || rc=1
   /usr/bin/python3 "$SD/put_changed.py" /home/kojima/work/exbridge_jp /web/exbridge_jp images/vendor-qa || rc=1
   /usr/bin/python3 "$SD/put_changed.py" /home/kojima/work/exbridge_jp /web/exbridge_jp vendor-qa || rc=1
+fi
+
+if [ "$what" = "excel" ] || [ "$what" = "all" ]; then
+  echo "== exbridge.jp: excel/ =="
+  # 業務のエクセル表（2026-12-22）。make_excel_files.py が excel/files/*.xlsx と excel/img/*.png を、build-excel.ts が excel/*.html と sitemap.xml を書く。
+  # 中身は data/excel/pages.json と scripts/excel_books/<slug>.py（手で書く・毎日の更新はない）。xlsx・画像・ページを1接続ずつで送る
+  /usr/bin/python3 "$SD/make_excel_ogp.py" || rc=1
+  /usr/bin/python3 "$SD/put_changed.py" /home/kojima/work/exbridge_jp /web/exbridge_jp images/excel || rc=1
+  /usr/bin/python3 "$SD/put_changed.py" /home/kojima/work/exbridge_jp /web/exbridge_jp excel || rc=1
 fi
 
 if [ "$what" = "academic" ] || [ "$what" = "all" ]; then
