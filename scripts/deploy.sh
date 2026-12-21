@@ -17,6 +17,7 @@
 #   bash scripts/deploy.sh academic   # exbridge: academic/（論文トラッカー・東海の大学の研究×国会）
 #   bash scripts/deploy.sh shocho     # exbridge: shocho/（省庁トラッカー・各府省の新着×国会）
 #   bash scripts/deploy.sh agent      # exbridge: agent/（AIエージェント開発トラッカー・毎日）
+#   bash scripts/deploy.sh vuln       # exbridge: vuln/（悪用された脆弱性トラッカー・CISA KEV・毎日）
 #   bash scripts/deploy.sh meigen     # exbridge: meigen/（名言トラッカー・出典つきの名言で応援）
 #   bash scripts/deploy.sh news       # exbridge: news/（ニュースと国会の記録カード・毎時）
 #   bash scripts/deploy.sh all
@@ -157,6 +158,15 @@ if [ "$what" = "agent" ] || [ "$what" = "all" ]; then
   /usr/bin/python3 "$SD/make_agent_ogp.py" || rc=1
   /usr/bin/python3 "$SD/put_changed.py" /home/kojima/work/exbridge_jp /web/exbridge_jp images/agent || rc=1
   /usr/bin/python3 "$SD/put_changed.py" /home/kojima/work/exbridge_jp /web/exbridge_jp agent || rc=1
+fi
+
+if [ "$what" = "vuln" ] || [ "$what" = "all" ]; then
+  echo "== exbridge.jp: vuln/ =="
+  # Kurage 悪用された脆弱性トラッカー（2026-12-21）。build-vuln.ts が exbridge_jp/vuln/ に直接書く。データは data/vuln（vuln-fetch.py が毎日）
+  # 約2,950ページ＋画像約311枚。heteml のファイル数（約100万が上限）は 2026-12-21 に 924,490 個で、足しても約92.8万
+  /usr/bin/python3 "$SD/make_vuln_ogp.py" || rc=1
+  /usr/bin/python3 "$SD/put_changed.py" /home/kojima/work/exbridge_jp /web/exbridge_jp images/vuln || rc=1
+  /usr/bin/python3 "$SD/put_changed.py" /home/kojima/work/exbridge_jp /web/exbridge_jp vuln || rc=1
 fi
 
 if [ "$what" = "academic" ] || [ "$what" = "all" ]; then

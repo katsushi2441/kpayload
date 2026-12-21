@@ -14,3 +14,12 @@ bash scripts/deploy.sh news
 if [ ! -f "data/agent/stars/$(TZ=Asia/Tokyo date +%F).json" ]; then
   /usr/bin/python3 scripts/agent-fetch.py && npx tsx scripts/build-agent.ts && bash scripts/deploy.sh agent || true
 fi
+# Kurage 悪用された脆弱性トラッカー（exbridge.jp/vuln/・2026-12-21）。CISA KEV は毎日のように追加されるので1日1回取り込み直す。
+# 説明の日本語訳（gemma4・1件10秒前後）に時間がかかるので、毎時の処理を止めないよう裏で回し、flock で重ねない。
+# 1日に訳すのは300件まで（訳の無いものは英語だけで出る）。その日の実行は outputs/vuln_last_run.txt に日付を書いて覚える。
+TODAY_JST=$(TZ=Asia/Tokyo date +%F)
+if [ "$(cat outputs/vuln_last_run.txt 2>/dev/null)" != "$TODAY_JST" ]; then
+  echo "$TODAY_JST" > outputs/vuln_last_run.txt
+  setsid nohup bash -c 'flock -n 9 || exit 0; /usr/bin/python3 scripts/vuln-fetch.py --ja-limit 300 && npx tsx scripts/build-vuln.ts && bash scripts/deploy.sh vuln' \
+    9>outputs/vuln_refresh.lock > outputs/vuln_refresh.log 2>&1 < /dev/null &
+fi
