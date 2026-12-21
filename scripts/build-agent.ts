@@ -28,12 +28,19 @@ const REF = 'agent'
 const NAME = 'Kurage AIエージェント開発トラッカー'
 
 type Launch = { slug: string; name: string; maker: string; date: string; status: string; what: string; points: string[]; caution: string; official: string; sources: [string, string][] }
-type Repo = { repo: string; slug: string; url: string; desc: string; name_ja: string; what: string; stars: number; created: string; per_day: number; d1: number | null; d7: number | null; license: string; lang: string; topics: string[]; pushed: string; local: boolean; keys: string[]; telemetry: boolean; related: string[]; pinned?: { memo: string } | null; homepage: string }
+type Repo = { last_seen?: string; checked?: string; gone?: boolean; repo: string; slug: string; url: string; desc: string; name_ja: string; what: string; stars: number; created: string; per_day: number; d1: number | null; d7: number | null; license: string; lang: string; topics: string[]; pushed: string; local: boolean; keys: string[]; telemetry: boolean; related: string[]; pinned?: { memo: string } | null; homepage: string }
 type Hn = { id: string; title: string; title_ja: string; what: string; url: string; hn: string; points: number; comments: number; date: string }
 
 const data = JSON.parse(await fs.readFile(path.join(root, 'data', 'agent', 'items.json'), 'utf8')) as { generated_at: string; launches: Launch[]; repos: Repo[]; hn: Hn[] }
 const launches = data.launches
 const repos = data.repos.filter((r) => r.what)   // 日本語の説明が付いたものだけ載せる
+// これまでに話題になったOSS（45日の窓から外れたもの）。agent-fetch.py が data/agent/archive.json に残す（2026-12-21）。
+// 窓から外れたページはサイトマップからもリンクからも外れて本番に残るだけで、それでも28日で139クリックあった。
+const arcFile = path.join(root, 'data', 'agent', 'archive.json')
+const archive = (await fs.stat(arcFile).then(() => true, () => false)) ? JSON.parse(await fs.readFile(arcFile, 'utf8')) as Record<string, Repo> : {}
+const curSlugs = new Set(repos.map((r) => r.slug))
+const past = Object.values(archive).filter((r) => r.what && !r.gone && !curSlugs.has(r.slug) && !r.repo.startsWith('_'))
+  .sort((a, b) => b.stars - a.stars)
 const lname = Object.fromEntries(launches.map((l) => [l.slug, `${l.maker} の ${l.name}`]))
 // 当社の日本語導入キットがある OSS（data/agent/kits.json）。リポジトリのページにキットの案内を出す（2026-12-13）
 type Kit = { id: string; title: string; what: string }
@@ -53,6 +60,7 @@ const num = (n: number) => n.toLocaleString('en-US')
 const rUrl = (r: Repo) => `${BASE}/r/${r.slug}.html`
 const pUrl = (l: Launch) => `${BASE}/p/${l.slug}.html`
 const short = (r: Repo) => r.repo.split('/')[1]
+const ARC_URL = `${BASE}/archive.html`
 
 const xw = (t: string) => [...t].reduce((a, c) => a + (c.charCodeAt(0) < 0x1100 ? 1 : 2), 0)
 function shareBox(text: string, url: string, kind: string): string {
@@ -112,15 +120,18 @@ function tags(r: Repo): string {
 const growth = (r: Repo) => r.d1 != null ? `前日から＋${num(r.d1)}★` : `1日あたり約${num(r.per_day)}★`
 const repoCard = (r: Repo, ref: string) => `<a class="ag-card" href="${rUrl(r)}#ref=${REF}-${ref}"><b>${h(short(r))}</b><i>${h(r.name_ja || r.repo)}</i><p>${h(r.what)}</p>`
   + `<div class="meta">★${num(r.stars)}・${growth(r)}・${ymd(r.created)}公開</div>${tags(r)}</a>`
+const pastCard = (r: Repo, ref: string) => `<a class="ag-card" href="${rUrl(r)}#ref=${REF}-${ref}"><b>${h(short(r))}</b><i>${h(r.name_ja || r.repo)}</i><p>${h(r.what)}</p>`
+  + `<div class="meta">★${num(r.stars)}（${ymd(r.checked || r.last_seen || '')}時点）・${ymd(r.created)}公開</div>${tags(r)}</a>`
 const launchCard = (l: Launch, ref: string) => `<a class="ag-card big" href="${pUrl(l)}#ref=${REF}-${ref}"><b>${h(l.name)}</b><i>${h(l.maker)}・${ymd(l.date)}・${h(l.status)}</i><p>${h(l.what)}</p></a>`
 const cta = (ref: string) => `<section class="ag-sec"><div class="ag-cta">「こういうエージェントを、社内のデータを外に出さずに使いたい」という相談を受けています。当社は名古屋のシステム開発会社で、話題のOSSを手元のモデルで動くように直して業務に入れるところまでやっています。<a href="${SITE}/ai-it-komon.html#ref=${REF}-${ref}">AI-IT顧問</a>／買い切りの業務システムは <a href="https://kappstore.exbridge.jp/#ref=${REF}-${ref}">Kurage App Store</a></div></section>`
-const ABOUT = `<p class="note">${NAME}は、GitHub で直近45日に公開されて急に★が増えているAIエージェント関連のリポジトリ、大手の発表、Hacker News で点数の高い記事を毎日集めています。「手元のモデルでも動く作り」「外部AIのキーが要る」は README の記述から判定したもので、動かして確かめた結果ではありません（当社で試したものだけ「当社で試したこと」を書いています）。最終更新：${h(data.generated_at)}</p>`
+const ABOUT = `<p class="note">${NAME}は、GitHub で直近45日に公開されて急に★が増えているAIエージェント関連のリポジトリ、大手の発表、Hacker News で点数の高い記事を毎日集めています。公開から45日を過ぎたリポジトリは「これまでに話題になったOSS」に残し、★の数は順に取り直しています。「手元のモデルでも動く作り」「外部AIのキーが要る」は README の記述から判定したもので、動かして確かめた結果ではありません（当社で試したものだけ「当社で試したこと」を書いています）。最終更新：${h(data.generated_at)}</p>`
 
 // ---------- リポジトリごと
-for (const r of repos) {
+for (const [r, old] of [...repos.map((x) => [x, false] as const), ...past.map((x) => [x, true] as const)]) {
   const url = rUrl(r)
+  const asOf = ymd(r.checked || r.last_seen || TODAY)
   const rel = launches.filter((l) => r.related.includes(l.slug))
-  const title = `${short(r)}とは｜${r.name_ja || 'AIエージェント'}・GitHubで話題｜${NAME}`
+  const title = `${short(r)}とは｜${r.name_ja || 'AIエージェント'}・GitHubで話題${old ? 'になったOSS' : ''}｜${NAME}`
   const desc = `${r.repo}（${ymd(r.created)}公開・★${num(r.stars)}）は${r.what.replace(/。$/, '')}。手元のモデルで動くか、外部のAIサービスのキーが要るか、ライセンスをまとめました。`
   const warn: string[] = []
   if (r.keys.length) warn.push(`README に ${r.keys.map((k) => `<code>${h(k)}</code>`).join('・')} の設定が書かれています。指示やページの中身を、そのAIサービスへ送って判断する作りと考えられます。社外に出せない情報を扱うなら、送り先を社内のモデルに替えられるかを先に確かめてください。`)
@@ -130,10 +141,13 @@ for (const r of repos) {
   if (r.license === 'NOASSERTION' || !r.license) warn.push('ライセンスがはっきりしません。業務で使う前に、リポジトリのライセンスの表示を確かめてください。')
   else if (/AGPL|GPL|CC-BY-NC|BUSL|SSPL/i.test(r.license)) warn.push(`ライセンスは ${h(r.license)} です。社内で使うだけか、改造して配るか、サービスとして公開するかで守ることが変わります。`)
   const others = repos.filter((x) => x.slug !== r.slug).slice(0, 6)
-  const body = `${CSS}<section class="hero"><div class="wrap"><p class="kicker">${NAME}｜いま話題のOSS</p><h1>${h(short(r))}</h1><p class="lead">${h(r.what)}</p></div></section>
-<div class="wrap"><p class="crumb" style="font-size:13px;color:var(--muted);padding:14px 0 0"><a href="${BASE}/">${NAME}</a> › いま話題のOSS</p>
-<section class="ag-sec"><h2>なぜ話題か</h2><div class="ag-box"><dl><dt>リポジトリ</dt><dd><a href="${attr(r.url)}" rel="noopener" target="_blank">${h(r.repo)}</a></dd><dt>公開</dt><dd>${ymd(r.created)}</dd>
-<dt>★の数</dt><dd>${num(r.stars)}（1日あたり約${num(r.per_day)}${r.d1 != null ? `・前日から＋${num(r.d1)}` : ''}${r.d7 != null ? `・1週間で＋${num(r.d7)}` : ''}）</dd>
+  const kicker = old ? 'これまでに話題になったOSS' : 'いま話題のOSS'
+  const starLine = old ? `${num(r.stars)}（${asOf}時点）` : `${num(r.stars)}（1日あたり約${num(r.per_day)}${r.d1 != null ? `・前日から＋${num(r.d1)}` : ''}${r.d7 != null ? `・1週間で＋${num(r.d7)}` : ''}）`
+  const pastOthers = old ? past.filter((x) => x.slug !== r.slug).slice(0, 6) : []
+  const body = `${CSS}<section class="hero"><div class="wrap"><p class="kicker">${NAME}｜${kicker}</p><h1>${h(short(r))}</h1><p class="lead">${h(r.what)}</p></div></section>
+<div class="wrap"><p class="crumb" style="font-size:13px;color:var(--muted);padding:14px 0 0"><a href="${BASE}/">${NAME}</a> › ${old ? `<a href="${ARC_URL}">${kicker}</a>` : kicker}</p>
+<section class="ag-sec"><h2>${old ? 'どんなリポジトリか' : 'なぜ話題か'}</h2><div class="ag-box"><dl><dt>リポジトリ</dt><dd><a href="${attr(r.url)}" rel="noopener" target="_blank">${h(r.repo)}</a></dd><dt>公開</dt><dd>${ymd(r.created)}</dd>
+<dt>★の数</dt><dd>${starLine}</dd>${old && r.last_seen ? `<dt>このトラッカーに載っていた日</dt><dd>${ymd(r.last_seen)}まで（GitHub で★の伸びが大きいOSSとして毎日載せていました）</dd>` : ''}
 <dt>言語</dt><dd>${h(r.lang || '—')}</dd><dt>ライセンス</dt><dd>${h(r.license || '表示なし')}</dd><dt>最後の更新</dt><dd>${ymd(r.pushed)}</dd>
 ${r.desc ? `<dt>本人の説明</dt><dd>${h(r.desc)}</dd>` : ''}</dl><div>${tags(r)}</div></div></section>
 ${kitOf(r) ? `<section class="ag-sec"><h2>${h(short(r))}を日本語で使う</h2><div class="ag-cta">${h(kitOf(r)!.what)}<br><a href="https://kappstore.exbridge.jp/app.php?id=${kitOf(r)!.id}#ref=${REF}-kit-${r.slug}">${h(kitOf(r)!.title)}（Kurage App Store）</a></div></section>` : ''}
@@ -141,11 +155,12 @@ ${r.pinned?.memo ? `<section class="ag-sec"><h2>当社で試したこと</h2><di
 <section class="ag-sec"><h2>会社で使う前に確かめること</h2><div class="ag-box warn"><ul>${(warn.length ? warn : ['README から、外部へ送る作りかどうかは読み取れませんでした。社内の情報を扱う前に、通信先を確かめてください。']).map((w) => `<li>${w}</li>`).join('')}</ul></div></section>
 ${rel.length ? `<section class="ag-sec"><h2>関係する大手の製品</h2><div class="ag-grid">${rel.map((l) => launchCard(l, `r-${r.slug}`)).join('')}</div><p class="note">この OSS の説明に ${rel.map((l) => h(lname[l.slug])).join('・')} の名前が出てきます。大手の製品と同じことを、自分の環境で動かす選択肢です。</p></section>` : ''}
 ${cta(`r-${r.slug}`)}
-<section class="ag-sec"><h2>ほかに話題のOSS</h2><div class="ag-grid">${others.map((x) => repoCard(x, `r-${r.slug}`)).join('')}</div></section>
+<section class="ag-sec"><h2>${old ? 'いま話題のOSS' : 'ほかに話題のOSS'}</h2><div class="ag-grid">${others.map((x) => repoCard(x, `r-${r.slug}`)).join('')}</div></section>
+${pastOthers.length ? `<section class="ag-sec"><h2>これまでに話題になったOSS <small><a href="${ARC_URL}#ref=${REF}-r-${r.slug}">${num(past.length)}件の一覧</a></small></h2><div class="ag-grid">${pastOthers.map((x) => pastCard(x, `r-${r.slug}`)).join('')}</div></section>` : ''}
 <section class="ag-sec">${ABOUT}</section></div>`
   const ld = [{ '@context': 'https://schema.org', '@type': 'SoftwareSourceCode', name: r.repo, codeRepository: r.url, programmingLanguage: r.lang || undefined, license: r.license || undefined, description: r.what, dateCreated: r.created, url }]
-  const ogi = og({ name: `r-${r.slug}`, title: short(r), sub: r.name_ja || r.desc.slice(0, 40), chips: [`★${num(r.stars)}`, `${ymd(r.created)}公開`, r.keys.length ? '外部AIのキーが要る' : (r.local ? '手元のモデルでも動く' : 'OSS')], badge: 'いま話題のOSS' })
-  await write(`r/${r.slug}.html`, shell(title, desc, url, body, ld, ogi, shareBox(`【${NAME}】${short(r)}（★${num(r.stars)}）— ${r.what}`, url, 'r')))
+  const ogi = og({ name: `r-${r.slug}`, title: short(r), sub: r.name_ja || r.desc.slice(0, 40), chips: [`★${num(r.stars)}`, `${ymd(r.created)}公開`, r.keys.length ? '外部AIのキーが要る' : (r.local ? '手元のモデルでも動く' : 'OSS')], badge: kicker })
+  await write(`r/${r.slug}.html`, shell(title, desc, url, body, ld, ogi, shareBox(`【${NAME}】${short(r)}（★${num(r.stars)}）— ${r.what}`, url, old ? 'past' : 'r')))
   urls.push(url)
   lastmod[url] = r.pushed || r.created   // 毎日 now を打たない（サイトマップの lastmod が信用されなくなる）
 }
@@ -224,6 +239,23 @@ ${cta('security')}
   lastmod[url] = TODAY
 }
 
+// ---------- これまでに話題になったOSS（一覧）
+if (past.length) {
+  const url = ARC_URL
+  const desc = `${NAME}に載せたAIエージェント関連のOSSのうち、公開から45日を過ぎたもの${num(past.length)}件を★の多い順に並べています（${past.slice(0, 3).map(short).join('・')}ほか）。それぞれ、手元のモデルで動くか、外部のAIサービスのキーが要るか、ライセンスを書いています。`
+  const body = `${CSS}<section class="hero"><div class="wrap"><p class="kicker">${NAME}</p><h1>これまでに話題になったAIエージェントのOSS</h1><p class="lead">${h(desc)}</p></div></section>
+<div class="wrap"><p class="crumb" style="font-size:13px;color:var(--muted);padding:14px 0 0"><a href="${BASE}/">${NAME}</a> › これまでに話題になったOSS</p>
+<section class="ag-sec"><h2>★の多い順 <small>${num(past.length)}件・★は取り直した日の時点</small></h2><div class="ag-grid">${past.map((r) => pastCard(r, 'archive')).join('')}</div></section>
+${cta('archive')}
+<section class="ag-sec">${ABOUT}</section></div>`
+  const ld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'これまでに話題になったAIエージェントのOSS', url, description: desc },
+    { '@context': 'https://schema.org', '@type': 'ItemList', numberOfItems: past.length, itemListElement: past.slice(0, 30).map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: rUrl(r), name: r.repo })) }]
+  const ogi = og({ name: 'archive', title: 'これまでに話題のOSS', sub: `AIエージェント関連 ${num(past.length)}件・★の多い順`, chips: past.slice(0, 3).map(short), badge: NAME })
+  await write('archive.html', shell(`これまでに話題になったAIエージェントのOSS ${num(past.length)}件｜${NAME}`, desc, url, body, ld, ogi, shareBox(`【${NAME}】これまでに話題になったAIエージェントのOSS ${num(past.length)}件（★の多い順）`, url, 'archive')))
+  urls.push(url)
+  lastmod[url] = TODAY
+}
+
 // ---------- トップ
 {
   const url = `${BASE}/`
@@ -235,6 +267,7 @@ ${cta('security')}
 <section class="ag-sec"><div class="ag-box"><p><b><a href="${SEC_URL}#ref=${REF}-index">AIエージェントとセキュリティ</a></b>　拡張機能のバックドアや情報の送信など、開発者の間で起きたことと、AIで弱点を点検するOSS（${secRepos.length}件）をまとめています。</p></div></section>
 <section class="ag-sec"><h2>大手の新しいエージェント</h2><div class="ag-grid">${launches.map((l) => launchCard(l, 'index')).join('')}</div></section>
 <section class="ag-sec"><h2>GitHubで急に伸びているOSS <small>${top.length}件・★の伸びの順</small></h2><p class="lead2">直近45日に公開されたAIエージェント関連のリポジトリを、1日あたりの★の増え方で並べています。</p><div class="ag-grid">${top.map((r) => repoCard(r, 'index')).join('')}</div></section>
+${past.length ? `<section class="ag-sec"><h2>これまでに話題になったOSS <small><a href="${ARC_URL}#ref=${REF}-index">${num(past.length)}件の一覧</a></small></h2><p class="lead2">公開から45日を過ぎたものは、★の多い順にこちらに残しています。</p><div class="ag-grid">${past.slice(0, 12).map((r) => pastCard(r, 'index')).join('')}</div></section>` : ''}
 ${data.hn.length ? `<section class="ag-sec"><h2>開発者の間の話題（Hacker News） <small>直近14日</small></h2><div class="ag-box ag-hn"><ul>${hnList}</ul></div></section>` : ''}
 ${cta('index')}
 <section class="ag-sec">${ABOUT}</section></div>`
@@ -248,4 +281,4 @@ ${cta('index')}
 
 await write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${u}</loc><lastmod>${lastmod[u] || TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`)
 await fs.writeFile(path.join(root, 'outputs', 'agent-ogp-specs.json'), JSON.stringify(ogSpecs, null, 1))
-console.log(`agent: 大手 ${launches.length}・OSS ${repos.length}/${data.repos.length}・HN ${data.hn.length}・計 ${urls.length} ページ → ${outDir}`)
+console.log(`agent: 大手 ${launches.length}・OSS ${repos.length}/${data.repos.length}・これまで ${past.length}・HN ${data.hn.length}・計 ${urls.length} ページ → ${outDir}`)

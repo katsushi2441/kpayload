@@ -13,7 +13,7 @@
 各リポジトリは README の先頭を読み、「手元のモデルで動くか」「外部のAIサービスのキーが要るか」を語で判定し、
 日本語の説明（1〜2文）を gemma4（0.3直・think:false）で付ける。説明は中身が変わらない限り作り直さない。
 
-出力: data/agent/items.json ／ ★の記録 data/agent/stars/<日付>.json（前日比を出すため）
+出力: data/agent/items.json ／ これまでに載せたもの data/agent/archive.json ／ ★の記録 data/agent/stars/<日付>.json（前日比を出すため）
   /usr/bin/python3 scripts/agent-fetch.py
 """
 import base64, datetime as dt, hashlib, json, os, re, subprocess, sys, time, urllib.parse, urllib.request
@@ -144,6 +144,88 @@ def hn():
     return sorted(seen.values(), key=lambda h: -h['points'])[:30]
 
 
+def make_item(it, launches, pin, prev, prev7):
+    """GitHub の repos の1件から、items.json／archive.json の1件を作る。"""
+    full = it['full_name']
+    created = it['created_at'][:10]
+    age = max(1, (TODAY - dt.date.fromisoformat(created)).days)
+    rd = readme(full)
+    j = judge(rd + ' ' + (it.get('description') or ''))
+    ja = ja_of(full, f"{full}\n{it.get('description') or ''}\n\n{rd[:5000]}", 'repo')
+    text = f"{it.get('description') or ''} {rd[:3000]}"
+    rel = [l['slug'] for l in launches if re.search(l['alts'], text)]
+    s = it['stargazers_count']
+    return {
+        'repo': full, 'slug': full.replace('/', '--').lower(), 'url': it['html_url'], 'desc': it.get('description') or '',
+        'name_ja': ja.get('name_ja', ''), 'what': ja.get('what', ''), 'stars': s, 'created': created,
+        'per_day': round(s / age), 'd1': (s - prev[full]) if full in prev else None, 'd7': (s - prev7[full]) if full in prev7 else None,
+        'license': (it.get('license') or {}).get('spdx_id') or '', 'lang': it.get('language') or '', 'topics': it.get('topics') or [],
+        'pushed': (it.get('pushed_at') or '')[:10], 'owner_type': (it.get('owner') or {}).get('type', ''),
+        **j, 'related': rel, 'pinned': pin.get(full), 'homepage': it.get('homepage') or '',
+    }
+
+
+# ---------- これまでに話題になったOSS（data/agent/archive.json・2026-12-21）
+# 45日の窓から外れたリポジトリのページは、サイトマップからもリンクからも外れて本番に残るだけだった
+# （GSC 28日: 窓の外の72ページで139クリック＝窓の中の51ページの113クリックより多い）。
+# 一度載せたものは archive.json に残し、build-agent.ts が「これまでに話題になったOSS」として作り続ける。
+ARCHIVE = os.path.join(D, 'archive.json')
+PAGES = '/home/kojima/work/exbridge_jp/agent/r'   # 既に出しているページ（初回の取り込み用）
+REFRESH_PER_DAY = 40                              # ★などを取り直す数（古い順・gh API の量を抑える）
+
+
+def update_archive(items, launches, pin, hist):
+    arc = json.load(open(ARCHIVE, encoding='utf-8')) if os.path.exists(ARCHIVE) else {}
+    today = TODAY.isoformat()
+    for it in items:
+        arc[it['repo']] = {**it, 'last_seen': today, 'checked': today}
+    # 名前の対応（ページのファイル名は小文字の owner--repo）
+    names = {}
+    for day in sorted(hist):
+        for full in hist[day]:
+            names[full.replace('/', '--').lower()] = full
+    seen_last = {}
+    for day in sorted(hist):
+        for full in hist[day]:
+            seen_last[full] = day
+    known = {v['slug'] for v in arc.values()}
+    todo = []
+    if os.path.isdir(PAGES):
+        for f in sorted(os.listdir(PAGES)):
+            slug = f[:-5]
+            if f.endswith('.html') and slug not in known and slug in names:
+                todo.append(names[slug])
+    # 取り直し: 今日の窓に無いものを、確かめた日の古い順に
+    stale = sorted((v for v in arc.values() if v.get('last_seen') != today and not v.get('gone')),
+                   key=lambda v: v.get('checked', ''))[:REFRESH_PER_DAY]
+    todo += [v['repo'] for v in stale]
+    n_new = n_ref = n_gone = 0
+    for full in todo:
+        it = gh(f'repos/{full}')
+        if not it or 'full_name' not in it:
+            if full in arc:
+                arc[full]['checked'] = today
+                arc[full]['gone'] = True   # 消された・非公開にされた。ページは作らない
+                n_gone += 1
+            continue
+        text = ' '.join([it.get('name', ''), it.get('description') or '', ' '.join(it.get('topics') or [])])
+        if NG.search(text):
+            continue
+        item = make_item(it, launches, pin, {}, {})
+        item['d1'] = item['d7'] = None
+        old = arc.get(full, {})
+        item['last_seen'] = old.get('last_seen') or seen_last.get(full, today)
+        item['checked'] = today
+        if full in arc:
+            n_ref += 1
+        else:
+            n_new += 1
+        arc[it['full_name']] = item
+        time.sleep(0.5)
+    json.dump(arc, open(ARCHIVE, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print(f'agent: これまでのOSS {len(arc)}件（取り込み {n_new}・取り直し {n_ref}・消えた {n_gone}） → {ARCHIVE}')
+
+
 def main():
     launches = json.load(open(os.path.join(D, 'launches.json'), encoding='utf-8'))['launches']
     rs, pin = repos()
@@ -155,23 +237,7 @@ def main():
     prev7 = next((hist[d] for d in reversed(prev_days) if d <= (TODAY - dt.timedelta(days=7)).isoformat()), {})
     items = []
     for it in rs:
-        full = it['full_name']
-        created = it['created_at'][:10]
-        age = max(1, (TODAY - dt.date.fromisoformat(created)).days)
-        rd = readme(full)
-        j = judge(rd + ' ' + (it.get('description') or ''))
-        ja = ja_of(full, f"{full}\n{it.get('description') or ''}\n\n{rd[:5000]}", 'repo')
-        text = f"{it.get('description') or ''} {rd[:3000]}"
-        rel = [l['slug'] for l in launches if re.search(l['alts'], text)]
-        s = it['stargazers_count']
-        items.append({
-            'repo': full, 'slug': full.replace('/', '--').lower(), 'url': it['html_url'], 'desc': it.get('description') or '',
-            'name_ja': ja.get('name_ja', ''), 'what': ja.get('what', ''), 'stars': s, 'created': created,
-            'per_day': round(s / age), 'd1': (s - prev[full]) if full in prev else None, 'd7': (s - prev7[full]) if full in prev7 else None,
-            'license': (it.get('license') or {}).get('spdx_id') or '', 'lang': it.get('language') or '', 'topics': it.get('topics') or [],
-            'pushed': (it.get('pushed_at') or '')[:10], 'owner_type': (it.get('owner') or {}).get('type', ''),
-            **j, 'related': rel, 'pinned': pin.get(full), 'homepage': it.get('homepage') or '',
-        })
+        items.append(make_item(it, launches, pin, prev, prev7))
         time.sleep(0.5)
     items.sort(key=lambda x: -x['per_day'])
     news = []
@@ -183,6 +249,7 @@ def main():
     out = {'generated_at': dt.datetime.now(JST).strftime('%Y-%m-%d %H:%M'), 'launches': launches, 'repos': items, 'hn': news}
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f'agent: 大手の発表 {len(launches)}・OSS {len(items)}・HN {len(news)} → {OUT}')
+    update_archive(items, launches, pin, hist)
 
 
 if __name__ == '__main__':
