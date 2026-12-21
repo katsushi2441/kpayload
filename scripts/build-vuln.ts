@@ -29,10 +29,61 @@ const NAME = 'Kurage 悪用された脆弱性トラッカー'
 type Cvss = { ver: string; score: number; sev: string; vector: string; src: string } | null
 type Item = { cve: string; vendor: string; product: string; name: string; added: string; due: string; ransom: boolean; desc: string; desc_ja: string; action: string; action_ja: string; links: string[]; cwes: string[]; cvss: Cvss; published: string }
 const data = JSON.parse(await fs.readFile(path.join(root, 'data', 'vuln', 'items.json'), 'utf8')) as { catalog_version: string; kev_released: string; fetched: string; nvd_count: number; items: Item[] }
-const items = data.items.filter((x) => /^CVE-\d{4}-\d+$/.test(x.cve)).sort((a, b) => (b.added + b.cve).localeCompare(a.added + a.cve))
+const slug = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'x'
+
+// ---------- 製品名・ベンダー名のゆれをそろえる（2026-12-21）
+// KEV は同じ製品を「Core」「WordPress Core」のように書き分けるので、そのままだと同じ製品のページが2つできる。
+// ここで1つにまとめ、まとめられた側の URL（公開・サイトマップ・IndexNow 済み）は消さずに「<正のページ>にまとめました」の
+// 軽いページにして canonical を正へ向ける（301 は使わない決まり）。毎日の取り込みでも同じになるよう、表はビルドの中に置く。
+// 1) ベンダー名の言い換え
+const VENDOR_ALIAS: Record<string, string> = { 'QNAP Systems': 'QNAP' }
+// 2) 製品名の言い換え（キーは「ベンダー|製品」を小文字で。値はそろえた製品名）。自動の規則（下の 3）で決まらないものだけ書く
+const PRODUCT_ALIAS: Record<string, string> = {
+  'aviatrix|aviatrix controller': 'Controllers',
+  'sonicwall|sma1000 appliance': 'SMA1000 Appliances',
+  'sonicwall|sma 100 appliances': 'SMA100 Appliances',
+  'sonicwall|sma100': 'SMA100 Appliances',
+  'sonicwall|sslvpn sma100': 'SMA100 Appliances',
+}
+// 3) 自動: 製品名の頭のベンダー名を取る・ハイフン/空白・末尾の s を無視して同じになるものは1つにまとめる。
+//    正は「ベンダー名の付かない書き方」→ 短い方 → 文字順（件数で決めると日によって入れ替わるので使わない）
+const rawItems = data.items.filter((x) => /^CVE-\d{4}-\d+$/.test(x.cve))
+const merged = { prod: new Map<string, string>(), vend: new Map<string, string>() } // まとめられた側の slug → 正の slug
+{
+  const stripV = (v: string, p: string) => (p.toLowerCase().startsWith(v.toLowerCase() + ' ') ? p.slice(v.length + 1) : p)
+  for (const x of rawItems) {
+    const ov = x.vendor
+    const op = x.product
+    x.vendor = VENDOR_ALIAS[ov] || ov
+    x.product = PRODUCT_ALIAS[`${ov}|${op}`.toLowerCase()] || PRODUCT_ALIAS[`${x.vendor}|${op}`.toLowerCase()] || op
+    if (slug(ov) !== slug(x.vendor)) merged.vend.set(slug(ov), slug(x.vendor))
+    ;(x as Item & { _raw: string; _rawName: string })._raw = `${slug(ov)}--${slug(op)}`
+    ;(x as Item & { _rawProduct: string; _rawVendor: string })._rawProduct = op
+    ;(x as Item & { _rawVendor: string })._rawVendor = ov
+  }
+  const norm = (x: Item) => `${slug(x.vendor)}|${slug(stripV(x.vendor, x.product)).replace(/-/g, '').replace(/s$/, '')}`
+  const groups = new Map<string, Map<string, string>>() // norm → (製品の slug → 製品名)
+  for (const x of rawItems) {
+    const g = groups.get(norm(x)) || new Map<string, string>()
+    g.set(slug(x.product), x.product)
+    groups.set(norm(x), g)
+  }
+  const pick = new Map<string, string>() // norm → 正の製品名
+  for (const [k, g] of groups) {
+    const cands = [...g.entries()].sort(([sa, a], [sb, b]) => {
+      const v = k.split('|')[0]
+      const pa = sa.startsWith(v + '-') ? 1 : 0
+      const pb = sb.startsWith(v + '-') ? 1 : 0
+      return pa - pb || sa.length - sb.length || sa.localeCompare(sb)
+    })
+    pick.set(k, cands[0][1])
+    if (g.size > 1) console.log(`vuln: 製品名をまとめる ${k} ← ${[...g.keys()].join(' / ')} → ${slug(cands[0][1])}`)
+  }
+  for (const x of rawItems) x.product = pick.get(norm(x))!
+}
+const items = rawItems.sort((a, b) => (b.added + b.cve).localeCompare(a.added + a.cve))
 
 // ---------- 共通の部品
-const slug = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'x'
 const vSlug = (x: { vendor: string }) => slug(x.vendor)
 const pSlug = (x: { vendor: string; product: string }) => `${slug(x.vendor)}--${slug(x.product)}`
 const cUrl = (x: Item) => `${BASE}/cve/${x.cve}.html`
@@ -53,13 +104,61 @@ const TYPES: [RegExp, string][] = [
   [/cross[- ]site scripting|\bxss\b/i, 'クロスサイトスクリプティングの脆弱性'], [/cross[- ]site request forgery|\bcsrf\b/i, 'クロスサイトリクエストフォージェリの脆弱性'],
   [/server[- ]side request forgery|\bssrf\b/i, 'サーバーサイドリクエストフォージェリ（SSRF）の脆弱性'], [/type confusion/i, '型の取り違え（Type Confusion）の脆弱性'],
   [/heap[- ]based buffer overflow|heap overflow/i, 'ヒープバッファオーバーフローの脆弱性'], [/stack[- ]based buffer overflow/i, 'スタックバッファオーバーフローの脆弱性'],
-  [/buffer overflow/i, 'バッファオーバーフローの脆弱性'], [/out[- ]of[- ]bounds write/i, '範囲外書き込みの脆弱性'], [/out[- ]of[- ]bounds read/i, '範囲外読み取りの脆弱性'],
+  [/buffer overflow/i, 'バッファオーバーフローの脆弱性'], [/out[- ]of[- ]bounds? (memory )?write/i, '範囲外書き込みの脆弱性'], [/out[- ]of[- ]bounds? (memory )?read/i, '範囲外読み取りの脆弱性'],
   [/integer overflow/i, '整数オーバーフローの脆弱性'], [/memory corruption/i, 'メモリ破損の脆弱性'], [/race condition/i, '競合状態の脆弱性'],
   [/security feature bypass/i, 'セキュリティ機能のバイパスの脆弱性'], [/information disclosure|information exposure/i, '情報漏えいの脆弱性'],
   [/arbitrary file (upload|write)|unrestricted (file )?upload/i, '任意のファイルを書き込まれる脆弱性'], [/arbitrary file read/i, '任意のファイルを読み取られる脆弱性'],
-  [/hard[- ]coded credentials/i, 'ハードコードされた認証情報の脆弱性'], [/incorrect authorization|improper authorization|missing authorization|improper access control/i, 'アクセス制御の不備の脆弱性'],
+  [/hard[- ]?coded (credential|password|cryptographic)|static credential/i, 'ハードコードされた認証情報の脆弱性'], [/incorrect authorization|improper authorization|missing authorization|improper access control/i, 'アクセス制御の不備の脆弱性'],
   [/denial[- ]of[- ]service/i, 'サービス妨害（DoS）の脆弱性'], [/spoofing/i, 'なりすましの脆弱性'], [/xml external entity|\bxxe\b/i, 'XML外部実体参照（XXE）の脆弱性'],
   [/open redirect/i, 'オープンリダイレクトの脆弱性'], [/improper input validation/i, '入力の検証不備の脆弱性'], [/sandbox (escape|bypass)/i, 'サンドボックスを抜けられる脆弱性'],
+  // 2026-12-21 追加: 当たらずに「脆弱性」とだけ出ていた KEV の名前（362件）の語を多い順に足した。上の行が先に当たる
+  [/privilege .*escalation/i, '権限昇格の脆弱性'],
+  [/improper privilege management|privileged apis|privilege defined with unsafe|improper ownership management/i, '権限管理の不備の脆弱性'],
+  [/remote command execution/i, 'リモートでコマンドを実行される脆弱性'], [/code execution/i, 'コードを実行される脆弱性'], [/command execution/i, 'コマンドを実行される脆弱性'],
+  [/embedded malicious code/i, '悪意のあるコードが埋め込まれていた脆弱性'],
+  [/protection mechanism failure|security (control )?bypass|aslr bypass|mark of the web .*bypass|mark of the web bypass/i, 'セキュリティ機能のバイパスの脆弱性'],
+  [/template injection|template engine/i, 'テンプレートインジェクションの脆弱性'],
+  [/eval injection|dynamically evaluated code|ognl.*injection|expression language injection|dynamically-managed code/i, 'コードインジェクションの脆弱性'],
+  [/argument injection|argument delimiters|shell injection/i, 'コマンドインジェクションの脆弱性'],
+  [/xml injection/i, 'XMLインジェクションの脆弱性'], [/data query logic/i, 'データの問い合わせへのインジェクションの脆弱性'], [/injection/i, 'インジェクションの脆弱性'],
+  [/file inclusion/i, 'ファイルインクルージョンの脆弱性'],
+  [/file (type )?upload|upload of file|configuration upload/i, '任意のファイルを書き込まれる脆弱性'],
+  [/arbitrary file deletion/i, '任意のファイルを削除される脆弱性'],
+  [/file download|file read|file disclosure|file access/i, '任意のファイルを読み取られる脆弱性'],
+  [/files or directories accessible/i, 'ファイルやフォルダを外から読める脆弱性'],
+  [/arbitrary read and write/i, '任意の読み書きができる脆弱性'], [/arbitrary write/i, '任意の書き込みができる脆弱性'],
+  [/path transversal|path equivalence|limitation of a pathname|external control of file name or path/i, 'パストラバーサルの脆弱性'],
+  [/access control|authorization bypass|unauthorized access|forced browsing|alternate (channel|path)|direct object reference/i, 'アクセス制御の不備の脆弱性'],
+  [/certificate validation/i, '証明書の検証不備の脆弱性'], [/cryptographic signature/i, '署名の検証不備の脆弱性'],
+  [/input validation|data validation|improper validation|invalid input|disallowed inputs|specified type of input/i, '入力の検証不備の脆弱性'],
+  [/default password/i, '初期パスワードの脆弱性'], [/default (file )?permissions|permission assignment/i, '権限設定の不備の脆弱性'],
+  [/insecure default|default configuration/i, '危険な初期設定の脆弱性'],
+  [/null pointer/i, 'NULLポインタ参照の脆弱性'], [/pointer|double dereference/i, 'ポインタの扱いの不備の脆弱性'],
+  [/double free/i, '二重解放（Double Free）の脆弱性'],
+  [/bounds of a memory buffer|out[- ]of[- ]bounds?|boundary check|length parameter inconsistency/i, '範囲外アクセスの脆弱性'],
+  [/memory overflow/i, 'バッファオーバーフローの脆弱性'], [/buffer corruption|object record corruption|null byte overwrite|malformed eps/i, 'メモリ破損の脆弱性'],
+  [/uninitialized|memory initialization|missing initialization/i, '初期化していない値を使う脆弱性'],
+  [/integer underflow/i, '整数アンダーフローの脆弱性'],
+  [/memory exhaustion|memory leak|resource consumption|rapid reset/i, 'サービス妨害（DoS）の脆弱性'],
+  [/resource management errors|resource shutdown/i, 'リソース管理の不備の脆弱性'],
+  [/information leakage|exposure of (sensitive|core dump)|sensitive information|heap inspection/i, '情報漏えいの脆弱性'],
+  [/cleartext storage|recoverable format|missing encryption|protected credentials/i, '機密情報の保護不備の脆弱性'],
+  [/cryptographic weakness|encryption strength|weak pseudo-random|predictable numbers/i, '暗号の強度不足の脆弱性'],
+  [/weak authentication|single-factor authentication|bypass remote login/i, '認証の不備の脆弱性'],
+  [/integrity check/i, '完全性を確かめずにコードを取り込む脆弱性'], [/data authenticity|origin validation|verification of source/i, '送信元・データの検証不備の脆弱性'],
+  [/format string/i, '書式文字列（Format String）の脆弱性'], [/smuggling/i, 'HTTPリクエストスマグリングの脆弱性'], [/prototype pollution/i, 'プロトタイプ汚染の脆弱性'],
+  [/search path|dll hijacking|side loading|library loading/i, 'DLLの読み込み（検索パス）の脆弱性'],
+  [/link following|symbolic link|link resolution/i, 'シンボリックリンクの扱いの不備の脆弱性'],
+  [/session fixation/i, 'セッション固定の脆弱性'], [/unsafe reflection/i, '安全でないリフレクションの脆弱性'],
+  [/escaping of output|encoded uri schemes/i, '出力のエスケープ不備の脆弱性'], [/improper neutralization/i, '特殊文字の無害化不備の脆弱性'],
+  [/external control of|external variable modification|externally controlled reference|property binder/i, '外から内部の値を書き換えられる脆弱性'],
+  [/functionality from untrusted control sphere/i, '信頼できない機能を取り込む脆弱性'],
+  [/improper locking/i, '排他制御の不備の脆弱性'], [/resource transfer between spheres/i, 'リソースの受け渡しの不備の脆弱性'],
+  [/exceptional conditions|exception handler|unchecked return value|unexpected status code|error condition without action|not failing securely/i, 'エラー処理の不備の脆弱性'],
+  [/inappropriate implementation|incorrect implementation/i, '実装の不備の脆弱性'], [/improper isolation|compartmentalization|content validation escape/i, '分離の不備の脆弱性'],
+  [/hidden functionality/i, '隠し機能の脆弱性'], [/http tunneling/i, 'HTTPトンネリングの脆弱性'], [/insufficient logging/i, 'ログの記録不足の脆弱性'],
+  [/key past its expiration/i, '期限切れの鍵を使う脆弱性'], [/missing user interaction/i, '確認なしに危険な処理をする脆弱性'], [/security decision/i, 'セキュリティの判断を信頼できない入力に頼る脆弱性'],
+  [/unspecified/i, '種類が公表されていない脆弱性'],
 ]
 const typeJa = (x: Item) => (TYPES.find(([re]) => re.test(x.name)) || [null, '脆弱性'])[1]
 const SEV: Record<string, string> = { CRITICAL: '緊急', HIGH: '重要', MEDIUM: '警告', LOW: '注意' }
@@ -72,7 +171,13 @@ const byVend = new Map<string, Item[]>()
 for (const x of items) {
   byProd.set(pSlug(x), [...(byProd.get(pSlug(x)) || []), x])
   byVend.set(vSlug(x), [...(byVend.get(vSlug(x)) || []), x])
+  const raw = (x as Item & { _raw: string })._raw
+  if (raw !== pSlug(x)) merged.prod.set(raw, pSlug(x))
 }
+for (const k of [...merged.prod.keys()]) if (byProd.has(k)) merged.prod.delete(k)
+for (const k of [...merged.vend.keys()]) if (byVend.has(k)) merged.vend.delete(k)
+// Google Chromium は部品ごとに製品ページが分かれる（KEV どおり）ので、部品同士をつなぐ
+const isChromium = (x: { vendor: string; product: string }) => x.vendor === 'Google' && /^chrom(e|ium)\b/i.test(x.product)
 const yearCounts = (list: Item[]) => {
   const c: Record<string, number> = {}
   for (const x of list) c[x.added.slice(0, 4)] = (c[x.added.slice(0, 4)] || 0) + 1
@@ -190,13 +295,15 @@ for (const [ps, list] of byProd) {
   const title = `${pn} の脆弱性 ${list.length}件｜悪用が確認されたもの（CISA KEV）`
   const desc = `${pn} で、実際の攻撃に悪用が確認された脆弱性（米国 CISA の KEV）は${list.length}件。最新は${ymd(x0.added)}登録の ${x0.cve}（${typeJa(x0)}）。${rw ? `ランサムウェアでの利用が確認されたもの${rw}件。` : ''}CVE ごとの深刻度・対応の期限・対処を日本語で並べています。`
   const others = [...(byVend.get(vSlug(x0)) || [])].filter((y) => pSlug(y) !== ps)
-  const otherProds = [...new Map(others.map((y) => [pSlug(y), y])).values()].slice(0, 12)
+  const chromeParts = isChromium(x0) ? [...new Map(others.filter(isChromium).map((y) => [pSlug(y), y])).values()].sort((a, b) => byProd.get(pSlug(b))!.length - byProd.get(pSlug(a))!.length) : []
+  const otherProds = [...new Map(others.filter((y) => !chromeParts.includes(y) && !(isChromium(x0) && isChromium(y))).map((y) => [pSlug(y), y])).values()].slice(0, 12)
   const body = `${CSS}<section class="hero"><div class="wrap"><p class="kicker">${NAME}｜製品ごと</p><h1>${h(pn)} の悪用された脆弱性</h1><p class="lead">${h(desc)}</p></div></section>
 <div class="wrap"><p class="crumb" style="font-size:13px;color:var(--muted);padding:14px 0 0"><a href="${BASE}/">${NAME}</a> › <a href="${vUrl(x0)}">${h(x0.vendor)}</a> › ${h(pn)}</p>
 <section class="vu-sec"><h2>数字で見る</h2><div class="vu-box"><dl><dt>件数</dt><dd>${list.length}件（KEV 版 ${h(data.catalog_version)}）</dd><dt>深刻度「緊急」</dt><dd>${crit}件</dd><dt>ランサムウェアで利用</dt><dd>${rw}件</dd><dt>最初の登録</dt><dd>${ymd(list[list.length - 1].added)}</dd><dt>最新の登録</dt><dd>${ymd(x0.added)}</dd></dl></div>
 <h3 style="font-size:15px;margin:14px 0 6px">KEV に登録された年ごとの件数</h3>${yearBars(list)}</section>
 <section class="vu-sec"><h2>脆弱性の一覧 <small>新しい順</small></h2><div class="vu-box"><ul class="vu-list">${list.map((x) => row(x, `p-${ps}`, false)).join('')}</ul></div></section>
 <section class="vu-sec"><h2>会社で確かめること</h2><div class="vu-box warn"><ul><li>${h(pn)} を社内やお客様向けの環境で使っているかを確かめ、使っていれば各 CVE のページにあるベンダーの公表の版に上げてください。</li><li>件数が多いのは、その製品が広く使われ、狙われやすいことの表れでもあります。件数だけで製品の良し悪しは決まりません。</li><li>${DUE_NOTE}</li></ul></div></section>
+${chromeParts.length ? `<section class="vu-sec"><h2>同じ Chromium（Chrome）のほかの部品 <small>${chromeParts.length}部品</small></h2><p class="vu-lead">KEV では Chrome・Chromium の脆弱性が部品（V8・Blink・WebGL など）ごとに別の製品として載っています。どれも Chrome・Edge など Chromium を使うブラウザを新しい版に上げれば直ります。</p><div class="vu-grid">${chromeParts.map((y) => `<a class="vu-card" href="${pUrl(y)}#ref=${REF}-p-${ps}"><b>${h(prodName(y))}</b><span>${byProd.get(pSlug(y))!.length}件・最新 ${ymd(byProd.get(pSlug(y))![0].added)}</span></a>`).join('')}</div></section>` : ''}
 ${otherProds.length ? `<section class="vu-sec"><h2>${h(x0.vendor)} のほかの製品</h2><div class="vu-grid">${otherProds.map((y) => `<a class="vu-card" href="${pUrl(y)}#ref=${REF}-p-${ps}"><b>${h(prodName(y))}</b><span>${byProd.get(pSlug(y))!.length}件・最新 ${ymd(byProd.get(pSlug(y))![0].added)}</span></a>`).join('')}</div></section>` : ''}
 ${cta(`p-${ps}`)}
 ${SRC}</div>`
@@ -205,6 +312,31 @@ ${SRC}</div>`
   await write(`p/${ps}.html`, shell(title, desc, url, body, ld, vendOg.get(vSlug(x0))!))
   urls.push(url)
   lastmod[url] = x0.added
+}
+
+// ---------- まとめられた側の製品・ベンダー（URL は残し、正のページへのリンクだけの軽いページ。canonical は正へ・サイトマップに入れない）
+const mergedPage = async (rel: string, oldRaw: string, toRaw: string, toUrl: string, toName: string, ogImage: string, what: string) => {
+  const names = toRaw && toRaw !== oldRaw ? `「${oldRaw}」と「${toRaw}」` : `「${oldRaw}」など`
+  const title = `${toName} の悪用された脆弱性（このページは「${toName}」にまとめました）`
+  const desc = `米国 CISA の KEV で、同じ${what}が${names}の別の名前で載っていたため、悪用された脆弱性は「${toName}」の1ページにまとめました。`
+  const body = `${CSS}<section class="hero"><div class="wrap"><p class="kicker">${NAME}</p><h1>${h(toName)} にまとめました</h1><p class="lead">${h(desc)}</p></div></section>
+<div class="wrap"><section class="vu-sec"><div class="vu-box ok"><p>この${what}の悪用された脆弱性は、<a href="${toUrl}#ref=${REF}-merged"><b>${h(toName)} の悪用された脆弱性</b></a> にまとめて載せています。</p></div></section>
+<section class="vu-sec"><p><a href="${BASE}/">${NAME}</a> に戻る</p></section></div>`
+  await write(rel, shell(title, desc, toUrl, body, [], ogImage))
+}
+type RawItem = Item & { _raw: string; _rawProduct: string; _rawVendor: string }
+for (const [from, to] of merged.prod) {
+  const x0 = byProd.get(to)![0]
+  const src = items.find((y) => (y as RawItem)._raw === from) as RawItem
+  const dst = items.find((y) => (y as RawItem)._raw === to) as RawItem | undefined
+  const sameProd = src._rawProduct.toLowerCase() === (dst?._rawProduct || x0.product).toLowerCase()
+  const oldRaw = sameProd ? `${src._rawVendor} ${src._rawProduct}` : src._rawProduct
+  const toRaw = sameProd ? `${dst ? dst._rawVendor : x0.vendor} ${dst?._rawProduct || x0.product}` : dst?._rawProduct || ''
+  await mergedPage(`p/${from}.html`, oldRaw, toRaw, pUrl(x0), prodName(x0), vendOg.get(vSlug(x0))!, '製品')
+}
+for (const [from, to] of merged.vend) {
+  const x0 = byVend.get(to)![0]
+  await mergedPage(`v/${from}.html`, Object.keys(VENDOR_ALIAS).find((k) => slug(k) === from) || from, x0.vendor, vUrl(x0), x0.vendor, vendOg.get(to)!, 'ベンダー')
 }
 
 // ---------- ベンダーごと
@@ -254,4 +386,5 @@ ${SRC}</div>`
 
 await write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${u}</loc><lastmod>${lastmod[u] || TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`)
 await fs.writeFile(path.join(root, 'outputs', 'vuln-ogp-specs.json'), JSON.stringify(ogSpecs, null, 1))
+console.log(`vuln: まとめた製品 ${merged.prod.size}・ベンダー ${merged.vend.size}／種類なし ${items.filter((x) => typeJa(x) === '脆弱性').length}件`)
 console.log(`vuln: CVE ${items.length}・製品 ${byProd.size}・ベンダー ${byVend.size}・計 ${urls.length} ページ（訳あり ${items.filter((x) => x.desc_ja).length}）→ ${outDir}`)
