@@ -42,6 +42,13 @@ export const DEMOS: Record<string, Demo> = {
     pass: '',
     point: 'ログイン不要でそのまま使えます。住所を入れると徒歩10分圏の人口・年齢構成・世帯・事業所数が地図つきで出ます。',
   },
+  openvpm: {
+    anchor: 'openvpm',
+    url: `${PROTO}/openvpm/`,
+    user: 'sarah.chen@neighborhoodvet.example.com',
+    pass: 'password123',
+    point: '架空の「みほん動物病院」に、ログインの画面の「獣医師として入る」「受付として入る」のボタンで入れます。獣医師ごとの予約表、患者のカルテとワクチンの次回の期限、会計を日本語で確かめられます。見本は毎朝もとに戻り、メールやSMSは送られません。',
+  },
   twenty: {
     anchor: 'twenty',
     url: `${PROTO}/twenty/`,
