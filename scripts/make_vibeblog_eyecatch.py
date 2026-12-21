@@ -200,8 +200,9 @@ def theme_of(p):
 def nobreak(title):
     """英数字の並び（Qwen3.5-4B）と「数字＋助数詞」（3,146か所）を途中で折らない。"""
     t = html.escape(title)
-    return re.sub(r"[A-Za-z0-9][A-Za-z0-9.,:/+\-]*(?:か所|カ所|ヶ所|件|人|問|行|本|年|月|日|分|秒|区|円|%|％|倍|社|回|点|枚|字|軒)?",
-                  lambda m: f'<span style="white-space:nowrap">{m.group(0)}</span>', t)
+    # html.escape が作った &amp; などの中の英字を span で割ると、文字参照が壊れて「Q&amp;A」がそのまま出る（2026-12-22）
+    return re.sub(r"&#?[A-Za-z0-9]+;|[A-Za-z0-9][A-Za-z0-9.,:/+\-]*(?:か所|カ所|ヶ所|件|人|問|行|本|年|月|日|分|秒|区|円|%|％|倍|社|回|点|枚|字|軒)?",
+                  lambda m: m.group(0) if m.group(0).startswith("&") else f'<span style="white-space:nowrap">{m.group(0)}</span>', t)
 
 
 def fit_text(page, tid, bid, sizes, wbs=("auto-phrase", "normal")):
