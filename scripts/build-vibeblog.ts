@@ -754,8 +754,8 @@ ${desc ? `<p class="lead">${h(desc)}</p>` : ''}
     <span class="vb-copy-label">タイトルとURLをコピー</span></button>
 </div>
 </div>
-<div class="vb-aside">${authorBox()}</div>
-<div class="vb-mbook">${BOOK_PICK}</div>
+<div class="vb-aside">${authorBox(false, p.slug)}</div>
+<div class="vb-mbook">${bookPick(p.slug)}</div>
 </div>
 ${answerBox(p)}
 <article class="post">${withPromo(p)}${/2days/.test(p.slug) ? '' : ai2daysPanel(`vibeblog-2days-${p.slug}`, ai2daysCategoryForText(`${p.title} ${(p.topics || []).join(' ')}`), undefined)}${faqBlock(p)}</article>
@@ -872,7 +872,22 @@ const KIBAN_OFFER = `<div class="vb-aoffer"><a class="vb-aimg" href="https://exb
 const BOOK_PICK = `<div class="vb-book"><span class="vb-bk">おすすめ書籍</span>
   <a class="vb-bka" href="https://www.exdirect.net/mind/ai-kiban#ref=vibeblog-side-book"><img src="https://www.exdirect.net/mind/pub/ai-kiban/cover.jpg" width="960" height="1536" alt="電子書籍『AIシステム基盤の作り方』の表紙" loading="lazy"><span class="vb-bkb"><b>AIシステム基盤の作り方</b><span class="vb-bkp">AIが受注・メール・会計などの業務システムを直接操作できる土台の作り方を、当社の実例で書いた電子書籍です。</span><span class="vb-bkl">本のページを見る<span>→</span></span></span></a>
 </div>`
-function authorBox(offer = false): string {
+// おすすめ書籍の欄は、記事が Mind の本の「この本のもとになった記事」に載っていればその本、ほかは上の BOOK_PICK（2026-12-22 利用者「おすすめ書籍の欄、その形で替えて」）。
+// 対応は kmind/scripts/vibeblog_books.php、題名と公開かどうかは /mind/llms.txt（公開の本だけ）。取れなければ全記事 BOOK_PICK のまま。
+const MIND_BOOKS: Record<string, { slug: string; feature: string }> = (() => {
+  try { return JSON.parse(spawnSync('php', [path.join(process.cwd(), '..', 'kmind', 'scripts', 'vibeblog_books.php')], { encoding: 'utf8' }).stdout || '{}') } catch { return {} }
+})()
+const MIND_TITLES: Record<string, string> = await fetch('https://www.exdirect.net/mind/llms.txt').then((r) => r.ok ? r.text() : '').catch(() => '')
+  .then((t) => Object.fromEntries([...t.matchAll(/^- \[(.+?)\]\(https:\/\/www\.exdirect\.net\/mind\/([a-z0-9-]+)\)/gm)].map((m) => [m[2], m[1]])))
+function bookPick(slug = ''): string {
+  const b = MIND_BOOKS[slug]
+  if (!b || b.slug === 'ai-kiban' || !MIND_TITLES[b.slug]) return BOOK_PICK
+  const t = MIND_TITLES[b.slug]
+  return `<div class="vb-book"><span class="vb-bk">おすすめ書籍</span>
+  <a class="vb-bka" href="https://www.exdirect.net/mind/${b.slug}#ref=vibeblog-side-book-${b.slug}"><img src="https://www.exdirect.net/mind/pub/${b.slug}/cover.jpg" width="960" height="1536" alt="${attr(`電子書籍『${t}』の表紙`)}" loading="lazy"><span class="vb-bkb"><b>${h(t)}</b>${b.feature ? `<span class="vb-bkp">${h(b.feature)}</span>` : ''}<span class="vb-bkl">本のページを見る<span>→</span></span></span></a>
+</div>`
+}
+function authorBox(offer = false, slug = ''): string {
   return `<aside class="vb-author" aria-label="書いている人">
   <div class="vb-acards">
     <a class="vb-acard" href="https://x.com/xb_bittensor" target="_blank" rel="noopener"><img src="https://kurage.exbridge.jp/images/bittensorman.webp" width="400" height="400" alt="BittensorMan（小嶋 篤）のアイコン" loading="eager"><span class="vb-arole">書いている人</span><b>小嶋 篤</b><span class="vb-asub">BittensorMan ・ @xb_bittensor</span></a>
@@ -881,7 +896,7 @@ function authorBox(offer = false): string {
   <p class="vb-abio">株式会社エクスブリッジ代表取締役。1995年から業務システムを作り、いまは名古屋で、AIとシステム開発で社会の課題を解くシステムを開発しています。このブログには、その仕事でやったこと・測ったこと・やめたことを、そのまま書いています。</p>
   <a class="vb-alink" href="https://kurage.exbridge.jp/#ref=vibeblog-author">プロフィールと開発しているシステム<span>→</span></a>
   <a class="vb-alink" href="${SITE}/profile.html#ref=vibeblog-author">運営：株式会社エクスブリッジ（名古屋・2004年設立）<span>→</span></a>
-  ${offer ? KIBAN_OFFER : BOOK_PICK}
+  ${offer ? KIBAN_OFFER : bookPick(slug)}
 </aside>`
 }
 
