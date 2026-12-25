@@ -124,7 +124,19 @@ const repoCard = (r: Repo, ref: string) => `<a class="ag-card" href="${rUrl(r)}#
 const pastCard = (r: Repo, ref: string) => `<a class="ag-card" href="${rUrl(r)}#ref=${REF}-${ref}"><b>${h(short(r))}</b><i>${h(r.name_ja || r.repo)}</i><p>${h(r.what)}</p>`
   + `<div class="meta">★${num(r.stars)}（${ymd(r.checked || r.last_seen || '')}時点）・${ymd(r.created)}公開</div>${tags(r)}</a>`
 const launchCard = (l: Launch, ref: string) => `<a class="ag-card big" href="${pUrl(l)}#ref=${REF}-${ref}"><b>${h(l.name)}</b><i>${h(l.maker)}・${ymd(l.date)}・${h(l.status)}</i><p>${h(l.what)}</p></a>`
-const cta = (ref: string) => `<section class="ag-sec"><div class="ag-cta">「こういうエージェントを、社内のデータを外に出さずに使いたい」という相談を受けています。当社は名古屋のシステム開発会社で、話題のOSSを手元のモデルで動くように直して業務に入れるところまでやっています。<a href="${SITE}/ai-it-komon.html#ref=${REF}-${ref}">AI-IT顧問</a>／買い切りの業務システムは <a href="https://kappstore.exbridge.jp/#ref=${REF}-${ref}">Kurage App Store</a></div></section>`
+// 当社の PR（2026-12-25 ユーザー「AIエージェント開発トラッカーにも、自社のサイト、サービス、mind、AIシステム基盤、もっとPRしようよ」）。
+// 全ページ共通。変わる数（価格の残り・件数）は書かない
+const PR = [
+  ['AI業務システムを、エンジニアと2日でつくる', '2日(8時間)・愛知県内', '当社の業務システム1つのソースコードを土台に、御社の業務とデータに合わせて、AIから使える業務システムを目の前で一緒に開発します。作ったものはソースコードごと御社に残ります。', 'https://kappstore.exbridge.jp/ai-2days'],
+  ['AI導入のお試し', '名古屋市内の会社さま', '何を作るか決まっていない段階から、現場と帳票を見せていただき、AIで作るべき業務システムをご提案します。初日のヒアリングと提案には費用をいただきません。', `${SITE}/nagoya-system-development.html`],
+  ['AIシステム基盤', '資料（A4・1枚のPDF）', 'Copilot や ChatGPT を入れただけでは、業務は自動化されません。AIが受注・メール・会計などの業務システムを直接読み書きできる土台の作り方を、1枚にまとめました。', `${SITE}/pdf/ai-system-kiban.pdf`],
+  ['電子書籍『AIシステム基盤の作り方』', 'X-Direct Kurage Mind', '当社が会社の仕事を AI に任せるまでに作ってきた仕組みを、1冊にまとめた本です。AI が読める形なので、Claude Code に読ませて導入を一緒に進められます。', 'https://www.exdirect.net/mind/ai-kiban'],
+  ['X-Direct Kurage Mind', 'AIが読める電子書籍のストア', 'あらゆる業種・事業について本を作り、本の中でその業種の会社を紹介しています（掲載無料）。経営者の考えを本にして、下書きの版から応援していただくこともできます。', 'https://www.exdirect.net/mind/'],
+  ['Kurage App Store', '買い切りの業務システム', '受発注・在庫・台帳・問い合わせ管理など、当社が作った業務システムを、ソースコードつきの買い切りで販売しています。', 'https://kappstore.exbridge.jp/'],
+  ['AI-IT顧問', '愛知県内の会社さま', '情報システム部門の役割を引き受け、業務のどこに AI を入れるか、どのシステムとつなぐかを一緒に決めて、導入まで進めます。', `${SITE}/ai-it-komon.html`],
+  ['AIだけが仕事する会社', 'エクスブリッジのブログ', '通販の運営、システム開発、販売管理、会計まで、当社が毎日の仕事をチャットで AI に指示して回している仕組みを書いています。', `${SITE}/vibeblog/2026-12-06-ai-dake-ga-shigoto-suru-kaisha.html`],
+]
+const cta = (ref: string) => `<section class="ag-sec"><h2>このトラッカーを作っている会社のサービス</h2><div class="ag-cta" style="margin-bottom:12px">「こういうエージェントを、社内のデータを外に出さずに使いたい」という相談を受けています。当社（株式会社エクスブリッジ）は名古屋のシステム開発会社で、話題のOSSを手元のモデルで動くように直して業務に入れるところまでやっています。このトラッカーも、AI が毎日集めて書いています。<a href="${SITE}/contact.php#ref=${REF}-${ref}">相談する</a></div><div class="ag-grid">${PR.map(([t, k, d, u]) => `<a class="ag-card" href="${u}#ref=${REF}-${ref}"><b>${t}</b><i>${k}</i><p>${d}</p></a>`).join('')}</div></section>`
 const ABOUT = `<p class="note">${NAME}は、GitHub で直近45日に公開されて急に★が増えているAIエージェント関連のリポジトリ、大手の発表、Hacker News で点数の高い記事を毎日集めています。公開から45日を過ぎたリポジトリは「これまでに話題になったOSS」に残し、★の数は順に取り直しています。「手元のモデルでも動く作り」「外部AIのキーが要る」は README の記述から判定したもので、動かして確かめた結果ではありません（当社で試したものだけ「当社で試したこと」を書いています）。最終更新：${h(data.generated_at)}</p>`
 
 // ---------- AI の検索に出典として引かれる形（2026-12-21）。冒頭に答えの1〜2文、見出しの下に出典・最終更新日・件数。全ページ共通
