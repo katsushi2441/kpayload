@@ -201,6 +201,33 @@ function funnelCopy(project: Project) {
       catalogNote: `${name}を使った開発を相談できます。`,
     }
   }
+  const kit = KAPP_KITS[project.slug]
+  if (kit?.setupOnly) {
+    // 設置と設定だけを案内する OSS（kapp-kits.ts の setupOnly）。カスタマイズ（機能を変える開発・改修）の文を出さない（2026-12-25）
+    const setupUrl = kit.setupUrl ? `${kit.setupUrl}#ref=kurage-oss-${project.slug}` : `${publicBase}/vibe-oss.html#flow`
+    return {
+      kind: 'oss' as Funnel,
+      ref: `oss-${project.slug}`,
+      ctaUrl: setupUrl,
+      hubUrl: `${publicBase}/vibe-oss.html`,
+      eyebrow: categoryLabel(project.category),
+      guideTitle: `${name}の導入を相談する`,
+      guideBody: `<strong>${name}を日本語で使える形にしてサーバーへ設置し、設定するところまでをお受けしています。</strong>ライセンスと技術構成を確認し、日本語の表示、入口の認証、バックアップを設定して、実際に使える状態まで確認します。機能を変える開発・改修はお受けしていません。`,
+      guideCtaLabel: `${name}の導入を相談`,
+      asideText: '公式情報と日本向け解説を確認してから、サーバーへの導入（設置と設定）を相談できます。',
+      asideCtaLabel: 'このOSSの導入を相談する',
+      faqHeading: `${name}導入のよくある質問`,
+      extraFaqs: [
+        { question: `${name}の導入を依頼できますか？`, answer: '可能です。導入先を確認し、サーバーへの設置、日本語の設定、稼働の確認までを行います。機能を変える開発・改修はお受けしていません。' },
+      ],
+      pageTitle: project.seoTitle || `${name}とは｜機能・ライセンス・日本語対応（実測） | Kurage`,
+      metaDescription: project.seoDescription || `${project.summary} ${name}の機能、ライセンス、日本語ファイルの実測、同じ分類のOSSとの比較をまとめた技術情報です。`,
+      serviceName: `${name}のOSS導入`,
+      serviceType: 'OSS導入・日本語化',
+      cardLinkLabel: 'OSS詳細',
+      catalogNote: '日本語での導入を相談できます。',
+    }
+  }
   return {
     kind: 'oss' as Funnel,
     ref: `oss-${project.slug}`,

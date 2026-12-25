@@ -6736,7 +6736,7 @@
   "featured": false,
   "funnel": "oss",
   "summary": "ブラウザで動く医療画像（DICOM）のビューアです（MIT）。CT・MRIの断面切り替え（MPR）や長さ・角度の計測ができ、描画の部品には cornerstone3D（MIT）を使っています。",
-  "description": "OHIF Viewer は、Open Health Imaging Foundation（OHIF）が開発している、ブラウザだけで動く医療画像（DICOM）のビューアです。パソコンにソフトを入れずに、院内の画像サーバー（PACS）から DICOMweb で画像を読み込み、CT・MRI などを表示します。アキシャル・サジタル・コロナルの3断面を並べる MPR、ウィンドウ幅・レベルの調整、長さ・角度・楕円などの計測、セグメンテーションの表示ができます。画像を描く部品は同じ団体が中心になって開発している cornerstone3D（github.com/cornerstonejs/cornerstone3D・MIT）で、OHIF Viewer はその上に作られたアプリです。画像をためるサーバーは別に必要で、オープンソースの Orthanc（本体 GPLv3・DICOMweb プラグイン AGPLv3）と組み合わせる構成がよく使われます。本家の画面には日本語（ja-JP）の訳がありますが、訳されているのは一部です。医療画像の閲覧は参考閲覧用です。診断に使う場合は、プログラム医療機器としての承認が必要になる場合があります。",
+  "description": "OHIF Viewer は、Open Health Imaging Foundation（OHIF）が開発している、ブラウザだけで動く医療画像（DICOM）のビューアです。パソコンにソフトを入れずに、DICOMweb に対応した画像サーバーから画像を読み込み、CT・MRI などを表示します。アキシャル・サジタル・コロナルの3断面を並べる MPR、ウィンドウ幅・レベルの調整、長さ・角度・楕円などの計測、セグメンテーションの表示ができます。画像を描く部品は同じ団体が中心になって開発している cornerstone3D（github.com/cornerstonejs/cornerstone3D・MIT）で、OHIF Viewer はその上に作られたアプリです。画像をためるサーバーは別に必要で、オープンソースの Orthanc（本体 GPLv3・DICOMweb プラグイン AGPLv3）と組み合わせる構成がよく使われます。本家の画面には日本語（ja-JP）の訳がありますが、訳されているのは一部です。医療画像の閲覧は参考閲覧用です。診断に使う場合は、プログラム医療機器としての承認が必要になる場合があります。",
   "license": "MIT",
   "licenseTier": "osi",
   "licenseNote": "OHIF Viewer・cornerstone3D とも MIT（GitHub の LICENSE で確認）。組み合わせる Orthanc は本体 GPLv3・DICOMweb プラグイン AGPLv3。",
@@ -6749,7 +6749,7 @@
   "githubPushedAt": "2026-11-20T22:06:58Z",
   "useCases": [
    {
-    "text": "院内の画像サーバー（PACS）の画像をブラウザで参考閲覧する"
+    "text": "公開データや匿名化した画像をブラウザで参考閲覧する"
    },
    {
     "text": "CT・MRIの3断面（MPR）表示と長さ・角度の計測"
@@ -6758,7 +6758,7 @@
     "text": "研究・教育用の画像閲覧環境を自前のサーバーで持つ"
    },
    {
-    "text": "自社の医療画像システムに組み込むビューアの土台にする"
+    "text": "ビューアの操作の練習に使う"
    }
   ],
   "keywords": [
