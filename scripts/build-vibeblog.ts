@@ -426,6 +426,7 @@ h1{font-size:26px;line-height:1.5;margin:6px 0 8px}
   font-size:13px;line-height:1.7;margin:0 0 16px}
 .post code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px}
 .post :not(pre)>code{background:#eef6f5;color:#0a5c56;border-radius:5px;padding:1px 5px}
+.post :not(pre)>code,.post a{overflow-wrap:anywhere}
 .post blockquote{margin:0 0 16px;padding:10px 14px;background:#f7fafa;border-left:4px solid #b9cbd0;color:#5f7078;font-size:14px}
 .post table{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 16px}
 .post th,.post td{border:1px solid #dcebe9;padding:7px 10px;text-align:left}
