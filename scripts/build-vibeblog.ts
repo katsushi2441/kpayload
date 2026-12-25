@@ -227,6 +227,7 @@ async function load(dir: 'articles' | 'blog'): Promise<Post[]> {
       // articles/（AI OSS技術解説ブログ）へのリンクは別媒体なのでそのまま残す。
       .replace(new RegExp(`${GHP}/blog/([A-Za-z0-9._-]+)\\.html`, 'g'), `${BASE}/$1.html`)
       .replace(new RegExp(`${GHP}/blog/(?![A-Za-z0-9._-]+\\.html)`, 'g'), `${BASE}/`)
+    html = subjectNotes(html)
     out.push({
       slug, src: dir, date, title,
       // 追記した記事は updated に日付を書く。dateModified とサイトマップの lastmod に使う（2026-11-14）
@@ -502,6 +503,7 @@ section h2{font-size:18.5px;padding-left:11px;border-left:4px solid #0a9a8f;marg
 .vb-alink{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;margin-top:6px;border:1px solid #17242b;border-radius:8px;color:#17242b;text-decoration:none;font-size:13px;font-weight:700}
 .vb-alink span{color:#e0831a}
 .vb-book{margin-top:12px;padding-top:10px;border-top:1px dashed #dfe8ec}
+.vb-subj{margin:14px 0 6px;padding:8px 12px;border-left:3px solid #9aa9b5;background:#f5f8fa;font-size:13.5px;line-height:1.7;color:#3c4a55}.vb-book .vb-subj{margin:6px 0;font-size:12px}li>span.vb-subj{display:block;margin:4px 0 6px}
 .vb-bk{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;color:#0a8f85;margin:0 2px 6px}
 .vb-bka{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:#17242b}
 .vb-bka img{width:84px;height:auto;flex:none;border:1px solid #dfe8ec;border-radius:4px;box-shadow:0 3px 10px rgba(20,38,50,.15);background:#fff}
@@ -873,6 +875,26 @@ const KIBAN_OFFER = `<div class="vb-aoffer"><a class="vb-aimg" href="https://exb
 const BOOK_PICK = `<div class="vb-book"><span class="vb-bk">おすすめ書籍</span>
   <a class="vb-bka" href="https://www.exdirect.net/mind/ai-kiban#ref=vibeblog-side-book"><img src="https://www.exdirect.net/mind/pub/ai-kiban/cover.jpg" width="960" height="1536" alt="電子書籍『AIシステム基盤の作り方』の表紙" loading="lazy"><span class="vb-bkb"><b>AIシステム基盤の作り方</b><span class="vb-bkp">AIが受注・メール・会計などの業務システムを直接操作できる土台の作り方を、当社の実例で書いた電子書籍です。</span><span class="vb-bkl">本のページを見る<span>→</span></span></span></a>
 </div>`
+// 実在の方を取り上げた本へのリンクのすぐ上に、了承の有無の一文（2026-12-26 利用者「ブログから書籍リンクしてるところのすぐ上にも」）。
+// 文は kmind/scripts/book_subjects.php（本ごとの JSON の subject）。記事ごとに、その本への最初のリンクを含む段落・リストの上に1回だけ。
+// 右のおすすめ書籍の欄にも同じ一文を出す。
+var SUBJECTS: Record<string, string> | null | undefined  // var: 記事の組み立て（この行より上）から先に呼ばれる
+function subjects(): Record<string, string> {
+  if (SUBJECTS) return SUBJECTS
+  try { SUBJECTS = JSON.parse(spawnSync('php', [path.join(process.cwd(), '..', 'kmind', 'scripts', 'book_subjects.php')], { encoding: 'utf8' }).stdout || '{}') } catch { SUBJECTS = {} }
+  return SUBJECTS!
+}
+function subjectNotes(html: string): string {
+  const S = subjects(), done = new Set<string>()
+  const notes = (blk: string, tag: string) => [...blk.matchAll(/https:\/\/www\.exdirect\.net\/mind\/([a-z0-9-]+)/g)].map((m) => m[1])
+    .filter((sl) => S[sl] && !done.has(sl) && (done.add(sl), true)).map((sl) => `<${tag} class="vb-subj">${h(S[sl])}</${tag}>`).join('')
+  return html.replace(/<(p|ul|ol|blockquote)>[\s\S]*?<\/\1>/g, (blk, tag) => {
+    // リストは項目ごとに、その項目の頭へ（本が並ぶリストで一文が重ならないように）
+    if (tag === 'ul' || tag === 'ol') return blk.replace(/<li>([\s\S]*?)<\/li>/g, (li, inner) => { const x = notes(inner, 'span'); return x ? `<li>${x}${inner}</li>` : li })
+    const x = notes(blk, 'p')
+    return x ? x + '\n' + blk : blk
+  })
+}
 // おすすめ書籍の欄は、記事が Mind の本の「この本のもとになった記事」に載っていればその本、ほかは上の BOOK_PICK（2026-12-22 利用者「おすすめ書籍の欄、その形で替えて」）。
 // 対応は kmind/scripts/vibeblog_books.php、題名と公開かどうかは /mind/llms.txt（公開の本だけ）。取れなければ全記事 BOOK_PICK のまま。
 const MIND_BOOKS: Record<string, { slug: string; feature: string }> = (() => {
@@ -884,7 +906,7 @@ function bookPick(slug = ''): string {
   const b = MIND_BOOKS[slug]
   if (!b || b.slug === 'ai-kiban' || !MIND_TITLES[b.slug]) return BOOK_PICK
   const t = MIND_TITLES[b.slug]
-  return `<div class="vb-book"><span class="vb-bk">おすすめ書籍</span>
+  return `<div class="vb-book"><span class="vb-bk">おすすめ書籍</span>${subjects()[b.slug] ? `\n  <p class="vb-subj">${h(subjects()[b.slug])}</p>` : ''}
   <a class="vb-bka" href="https://www.exdirect.net/mind/${b.slug}#ref=vibeblog-side-book-${b.slug}"><img src="https://www.exdirect.net/mind/pub/${b.slug}/cover.jpg" width="960" height="1536" alt="${attr(`電子書籍『${t}』の表紙`)}" loading="lazy"><span class="vb-bkb"><b>${h(t)}</b>${b.feature ? `<span class="vb-bkp">${h(b.feature)}</span>` : ''}<span class="vb-bkl">本のページを見る<span>→</span></span></span></a>
 </div>`
 }
