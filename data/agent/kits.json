@@ -1,5 +1,5 @@
 {
-  "_note": "トラッカーに載る OSS のうち、kappstore に当社の日本語導入キットがあるもの。キー=owner/repo（小文字）。リポジトリのページに案内を出す（2026-12-13 kappstore の流入を増やす）。book があれば、同じ OSS の Mind の電子書籍の案内も出す（2026-12-22）",
+  "_note": "トラッカーに載る OSS のうち、kappstore に当社の日本語導入キットがあるもの。キー=owner/repo（小文字）。リポジトリのページに案内を出す（2026-12-13 kappstore の流入を増やす）。book があれば、同じ OSS の Mind の電子書籍の案内も出す（2026-12-22）。キットが無い OSS は book だけでよい（2026-12-25）",
   "wrong-nebula/sculta": {
     "id": "4833890acd97c349",
     "title": "Sculta 日本語導入キット",
@@ -8,6 +8,13 @@
       "slug": "sculta",
       "title": "Sculta 入門",
       "what": "Sculta の導入から、日本語で頼んで部品の3Dを作り、STEP・3MF・STL に書き出すまでを日本語で書いた本です。Claude Code に読ませると、AI が説明しながら一緒に進めます。"
+    }
+  },
+  "jakeschincariol/replica-skill": {
+    "book": {
+      "slug": "replica-skill",
+      "title": "Replica Skillとは",
+      "what": "11個のスキルの入れ方と順番、当社の予約システムのデモを手本に最後まで動かした結果、まねてよいものの線引きを日本語で書いた本です。Claude Code に読ませると、手本にするアプリの機能の表から一緒に作れます。"
     }
   }
 }

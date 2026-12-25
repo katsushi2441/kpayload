@@ -44,7 +44,7 @@ const past = Object.values(archive).filter((r) => r.what && !r.gone && !curSlugs
   .sort((a, b) => b.stars - a.stars)
 const lname = Object.fromEntries(launches.map((l) => [l.slug, `${l.maker} の ${l.name}`]))
 // 当社の日本語導入キットがある OSS（data/agent/kits.json）。リポジトリのページにキットの案内を出す（2026-12-13）
-type Kit = { id: string; title: string; what: string; book?: { slug: string; title: string; what: string } }   // book＝同じ OSS の Mind の電子書籍（2026-12-22）
+type Kit = { id?: string; title?: string; what?: string; book?: { slug: string; title: string; what: string } }   // book＝同じ OSS の Mind の電子書籍（2026-12-22）。キットが無く本だけの OSS は book だけを書く（2026-12-25）
 const kits = JSON.parse(await fs.readFile(path.join(root, 'data', 'agent', 'kits.json'), 'utf8')) as Record<string, Kit>
 const kitOf = (r: Repo): Kit | null => (r.repo.toLowerCase() in kits && !r.repo.startsWith('_') ? kits[r.repo.toLowerCase()] : null)
 
@@ -160,7 +160,7 @@ for (const [r, old] of [...repos.map((x) => [x, false] as const), ...past.map((x
 <dt>★の数</dt><dd>${starLine}</dd>${old && r.last_seen ? `<dt>このトラッカーに載っていた日</dt><dd>${ymd(r.last_seen)}まで（GitHub で★の伸びが大きいOSSとして毎日載せていました）</dd>` : ''}
 <dt>言語</dt><dd>${h(r.lang || '—')}</dd><dt>ライセンス</dt><dd>${h(r.license || '表示なし')}</dd><dt>最後の更新</dt><dd>${ymd(r.pushed)}</dd>
 ${r.desc ? `<dt>本人の説明</dt><dd>${h(r.desc)}</dd>` : ''}</dl><div>${tags(r)}</div></div></section>
-${kitOf(r) ? `<section class="ag-sec"><h2>${h(short(r))}を日本語で使う</h2><div class="ag-cta">${h(kitOf(r)!.what)}<br><a href="https://kappstore.exbridge.jp/app.php?id=${kitOf(r)!.id}#ref=${REF}-kit-${r.slug}">${h(kitOf(r)!.title)}（Kurage App Store）</a></div>${kitOf(r)!.book ? `<div class="ag-cta" style="margin-top:10px">${h(kitOf(r)!.book!.what)}<br><a href="https://www.exdirect.net/mind/${kitOf(r)!.book!.slug}#ref=${REF}-book-${r.slug}">電子書籍『${h(kitOf(r)!.book!.title)}』（X-Direct Kurage Mind）</a></div>` : ''}</section>` : ''}
+${kitOf(r) ? `<section class="ag-sec"><h2>${h(short(r))}を日本語で使う</h2>${kitOf(r)!.id ? `<div class="ag-cta">${h(kitOf(r)!.what!)}<br><a href="https://kappstore.exbridge.jp/app.php?id=${kitOf(r)!.id}#ref=${REF}-kit-${r.slug}">${h(kitOf(r)!.title!)}（Kurage App Store）</a></div>` : ''}${kitOf(r)!.book ? `<div class="ag-cta"${kitOf(r)!.id ? ' style="margin-top:10px"' : ''}>${h(kitOf(r)!.book!.what)}<br><a href="https://www.exdirect.net/mind/${kitOf(r)!.book!.slug}#ref=${REF}-book-${r.slug}">電子書籍『${h(kitOf(r)!.book!.title)}』（X-Direct Kurage Mind）</a></div>` : ''}</section>` : ''}
 ${r.pinned?.memo ? `<section class="ag-sec"><h2>当社で試したこと</h2><div class="ag-box memo"><p>${h(r.pinned.memo)}</p></div></section>` : ''}
 <section class="ag-sec"><h2>会社で使う前に確かめること</h2><div class="ag-box warn"><ul>${(warn.length ? warn : ['README から、外部へ送る作りかどうかは読み取れませんでした。社内の情報を扱う前に、通信先を確かめてください。']).map((w) => `<li>${w}</li>`).join('')}</ul></div></section>
 ${rel.length ? `<section class="ag-sec"><h2>関係する大手の製品</h2><div class="ag-grid">${rel.map((l) => launchCard(l, `r-${r.slug}`)).join('')}</div><p class="note">この OSS の説明に ${rel.map((l) => h(lname[l.slug])).join('・')} の名前が出てきます。大手の製品と同じことを、自分の環境で動かす選択肢です。</p></section>` : ''}
