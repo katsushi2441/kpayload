@@ -80,7 +80,7 @@ const kindOf = (u: string) => (u.match(/\/academic\/(paper|researcher|theme)\//)
 const splitHero = (b: string) => { const i = b.indexOf('</section>'); return i < 0 ? [b, ''] : [b.slice(0, i + 10), b.slice(i + 10)] }
 const shell = (t: string, d: string, u: string, b: string, l: unknown[], ogImage?: string) => {
   const [hero, rest] = splitHero(b)
-  return baseShell(t, d, u, SHARE_CSS + SIDE_CSS + hero + shareBox(t, u, kindOf(u)) + SNS_BAND + withSide(rest, 'academic', `academic-${kindOf(u)}`) + SHARE_JS + KPV_SCRIPT, l, { refPrefix: REF, base: BASE, footerLinks: FOOT, ogImage })
+  return baseShell(t, d, u, SHARE_CSS + SIDE_CSS + hero + shareBox(t, u, kindOf(u)) + SNS_BAND + withSide(rest, 'academic', `academic-${kindOf(u)}`) + SHARE_JS + KPV_SCRIPT, l, { refPrefix: REF, base: BASE, footerLinks: FOOT, ogImage, companyPr: true })
 }
 
 const CSS = `<style>

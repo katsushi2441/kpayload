@@ -20,6 +20,7 @@ import { fileURLToPath } from 'node:url'
 
 import { SITE } from './site'
 import { TODAY, h, attr, shell as baseShell } from './page-shell'
+import { companyPr } from './company-pr'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const outDir = '/home/kojima/work/exbridge_jp/agent'
@@ -99,15 +100,6 @@ const CSS = `<style>
 .ag-share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0;padding:12px 14px;background:#e6f7f3;border:1px solid #bcecd3;border-radius:12px}.ag-share b{font-size:14px;margin-right:4px}
 .ag-x,.ag-copy{display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border-radius:999px;font-weight:800;font-size:14px;text-decoration:none;cursor:pointer;border:1px solid #0a726b}.ag-x{background:#12202f;border-color:#12202f;color:#fff}.ag-copy{background:#fff;color:#0a726b;font-family:inherit}.ag-done{font-size:13px;color:#0a726b;font-weight:700}
 .ag-cta{background:#12202f;color:#e8f1f2;border-radius:14px;padding:18px 20px;font-size:14.5px;line-height:1.85}.ag-cta a{color:#7fe0d4;font-weight:800}
-.ag-kiban{display:flex;flex-wrap:wrap;gap:20px;align-items:center;background:linear-gradient(135deg,#f2fbf9,#e6f4ff);border:2px solid #0a8f85;border-radius:16px;padding:20px;margin-bottom:16px}
-.ag-kiban .pdf{flex:0 0 150px;display:block;border:1px solid #d5dee8;border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(10,60,80,.18);transform:rotate(-2deg)}.ag-kiban .pdf img{width:100%;height:auto;display:block}
-.ag-kiban .tx{flex:1 1 280px;min-width:0}.ag-kiban .k{margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:.08em;color:#0a8f85}.ag-kiban h3{margin:0 0 8px;font-size:21px;line-height:1.45}.ag-kiban p{margin:0 0 12px;font-size:14.5px;line-height:1.85;color:#33414d}
-.ag-btns{display:flex;flex-wrap:wrap;gap:8px}.ag-btns a{display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border-radius:999px;font-weight:800;font-size:14px;text-decoration:none;border:1px solid #0a726b;color:#0a726b;background:#fff}.ag-btns a.main{background:#0a726b;color:#fff}
-.ag-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:14px;margin:8px 0 6px}.ag-shelf a{display:block;text-decoration:none;color:var(--ink);min-width:0}
-.ag-shelf img{width:100%;height:auto;aspect-ratio:5/8;object-fit:cover;border-radius:6px;border:1px solid var(--line);box-shadow:0 4px 12px rgba(18,32,47,.16);display:block;background:#fff;transition:transform .15s}.ag-shelf a:hover img{transform:translateY(-3px)}
-.ag-shelf span{display:block;margin-top:6px;font-size:12.5px;line-height:1.5;font-weight:700;overflow-wrap:anywhere}
-.ag-mindhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px;margin:6px 0 2px}.ag-mindhead b{font-size:17px}.ag-mindhead a{font-size:14px;font-weight:800;color:#00687b}
-@media(max-width:520px){.ag-shelf{grid-template-columns:repeat(4,1fr);gap:8px}.ag-shelf span{font-size:10.5px}.ag-kiban .pdf{flex-basis:110px}}
 @media(max-width:520px){.ag-box dl{grid-template-columns:1fr}.ag-box dd{margin:0 0 6px}}
 </style>`
 
@@ -133,24 +125,7 @@ const repoCard = (r: Repo, ref: string) => `<a class="ag-card" href="${rUrl(r)}#
 const pastCard = (r: Repo, ref: string) => `<a class="ag-card" href="${rUrl(r)}#ref=${REF}-${ref}"><b>${h(short(r))}</b><i>${h(r.name_ja || r.repo)}</i><p>${h(r.what)}</p>`
   + `<div class="meta">★${num(r.stars)}（${ymd(r.checked || r.last_seen || '')}時点）・${ymd(r.created)}公開</div>${tags(r)}</a>`
 const launchCard = (l: Launch, ref: string) => `<a class="ag-card big" href="${pUrl(l)}#ref=${REF}-${ref}"><b>${h(l.name)}</b><i>${h(l.maker)}・${ymd(l.date)}・${h(l.status)}</i><p>${h(l.what)}</p></a>`
-// 当社の PR（2026-12-25 ユーザー「AIエージェント開発トラッカーにも、自社のサイト、サービス、mind、AIシステム基盤、もっとPRしようよ」）。
-// 全ページ共通。変わる数（価格の残り・件数）は書かない
-const PR = [
-  ['AI業務システムを、エンジニアと2日でつくる', '2日(8時間)・愛知県内', '当社の業務システム1つのソースコードを土台に、御社の業務とデータに合わせて、AIから使える業務システムを目の前で一緒に開発します。作ったものはソースコードごと御社に残ります。', 'https://kappstore.exbridge.jp/ai-2days'],
-  ['AI導入のお試し', '名古屋市内の会社さま', '何を作るか決まっていない段階から、現場と帳票を見せていただき、AIで作るべき業務システムをご提案します。初日のヒアリングと提案には費用をいただきません。', `${SITE}/nagoya-system-development.html`],
-  ['Kurage App Store', '買い切りの業務システム', '受発注・在庫・台帳・問い合わせ管理など、当社が作った業務システムを、ソースコードつきの買い切りで販売しています。', 'https://kappstore.exbridge.jp/'],
-  ['AI-IT顧問', '愛知県内の会社さま', '情報システム部門の役割を引き受け、業務のどこに AI を入れるか、どのシステムとつなぐかを一緒に決めて、導入まで進めます。', `${SITE}/ai-it-komon.html`],
-  ['AIだけが仕事する会社', 'エクスブリッジのブログ', '通販の運営、システム開発、販売管理、会計まで、当社が毎日の仕事をチャットで AI に指示して回している仕組みを書いています。', `${SITE}/vibeblog/2026-12-06-ai-dake-ga-shigoto-suru-kaisha.html`],
-]
-const BOOKS = [  // 並べる電子書籍（AI と業務の本）。題名は Mind の本のページの題名の前半
-  ['ai-kiban', 'AIシステム基盤の作り方'], ['copilot-mae', 'Copilot を入れる前に読む本'], ['gas-kikan-renkei', 'GASで社内システムはどこまで作れるのか'],
-  ['it-vendor-fuman', 'ITベンダーへの不満と交渉術'], ['joho-roei-security', '情報漏えいから学ぶ情報セキュリティ'], ['genba-houtei-daichou', 'AI駆動 現場の法定台帳の始め方'],
-  ['ai-jidai-content', 'AIに聞けば済む時代に、売れる電子書籍の条件'], ['it-kakumei-shiawase', 'IT革命で日本は幸せな社会になったのか'],
-]
-const MIND = 'https://www.exdirect.net/mind'
-const KIBAN = (ref: string) => `<div class="ag-kiban"><a class="pdf" href="${SITE}/pdf/ai-system-kiban.pdf#ref=${REF}-${ref}" target="_blank" rel="noopener"><img src="${SITE}/pdf/ai-system-kiban.png" alt="AIシステム基盤の説明資料（A4・1枚）" width="992" height="1404" loading="lazy"></a><div class="tx"><p class="k">ご提案</p><h3>AIシステム基盤を作りませんか</h3><p>Copilot・Gemini・ChatGPT を入れただけでは、業務は自動化されません。AIが受注・メール・会計などの業務システムを直接読んで、書いて、操作できる土台が要ります。話題のOSSも、その土台の部品になります。作り方を A4・1枚の資料と電子書籍にまとめました。</p><div class="ag-btns"><a class="main" href="${SITE}/pdf/ai-system-kiban.pdf#ref=${REF}-${ref}" target="_blank" rel="noopener">資料をPDFで開く（A4・1枚）</a><a href="${MIND}/ai-kiban#ref=${REF}-${ref}">電子書籍『AIシステム基盤の作り方』</a><a href="https://kappstore.exbridge.jp/ai-2days#ref=${REF}-${ref}">エンジニアと2日でつくる</a></div></div></div>`
-const SHELF = (ref: string) => `<div class="ag-mindhead"><b>AIと業務の電子書籍（X-Direct Kurage Mind）</b><a href="${MIND}/#ref=${REF}-${ref}">本をすべて見る →</a></div><div class="ag-shelf">${BOOKS.map(([b, t]) => `<a href="${MIND}/${b}#ref=${REF}-${ref}"><img src="${MIND}/pub/${b}/cover.jpg" alt="電子書籍『${t}』の表紙" width="960" height="1536" loading="lazy"><span>${t}</span></a>`).join('')}</div><p class="note">AI が読める電子書籍です。購入すると届く URL を Claude Code に足すと、AI が本を読んで、本の中のシステムを入れる作業を一緒に進められます。あらゆる業種・事業の本を作り、本の中でその業種の会社を紹介しています（掲載無料）。</p>`
-const cta = (ref: string) => `<section class="ag-sec"><h2>このトラッカーを作っている会社のサービス</h2><div class="ag-cta" style="margin-bottom:12px">「こういうエージェントを、社内のデータを外に出さずに使いたい」という相談を受けています。当社（株式会社エクスブリッジ）は名古屋のシステム開発会社で、話題のOSSを手元のモデルで動くように直して業務に入れるところまでやっています。このトラッカーも、AI が毎日集めて書いています。<a href="${SITE}/contact.php#ref=${REF}-${ref}">相談する</a></div>${KIBAN(ref)}${SHELF(ref)}<div class="ag-grid" style="margin-top:14px">${PR.map(([t, k, d, u]) => `<a class="ag-card" href="${u}#ref=${REF}-${ref}"><b>${t}</b><i>${k}</i><p>${d}</p></a>`).join('')}</div></section>`
+const cta = (ref: string) => companyPr(REF, ref, `「こういうエージェントを、社内のデータを外に出さずに使いたい」という相談を受けています。当社（株式会社エクスブリッジ）は名古屋のシステム開発会社で、話題のOSSを手元のモデルで動くように直して業務に入れるところまでやっています。このトラッカーも、AI が毎日集めて書いています。`)
 const ABOUT = `<p class="note">${NAME}は、GitHub で直近45日に公開されて急に★が増えているAIエージェント関連のリポジトリ、大手の発表、Hacker News で点数の高い記事を毎日集めています。公開から45日を過ぎたリポジトリは「これまでに話題になったOSS」に残し、★の数は順に取り直しています。「手元のモデルでも動く作り」「外部AIのキーが要る」は README の記述から判定したもので、動かして確かめた結果ではありません（当社で試したものだけ「当社で試したこと」を書いています）。最終更新：${h(data.generated_at)}</p>`
 
 // ---------- AI の検索に出典として引かれる形（2026-12-21）。冒頭に答えの1〜2文、見出しの下に出典・最終更新日・件数。全ページ共通

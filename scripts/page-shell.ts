@@ -7,6 +7,7 @@
  *
  * サイト固有の値（footerの並び、計測用のref接頭辞）は呼び出し側から渡す。
  */
+import { companyPr } from './company-pr'
 import { SITE, KURAGE, TRIAL, GA } from './site'
 import { DEMO_CSS } from './demos'
 
@@ -178,7 +179,7 @@ export function kurageAiFab(canonical: string, refPrefix: string, base: string):
 <style>#kai-fab{position:fixed;right:16px;bottom:16px;z-index:99999;display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#12a99f,#0a726b);color:#fff;text-decoration:none;border-radius:999px;padding:8px 18px 8px 8px;box-shadow:0 12px 30px rgba(10,80,75,.35);font-family:"Hiragino Sans","Noto Sans JP",sans-serif;animation:kaiPulse 2.6s ease-in-out infinite}#kai-fab img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 12%;border:2px solid rgba(255,255,255,.85);background:#fff;flex:none}#kai-fab .kai-txt{display:flex;flex-direction:column;line-height:1.2}#kai-fab .kai-txt b{font-size:14px;font-weight:900}#kai-fab .kai-txt i{font-size:10.5px;font-style:normal;opacity:.92}#kai-fab:hover{transform:translateY(-2px)}@keyframes kaiPulse{0%,100%{box-shadow:0 12px 30px rgba(10,80,75,.35)}50%{box-shadow:0 14px 44px rgba(18,169,159,.6)}}@media(max-width:520px){#kai-fab .kai-txt i{display:none}#kai-fab{padding:7px 15px 7px 7px}#kai-fab img{width:40px;height:40px}}</style>`
 }
 
-export type ShellOpts = { refPrefix: string; base: string; footerLinks: string; ogImage?: string; pvTags?: string[]; topLinks?: string }
+export type ShellOpts = { refPrefix: string; base: string; footerLinks: string; ogImage?: string; pvTags?: string[]; topLinks?: string; companyPr?: boolean }
 
 /**
  * Kurage の解説動画レールの差し込み口。中身は kurage.exbridge.jp/kpv_rail.js が
@@ -239,6 +240,7 @@ ${styles()}</head><body>
 <header class="topbar"><a class="brand" href="${SITE}/"><img class="brand-logo" src="${SITE}/images/logo-mark-64.png" alt="" width="32" height="32" loading="eager"><span>株式会社エクスブリッジ</span></a>
 <nav class="toplinks${opts.topLinks ? ' all' : ''}">${opts.topLinks ?? `<a href="${SITE}/ai-development.html">AI開発・活用支援</a><a href="${TRIAL}">AI導入お試し</a><a href="${SITE}/ai-it-komon.html#ref=${opts.refPrefix}-nav">AI-IT顧問</a><a href="${SITE}/ai-sns-komon.html#ref=${opts.refPrefix}-nav">AI-SNS顧問</a><a href="${SITE}/contact.php">相談する</a>`}</nav></header>
 ${body}
+${opts.companyPr ? `<div class="wrap">${companyPr(opts.refPrefix, canonical.replace(/^https?:\/\/[^/]+\//, '').replace(/\.html$/, '').replace(/\/$/, '').replace(/\//g, '-') || 'index')}</div>` : ''}
 ${pvRail(opts.pvTags)}
 <img src="${SITE}/simpletrack.php?t=img&url=${encodeURIComponent(canonical)}" width="1" height="1" alt="" aria-hidden="true" style="position:absolute;left:-9999px">
 ${kurageAiFab(canonical, opts.refPrefix, opts.base)}

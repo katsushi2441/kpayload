@@ -65,7 +65,7 @@ const splitHero = (b: string) => { const i = b.indexOf('</section>'); return i <
 const shell = (t: string, d: string, u: string, b: string, l: unknown[], ogImage?: string, share = '') => {
   const [hero, rest] = splitHero(b)
   const kind = (u.match(/\/shocho\/(m|t|n)\//) || [, 'top'])[1] as string
-  return baseShell(t, d, u, SIDE_CSS + hero + share + SNS_BAND + withSide(rest, 'shocho', `shocho-${kind}`) + SHARE_JS + KPV_SCRIPT, l, { refPrefix: REF, base: BASE, footerLinks: FOOT, ogImage })
+  return baseShell(t, d, u, SIDE_CSS + hero + share + SNS_BAND + withSide(rest, 'shocho', `shocho-${kind}`) + SHARE_JS + KPV_SCRIPT, l, { refPrefix: REF, base: BASE, footerLinks: FOOT, ogImage, companyPr: true })
 }
 
 const CSS = `<style>

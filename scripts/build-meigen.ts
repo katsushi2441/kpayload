@@ -66,7 +66,7 @@ const SHARE_JS = `<script>document.addEventListener('click',function(e){var b=e.
 const splitHero = (b: string) => { const i = b.indexOf('</section>'); return i < 0 ? [b, ''] : [b.slice(0, i + 10), b.slice(i + 10)] }
 const shell = (t: string, d: string, u: string, b: string, l: unknown[], ogImage: string, share = '') => {
   const [hero, rest] = splitHero(b)
-  return baseShell(t, d, u, hero + share + rest + SHARE_JS, l, { refPrefix: REF, base: BASE, footerLinks: FOOT, ogImage })
+  return baseShell(t, d, u, hero + share + rest + SHARE_JS, l, { refPrefix: REF, base: BASE, footerLinks: FOOT, ogImage, companyPr: true })
 }
 
 const CSS = `<style>

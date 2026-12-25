@@ -199,7 +199,7 @@ function og(spec: OgSpec): string {
 const vendOg = new Map<string, string>()
 
 const FOOT = `<a href="${SITE}/profile.html">会社概要</a>　<a href="${BASE}/">${NAME}</a>　<a href="${SITE}/agent/security.html#ref=${REF}-foot">AIエージェントとセキュリティ</a>　<a href="https://kappstore.exbridge.jp/#ref=${REF}-foot">Kurage App Store</a>　<a href="${SITE}/contact.php">お問い合わせ</a>`
-const shell = (t: string, d: string, u: string, b: string, l: unknown[], ogImage: string) => baseShell(t, d, u, b, l, { refPrefix: REF, base: BASE, footerLinks: FOOT, ogImage })
+const shell = (t: string, d: string, u: string, b: string, l: unknown[], ogImage: string) => baseShell(t, d, u, b, l, { refPrefix: REF, base: BASE, footerLinks: FOOT, ogImage, companyPr: true })
 
 const CSS = `<style>
 .hero .kicker::before{content:"";display:inline-block;width:26px;height:30px;margin-right:7px;vertical-align:-9px;background:url(https://kurage.exbridge.jp/images/kurage-mascot-cutout-300.webp) center/contain no-repeat}
