@@ -7007,5 +7007,73 @@
     "answer": "ライセンスは Apache-2.0 なので、商用でも使えます。ライセンス文と著作権表示を残す必要があります。"
    }
   ]
+ },
+ {
+  "name": "Sveltia CMS",
+  "slug": "sveltia-cms",
+  "category": "cms",
+  "featured": false,
+  "funnel": "oss",
+  "summary": "記事をGitのファイルとして持ち、ブラウザやスマホの画面から更新する管理画面です。Netlify CMS・Decap CMSの後継として作られています。",
+  "description": "静的サイトに編集画面を付けるオープンソースです。記事と写真はGitHubなどのリポジトリに入り、データベースも常駐するサーバープログラムも要りません。画面は初めから日本語で、ブラウザの言語に合わせて切り替わります。Decap CMSの設定ファイルはほぼそのまま読めます。日本のサイトでは、朝の記事のファイル名が前日になる、夜の記事が公開ページで翌日になる、改行が消えるといった問題が出るため、設定で直して使います。",
+  "license": "MIT",
+  "licenseTier": "osi",
+  "japaneseStatus": "5.22.0で画面の文言2,195件のうち2,186件が日本語でした。設定は要らず、日本語のブラウザで開くと日本語になります。",
+  "officialUrl": "https://sveltiacms.app/en/",
+  "githubUrl": "https://github.com/sveltia/sveltia-cms",
+  "stars": 3224,
+  "language": "JavaScript",
+  "buyUrl": "https://kappstore.exbridge.jp/app.php?id=399997940451403d",
+  "sourceLpName": "Sveltia CMS 日本語導入キット",
+  "useCases": [
+   {
+    "text": "会社のお知らせを担当者がスマホから更新する"
+   },
+   {
+    "text": "施工実績や採用情報を写真つきで足していく"
+   },
+   {
+    "text": "Decap CMS・Netlify CMSのサイトを後継に移す"
+   },
+   {
+    "text": "制作会社がお客様に更新できるサイトを納める"
+   }
+  ],
+  "keywords": [
+   {
+    "text": "sveltia cms"
+   },
+   {
+    "text": "sveltia cms 日本語"
+   },
+   {
+    "text": "sveltia cms 使い方"
+   },
+   {
+    "text": "decap cms 移行"
+   },
+   {
+    "text": "netlify cms 後継"
+   }
+  ],
+  "faqs": [
+   {
+    "question": "日本語で使えますか？",
+    "answer": "使えます。日本語のブラウザで開けば、設定をしなくても日本語で出ます。当社が5.22.0で数えたところ、2,195件のうち2,186件が日本語でした。Decap CMSで書いていた locale: 'ja' は効きません。"
+   },
+   {
+    "question": "日付が1日ずれるのはなぜですか？",
+    "answer": "ファイル名の日付が既定では世界標準時で付くため、日本の朝9時より前に書くと前日になります。slug の timezone を local にすると直ります。GitHub PagesのJekyllでは、夜の記事が翌日の表示になる問題もあり、公開日の項目に input_timezone: Asia/Tokyo を足します。"
+   },
+   {
+    "question": "Decap CMSから移れますか？",
+    "answer": "多くの場合、読み込みの1行を差し替えると画面が開きます。当社のDecap CMS用の設定はそのまま読めました。Git Gatewayでログインしているサイトなどは、公式の文書によるとそのままでは移れません。"
+   },
+   {
+    "question": "サーバーは必要ですか？",
+    "answer": "サイトはGitHub Pagesが配信します。担当者がGitHubでログインするための小さな中継だけ、置き場所が要ります。当社のキットでは、いま借りているレンタルサーバーに置けるPHP 1ファイルにしました。"
+   }
+  ],
+  "lpUrl": "https://kappstore.exbridge.jp/app.php?id=399997940451403d"
  }
 ]

@@ -22,6 +22,9 @@ try {
 } catch {
   harvested = []
 }
+// 同じ slug が手作りのカタログにあれば、手作りを正とする（自動収集の古い文で上書きしない・2026-12-25）
+const handmade = new Set(catalog.map((item) => String(item.slug)))
+harvested = harvested.filter((item) => !handmade.has(String(item.slug)))
 catalog.push(...harvested)
 
 // 検索結果での題名・説明文の上書き（slug → {seoTitle, summary}）。

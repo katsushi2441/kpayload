@@ -31,6 +31,7 @@ export const KAPP_KITS: Record<string, KappKit> = {
   freescout: { id: '6d0e2c491e4170da', label: 'FreeScout 日本語導入キットを見る' },
   billionmail: { id: '495b5aca4ee119db', label: 'BillionMail 日本語導入キットを見る' },
   'decap-cms': { id: 'a3b60acb11b65f47', label: 'Decap CMS 日本語導入キットを見る' },
+  'sveltia-cms': { id: '399997940451403d', label: 'Sveltia CMS 日本語導入キットを見る', price: '税込5,500円（オンプレミス）', article: 'https://exbridge.jp/vibeblog/2026-12-25-sveltia-cms-nihongo-dounyu-kit.html' },
   'krayin-crm': { id: '11e7c1d9a83d1ca3', label: 'Krayin CRM 日本語導入キットを見る', article: 'https://exbridge.jp/vibeblog/2026-09-02-krayin-japanese-merged.html' },
   docuseal: { id: 'f543c9cbd613871b', label: 'DocuSeal 日本語導入キット（電子契約・VPS編）を見る', price: '税込5,500円（オンプレミス）' },
   'ohif-viewer': { id: '0bb3640c5a9b243d', label: 'OHIF Viewer＋Orthanc 日本語導入キット（参考閲覧用）を見る', price: '税込5,500円（オンプレミス）', setupOnly: true, setupUrl: 'https://kappstore.exbridge.jp/ai-2days-ohif' },
