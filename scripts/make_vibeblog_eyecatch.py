@@ -22,7 +22,7 @@
 使い方:
   python3 scripts/make_vibeblog_eyecatch.py            # 無いものだけ作る
   python3 scripts/make_vibeblog_eyecatch.py --force    # 全部作り直す
-  python3 scripts/make_vibeblog_eyecatch.py --only <slug>
+  python3 scripts/make_vibeblog_eyecatch.py --only <slug>[,<slug>…]
   python3 scripts/make_vibeblog_eyecatch.py --deploy   # 作ったものを exbridge.jp/images/vibeblog/ へ（FTPは1接続）
   python3 scripts/make_vibeblog_eyecatch.py --sync     # サーバーに無いものだけ送る（deploy.sh vibeblog が呼ぶ）
 
@@ -368,7 +368,7 @@ def main():
     if a.sync:
         sync(); return
     os.makedirs(OUT, exist_ok=True)
-    posts = [p for p in load_posts() if not a.only or p["slug"] == a.only]
+    posts = [p for p in load_posts() if not a.only or p["slug"] in a.only.split(",")]
     keys = json.load(open(KEYS, encoding="utf-8")) if os.path.exists(KEYS) else {}
     if not keys:   # 初回：今ある画像の材料を記録するだけ（全部を作り直さない）
         keys = {p["slug"]: input_key(p) for p in load_posts() if os.path.exists(os.path.join(OUT, p["slug"] + ".png"))}

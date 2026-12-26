@@ -126,11 +126,17 @@ const copyScript = `<script>
 })();
 </script>`
 
+// 追記の日・本文以外を直した日・公開日のうち、いちばん新しい日
+function lastMod(p: { date: string, updated: string, modified?: string }): string {
+  return [p.date, p.updated, p.modified || ''].filter(Boolean).sort().pop() || ''
+}
+
 type Post = {
   slug: string
   src: 'articles' | 'blog'
   date: string
   updated: string        // 追記した日（frontmatter の updated。無ければ空）
+  modified: string       // 題名など本文以外を直した日（frontmatter の modified）。「追記」とは出さず、lastmod と dateModified だけに使う
   title: string          // 記事の見出し（h1）
   seoTitle: string       // <title> 用の短い題
   description: string
@@ -232,6 +238,8 @@ async function load(dir: 'articles' | 'blog'): Promise<Post[]> {
       slug, src: dir, date, title,
       // 追記した記事は updated に日付を書く。dateModified とサイトマップの lastmod に使う（2026-11-14）
       updated: fmGet(fm, 'updated').slice(0, 10),
+      // 題名だけ直した記事は modified に日付を書く。本文に「追記」とは出さない（2026-12-27 題名を検索語に直した89本）
+      modified: fmGet(fm, 'modified').slice(0, 10),
       seoTitle: fmGet(fm, 'seo_title') || title,
       description: fmGet(fm, 'description'),
       headKeyword: fmGet(fm, 'head_keyword'),
@@ -687,7 +695,7 @@ function postHtml(p: Post, idx: number): string {
   const ld = [{
     '@context': 'https://schema.org', '@type': 'BlogPosting', '@id': `${url}#article`,
     headline: p.title, description: desc, url, inLanguage: 'ja',
-    datePublished: p.date || undefined, dateModified: p.updated || p.date || undefined,
+    datePublished: p.date || undefined, dateModified: lastMod(p) || undefined,
     keywords: [p.headKeyword, ...p.topics].filter(Boolean).join(', '),
     articleSection: SECTION[p.src],
     wordCount: p.chars,
@@ -1182,7 +1190,7 @@ const sm = `<?xml version="1.0" encoding="UTF-8"?>
 <url><loc>${BASE}/</loc><lastmod>${TODAY}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
 <url><loc>${BASE}/mcp</loc><lastmod>${TODAY}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
 ${ossPosts.length ? `<url><loc>${BASE}/oss.html</loc><lastmod>${ossPosts[0].date || TODAY}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>` : ''}
-${posts.map((p) => `<url><loc>${BASE}/${p.slug}.html</loc><lastmod>${p.updated || p.date || TODAY}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`).join('\n')}
+${posts.map((p) => `<url><loc>${BASE}/${p.slug}.html</loc><lastmod>${lastMod(p) || TODAY}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`).join('\n')}
 </urlset>`
 await fs.writeFile(path.join(distRoot, 'sitemap.xml'), sm, 'utf8')
 
