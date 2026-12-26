@@ -56,7 +56,7 @@
   "summary": "課題、サイクル、モジュール、文書をまとめて管理するオープンソースのプロジェクト管理基盤です。",
   "description": "Backlog、Jira、Linearなどの代替候補になるセルフホスト型プロジェクト管理です。公式日本語UIを持ち、Kurageでは日本向け導入キットを公開しています。",
   "license": "AGPL-3.0",
-  "japaneseStatus": "公式日本語UIあり。Plane JP Deployment Kitを公開。",
+  "japaneseStatus": "公式の日本語UIあり（v1.5.3 で文言3,939件すべてに日本語。見出し・日付・管理画面・メールは英語のまま）。Plane JP Deployment Kitを公開。",
   "officialUrl": "https://plane.so",
   "githubUrl": "https://github.com/makeplane/plane",
   "lpUrl": "https://kurage.exbridge.jp/backlog-plane.php",
