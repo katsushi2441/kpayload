@@ -92,7 +92,7 @@ THEMES = [
      dict(bg="#f4f8f7", ink="#10302b", accent="#0e8a72", soft="#d5ece6", label="実測と検証")),
     ("oss",    r"OSS|オープンソース|GitHub|日本語化|fork|MIT|BSD",
      dict(bg="#f5f9f1", ink="#1f3312", accent="#4c8a1e", soft="#e1efd4", label="OSSを仕事に")),
-    ("ai",     r"AI|LLM|モデル|Claude|Codex|gemma|Qwen|エージェント|判断",
+    ("ai",     r"AI|LLM|モデル|Claude|Codex|Copilot|ChatGPT|Gemini|gemma|Qwen|エージェント|判断",
      dict(bg="#f7f5fc", ink="#2a1f4d", accent="#6d4fc2", soft="#e7e1f7", label="AIと仕事")),
     ("biz",    r"経営|営業|EC|売上|事業|顧問|受託|内製",
      dict(bg="#fbf8ef", ink="#3a2e0e", accent="#b0860d", soft="#f2e8c9", label="経営と実務")),
