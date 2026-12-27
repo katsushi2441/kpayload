@@ -43,9 +43,9 @@ type Content = { title: string; description: string; lead: string; sections: Arr
   checklist: string[]; faqs: Array<{ q: string; a: string }>; _generated: string }
 const CONTENT = new Map<string, Content>()
 type Daikou = { mode?: 'part'; title?: string; take: string[]; send: string; get: string; ng: string; who: string[] }
-type NewWork = Daikou & { name: string; q: string; vol?: number; cat: string; title: string; lead: string; test?: boolean; faqs: Array<[string, string]> }
+type NewWork = Daikou & { kind?: 'shien'; name: string; q: string; vol?: number; cat: string; title: string; lead: string; test?: boolean; faqs: Array<[string, string]> }
 type Gyoushu = { name: string; slug?: string; title: string; lead: string; h: string; p: string; work: string[]; ng: string }
-let DAI: { base: Record<string, Daikou>; new: Record<string, NewWork>; gyoushu: Record<string, Gyoushu>; cats: Record<string, string> } = { base: {}, new: {}, gyoushu: {}, cats: {} }
+let DAI: { base: Record<string, Daikou>; new: Record<string, NewWork>; gyoushu: Record<string, Gyoushu>; busho: Record<string, Gyoushu>; cats: Record<string, string> } = { base: {}, new: {}, gyoushu: {}, busho: {}, cats: {} }
 const paras = (t: string) => t.split(/\n\n+/).map((x) => `<p class="keep">${h(x)}</p>`).join('')
 const STORE = 'https://kappstore.exbridge.jp/app.php?id='
 /** 題名・h1の先頭に置く語。実測の検索語が無い業務は「〇〇の外注・代行」 */
@@ -326,7 +326,108 @@ const CAD_TEST = `<section class="sec"><div class="wrap">
   <p class="keep">1回目の3枚は、こちらのミスで寸法の桁が100倍に印字されていました。AIは穴の大きさとつり合わないことに気づき、「作図の前に確認が必要」と報告しています。実際の仕事でも、おかしな寸法は黙って直さず、一覧にしてお尋ねします。</p>
 </div></section>`
 
+/** 外注を減らす進め方（2026-12-27 利用者の指示「企業側には、AI-IT顧問契約でアウトソーシングを減らしましょう、AIに業務をやらせましょう」） */
+const SAKUGEN = 'outsourcing-sakugen'
+function reduceSection(slug: string): string {
+  const st = ['いま外に出している仕事を、発注先・件数・頻度と一緒に書き出す', '手順が決まっていて毎月ある仕事から、AIで試す。最初は当社が代行して、仕上がりを確かめていただく',
+    `固まったやり方を、御社の中で動く仕組みにする（<a href="${KOMON}?ref=outsourcing-${h(slug)}">AI-IT顧問契約</a>・月16時間・税別16万円）`, 'その仕事の外注を減らす。人にしかできない仕事だけを、外に残す']
+  return `<section class="sec sec-tint"><div class="wrap">
+  <h2>アウトソーシングを<span class="ac">減らす進め方</span></h2>
+  <div class="steps">${st.map((t, k) => `<div class="step"><span class="sn">${k + 1}</span><p>${t}</p></div>`).join('')}</div>
+  <p class="keep" style="margin-top:14px">AIは間違えることがあります。仕組みにしたあとも、できあがりを人が確かめる所は残します。${slug === SAKUGEN ? '' : `<a href="${BASE}/${SAKUGEN}.html">人に外注する場合との違いはこちら</a>。`}</p>
+</div></section>`
+}
+const bushoLinks = (not?: string) => Object.entries(DAI.busho).filter(([k]) => k !== not).map(([k, g]) => `<a href="${BASE}/busho-${k}.html">${h(g.name)}</a>`).join('／')
+
+/** 部署別（外注を発注している担当の方へ） */
+function bushoPage(key: string, g: Gyoushu, all: Gyomu[]): string {
+  const slug = `busho-${key}`; const url = `${BASE}/${slug}.html`
+  const names = g.work.map((x) => workName(x, all))
+  const desc = `${g.name}が人材サービスや在宅の方に外注してきた${names.slice(0, 4).join('・')}などの仕事を、AIに任せて、アウトソーシングを減らします。${g.ng}株式会社エクスブリッジ（名古屋・全国対応）。`
+  const fq = [
+    { q: `${g.name}では、どの仕事からAIに任せればよいですか？`, a: `毎月必ずあり、手順が決まっていて、間違いに気づきやすい仕事からです。${g.name}では「${names[0]}」「${names[1]}」が始めやすい候補です。` },
+    { q: 'いま契約している外注先は、すぐにやめる必要がありますか？', a: 'ありません。契約の更新の時期に合わせ、AIでやり方が固まった仕事から順に減らす進め方をおすすめしています。' },
+    { q: 'AIに任せられない仕事はありますか？', a: g.ng }, ...COMMON_FAQ]
+  const body = EXTRA_CSS + `<main class="lp">
+${heroHtml(g.name, `${g.name}で外注を発注している方へ`, `${h(g.name)}が外に出してきた仕事を、<br><em>AIに任せましょう</em>`, g.lead, slug, `${g.name}の業務`)}
+<section class="sec"><div class="wrap"><h2>${h(g.h)}</h2><p class="keep">${h(g.p)}</p></div></section>
+<section class="sec sec-tint"><div class="wrap"><h2>AIに任せられる<span class="ac">仕事</span></h2>
+<div class="wk">${g.work.map((x) => `<a href="${BASE}/${x}.html"><b>${h(workName(x, all))}</b>${h(daikouOf(x).take[0])}ところから。できあがるのは、${h(daikouOf(x).get)}。</a>`).join('')}</div>
+<p class="keep" style="margin-top:14px"><strong>AIに任せないこと</strong>：${h(g.ng)}</p></div></section>
+${reduceSection(slug)}
+${waysSection('その作業', slug)}
+${faqHtml(fq)}
+<section class="sec"><div class="wrap">${finalCta(`${g.name}の業務`, slug)}
+  <p class="rel">ほかの部署: ${bushoLinks(key)}</p>
+  <p class="rel">業種から探す: ${Object.keys(DAI.gyoushu).map((k) => `<a href="${BASE}/${gySlug(k)}.html">${h(DAI.gyoushu[k].name)}</a>`).join('／')}</p>
+</div></section></main>`
+  return shell(g.title, desc, url, body, ldFor(`${g.name}のアウトソーシングの見直し`, desc, url, fq, g.name), `${SITE}/images/ogp/outsourcing-${slug}.png?v=2`)
+}
+
+/** 説明ページ: アウトソーシングを減らす */
+function sakugenPage(all: Gyomu[]): string {
+  const url = `${BASE}/${SAKUGEN}.html`
+  const title = 'アウトソーシングを減らす｜在宅・人材サービスへの外注をAIに任せる'
+  const desc = '人材サービスや在宅の方に外注してきたパソコンの仕事を、AIに任せてアウトソーシングを減らす進め方。人に外注する場合との違い、AIに任せられない仕事、AI-IT顧問契約での進め方をまとめました。株式会社エクスブリッジ（名古屋・全国対応）。'
+  const rows: Array<[string, string, string]> = [
+    ['仕事の説明', '担当の方が替わるたびに、やり方を説明し直す', '過去の書類とやり取りをAIに読ませる。手順は文書で残り、次も同じ形で仕上がる'],
+    ['量の波', '忙しい月は人が足りず、少ない月も契約は続く', '件数が増えても、同じ手順で動く'],
+    ['情報の扱い', '資料を、社外の方のパソコンに渡す', '御社の中か、当社のサーバーの中で処理する形を選べる'],
+    ['確かめ方', 'できあがりを見て、直しを頼む', '迷った所と食い違いを一覧で受け取る。最後に人が見る所は残す'],
+    ['残る仕事', '―', '電話・訪問・現場の仕事、資格の要る仕事、決めることは、人の仕事として残る']]
+  const fq = [
+    { q: 'いま契約している代行会社や派遣は、どうすればよいですか？', a: '契約の途中でやめる必要はありません。更新の時期に合わせ、AIでやり方が固まった仕事から順に減らす進め方をおすすめしています。' },
+    { q: '社員の仕事が増えませんか？', a: '入力や転記の作業は減ります。できあがりを確かめる仕事は残りますが、AIが迷った所と食い違いを一覧にするので、見る所は絞られます。' },
+    { q: '何から始めればよいですか？', a: 'いま外に出している仕事を、発注先・件数・頻度と一緒に書き出してください。その中から、手順が決まっていて毎月ある仕事を1つ選び、見本を見せていただければ、できること・できないことをお返事します。' },
+    { q: 'すべての外注をなくせますか？', a: 'なくせません。電話に出る、現場に行く、資格が要る、相手と交渉して決める、といった仕事は人の仕事です。減らせるのは、パソコンの前で手順どおりに進める仕事です。' }, ...COMMON_FAQ]
+  const body = EXTRA_CSS + `<main class="lp">
+${heroHtml('アウトソーシングを減らす', '総務・人事・購買・技術で、外注を発注している方へ', `外に出してきた仕事を、<br><em>AIに任せましょう</em>`, '入力、転記、図面、資料づくり。どの業界でも、パソコンでできる仕事を、人材サービスや在宅の方に外注してきました。その多くは、AIでできるようになっています。エクスブリッジのAI自動化のノウハウを御社に入れて、アウトソーシングを減らしましょう。', SAKUGEN, '外注している業務')}
+<section class="sec"><div class="wrap"><h2>人に外注する場合と、<span class="ac">AIに任せる場合</span></h2>
+<div class="tw"><table><tr><th></th><td><strong>人に外注する</strong></td><td><strong>AIに任せる</strong></td></tr>
+${rows.map(([a, b, c]) => `<tr><th>${h(a)}</th><td>${h(b)}</td><td>${h(c)}</td></tr>`).join('')}</table></div>
+<p class="keep">外注そのものが悪いわけではありません。人にしか頼めない仕事は、これからも外に頼むことになります。見直したいのは、手順が決まっているのに、毎月人に頼み続けている仕事です。</p></div></section>
+${reduceSection(SAKUGEN)}
+<section class="sec"><div class="wrap"><h2>部署から、任せられる仕事を見る</h2>
+<div class="wk">${Object.entries(DAI.busho).map(([k, g]) => `<a href="${BASE}/busho-${k}.html"><b>${h(g.name)}</b>${g.work.slice(0, 4).map((x) => h(workName(x, all))).join('・')}</a>`).join('')}</div></div></section>
+${faqHtml(fq)}
+<section class="sec"><div class="wrap">${finalCta('外注している業務', SAKUGEN)}
+  <p class="rel">業種から探す: ${Object.keys(DAI.gyoushu).map((k) => `<a href="${BASE}/${gySlug(k)}.html">${h(DAI.gyoushu[k].name)}</a>`).join('／')}</p>
+</div></section></main>`
+  return shell(title, desc, url, body, ldFor('アウトソーシングの見直し', desc, url, fq, 'アウトソーシングを減らす'), `${SITE}/images/ogp/outsourcing-${SAKUGEN}.png?v=2`)
+}
+
+/** 支援の型（請ける側の方へ。できあがりを納めるのでなく、一緒に進める） */
+function shienPage(slug: string, w: NewWork, all: Gyomu[]): string {
+  const url = `${BASE}/${slug}.html`
+  const desc = `${w.name}。${w.take.join('。')}。お渡しするのは、${w.get}。株式会社エクスブリッジ（名古屋・全国対応）。`
+  const fq = [...w.faqs.map(([q, a]) => ({ q: /[？?]$/.test(q) || !/(か|は)$/.test(q) ? q : `${q}？`, a })),
+    { q: '費用はいくらですか？', a: '1回だけの相談は、内容を伺ってお見積りします。続けて一緒に進める場合は、AI-IT顧問契約（月16時間・税別160,000円）の中で行います。' }, COMMON_FAQ[2]]
+  const body = EXTRA_CSS + `<main class="lp">
+${heroHtml(w.name, 'フリーランス・在宅で仕事を請けている方へ', `${h(w.q)}。<br>いまの仕事にAIを入れるところを、<em>一緒に進めます</em>`, w.lead, slug, w.name)}
+<section class="sec sec-tint"><div class="wrap">
+  <h2>当社が<span class="ac">一緒にすること</span></h2>
+  <div class="steps">${w.take.map((t, k) => `<div class="step"><span class="sn">${k + 1}</span><p>${h(t)}</p></div>`).join('')}</div>
+  <div class="scope"><div><b>見せていただくもの</b>${h(w.send)}</div><div><b>お渡しするもの</b>${h(w.get)}</div><div class="ng"><b>当社がしないこと</b>${h(w.ng)}</div></div>
+</div></section>
+<section class="sec"><div class="wrap">
+  <h2>頼み方は2つあります</h2>
+  <div class="two">
+    <div><h3>1回だけ相談する</h3><p>いまの仕事を1つ見せていただき、画面を見ながら、任せる作業と決まりの設定を一緒に決めます。</p><p><strong>費用</strong>：内容を伺って、お見積りします。</p></div>
+    <div><h3>続けて一緒に進める</h3><p>請ける仕事が増えてきたら、台帳や確かめる仕組みまで一緒に作ります。</p><p><strong>費用</strong>：<a href="${KOMON}?ref=outsourcing-${h(slug)}">AI-IT顧問契約</a>（月16時間・税別16万円）の中で行います。</p></div>
+  </div>
+</div></section>
+${faqHtml(fq)}
+<section class="sec"><div class="wrap"><div class="final">
+    <img src="https://kurage.exbridge.jp/images/kurage-mascot-cutout.png" alt="" width="88" height="88" loading="lazy">
+    <div><h2>いまの仕事を、1つ見せてください</h2><p>AIに任せられる所と、人が見る所を、先にお返事します。</p></div>
+    <a class="btn-fill" href="${contactUrl(w.name, slug)}">相談する</a></div>
+  <p class="rel">外注を発注している会社の方は: <a href="${BASE}/${SAKUGEN}.html">アウトソーシングを減らす</a>　<a href="${BASE}/">…全${all.length + Object.keys(DAI.new).length}業務</a></p>
+</div></section></main>`
+  return shell(w.title, desc, url, body, ldFor(w.name, desc, url, fq, w.name), `${SITE}/images/ogp/outsourcing-${slug}.png?v=2`)
+}
+
 function newWorkPage(slug: string, w: NewWork, all: Gyomu[]): string {
+  if (w.kind === 'shien') return shienPage(slug, w, all)
   const url = `${BASE}/${slug}.html`
   const desc = `${w.name}をAIで引き受けます。${w.take.join('。')}。お返しするのは、${w.get}。株式会社エクスブリッジ（名古屋・全国対応）。`
   const fq = [...w.faqs.map(([q, a]) => ({ q: /[？?]$/.test(q) || !/(か|は)$/.test(q) ? q : `${q}？`, a })), ...COMMON_FAQ]
@@ -357,6 +458,7 @@ ${heroHtml(g.name, `${g.name}の会社の方へ`, `${h(g.name)}の外注仕事�
 <section class="sec sec-tint"><div class="wrap"><h2>引き受ける<span class="ac">仕事</span></h2>
 <div class="wk">${g.work.map((x) => `<a href="${BASE}/${x}.html"><b>${h(workName(x, all))}</b>${h(daikouOf(x).take[0])}ところから。お返しするのは、${h(daikouOf(x).get)}。</a>`).join('')}</div>
 <p class="keep" style="margin-top:14px"><strong>引き受けないこと</strong>：${h(g.ng)}</p></div></section>
+${reduceSection(slug)}
 ${waysSection('その作業', slug)}
 ${faqHtml(fq)}
 <section class="sec"><div class="wrap">${finalCta(`${g.name}の業務`, slug)}
@@ -433,8 +535,8 @@ ${faqHtml(fq)}
 
 function indexPage(all: Gyomu[]): string {
   const nw = Object.entries(DAI.new); const n = all.length + nw.length
-  const title = `業務の代行をAIで｜データ入力・商品登録・図面のCAD化など全${n}業務`
-  const desc = `外注やフリーランスに出しているパソコンの仕事を、AIで引き受けて、できあがりを納めます。データ入力、商品登録、図面のCAD化、文字起こし、受注入力、資料作成など${n}業務。業種からも探せます。株式会社エクスブリッジ（名古屋・全国対応）。`
+  const title = `アウトソーシングをAIに｜外注していた入力・図面・資料づくりなど全${n}業務`
+  const desc = `人材サービスや在宅の方に外注してきたパソコンの仕事を、AIに任せて、アウトソーシングを減らしましょう。当社が代行して確かめ、御社の中の仕組みにします。データ入力、商品登録、図面のCAD化、文字起こし、受注入力、資料作成など${n}業務。業種からも探せます。株式会社エクスブリッジ（名古屋・全国対応）。`
   const cats: Array<[string, string]> = [...Object.entries(DAI.cats), ...Object.entries(EXTRA.cats)]
   const list = cats.map(([k, v]) => ({ v, items: [
     ...nw.filter(([, w]) => w.cat === k).map(([slug, w]) => ({ slug, name: w.name, q: w.q })),
@@ -445,12 +547,19 @@ function indexPage(all: Gyomu[]): string {
     { q: 'Services as Software とは何ですか？', a: 'ソフトを貸すのではなく、仕事そのものをAIでこなし、済んだ結果を納める事業の形です。お客様はソフトの使い方を覚えずに、いつもの外注と同じように頼めます。' }, ...COMMON_FAQ]
   const body = EXTRA_CSS + `<main class="lp">
 <section class="hero"><div class="wrap hero-in">
-  <div class="hero-txt"><span class="badge">● 外注・フリーランスに出している仕事のある会社へ</span>
-    <h1>パソコンの前の仕事を、<br><em>AIで引き受けます</em></h1>
-    <p class="lead">入力する、写す、分ける、下書きする。人を雇うか、外に頼むしかなかった仕事を、エクスブリッジがAIでこなし、できあがりを納めます。新しいソフトを覚える必要はありません。</p>
-    <div class="cta-row"><a class="btn-fill" href="${contactUrl('頼みたい業務', 'index')}">見本を見せて相談する</a><a class="btn-ghost" href="#work">業務から探す</a></div></div>
+  <div class="hero-txt"><span class="badge">● 総務・人事・購買・技術で、外注を発注している方へ</span>
+    <h1>外に出してきた仕事を、<br><em>AIに任せましょう</em></h1>
+    <p class="lead">入力する、写す、分ける、下書きする。人材サービスや在宅の方に外注してきたパソコンの仕事は、AIでできるようになりました。エクスブリッジのAI自動化のノウハウを御社に入れて、アウトソーシングを減らしましょう。</p>
+    <div class="cta-row"><a class="btn-fill" href="${contactUrl('外注している業務', 'index')}">外注している仕事を相談する</a><a class="btn-ghost" href="${BASE}/${SAKUGEN}.html">減らす進め方を見る</a></div></div>
   <div class="hero-chr"><img src="https://kurage.exbridge.jp/images/kurage-mascot-cutout.png" alt="Kurageさん" width="150" height="150" loading="eager"><p><strong>Kurage</strong><br>エクスブリッジのAI。読んで、打って、下書きするのが仕事です。</p></div>
 </div></section>
+<section class="sec"><div class="wrap"><h2>お立場に合わせて、<span class="ac">2つの入口</span>があります</h2>
+  <div class="two">
+    <div><h3>外注を発注している会社の方へ</h3><p>AI-IT顧問契約で、アウトソーシングを減らしましょう。いま外に出している仕事を、御社の中でAIが進める形に変えます。最初は当社が代行して、仕上がりを確かめていただけます。</p><p><a href="${BASE}/${SAKUGEN}.html">アウトソーシングを減らす進め方</a>／<a href="${KOMON}?ref=outsourcing-index">AI-IT顧問契約</a></p></div>
+    <div><h3>フリーランス・在宅で仕事を請けている方へ</h3><p>請けている仕事にAIを入れるところを、一緒に進めます。同じ時間で、より多くの仕事を、確かめながら進められるようになります。</p><p><a href="${BASE}/claude-code-dounyu.html">Claude Code の導入支援</a>／<a href="${BASE}/daikou-gaisha.html">代行会社・BPOの方へ</a></p></div>
+  </div></div></section>
+<section class="sec sec-tint"><div class="wrap"><h2>部署から探す</h2>
+<div class="wk">${Object.entries(DAI.busho).map(([k, g]) => `<a href="${BASE}/busho-${k}.html"><b>${h(g.name)}</b>${g.work.slice(0, 4).map((x) => h(workName(x, all))).join('・')}</a>`).join('')}</div></div></section>
 <section class="sec"><div class="wrap"><h2>業種から探す</h2>
 <div class="wk">${Object.entries(DAI.gyoushu).map(([k, g]) => `<a href="${BASE}/${gySlug(k)}.html"><b>${h(g.name)}</b>${g.work.slice(0, 4).map((x) => h(workName(x, all))).join('・')}</a>`).join('')}</div></div></section>
 <section class="sec sec-tint" id="work"><div class="wrap"><h2>業務から探す（全${n}業務）</h2>
@@ -459,6 +568,7 @@ ${list.map((c) => `<h3>${h(c.v)}</h3>
 <p style="margin-top:10px"><a href="${BASE}/rpa.html">RPAとの違いはこちら（RPAツールを買う前に）</a></p></div></section>
 <section class="sec"><div class="wrap"><h2>引き受けない仕事</h2>
 <p class="keep">税務の申告、社会保険の手続き、許認可の申請、契約の法的な判断など、資格の要る仕事は引き受けません。その手前の、入力と整理までを行います。電話に出る、荷物を運ぶ、現場で測るといった、その場に人が要る仕事もできません。</p></div></section>
+${reduceSection('index')}
 ${waysSection('その作業', 'index')}
 <section class="sec"><div class="wrap"><h2>アウトソーシング・BPO・代行の違い</h2>
 <div class="tw"><table>
@@ -477,7 +587,7 @@ ${faqHtml(fq)}
       { '@type': 'ListItem', position: 1, name: '株式会社エクスブリッジ', item: `${SITE}/` },
       { '@type': 'ListItem', position: 2, name: 'AIで引き受ける業務', item: `${BASE}/` }] },
   ]
-  return shell(title, desc, `${BASE}/`, body, ld, `${SITE}/images/ogp/outsourcing-index.png?v=2`)
+  return shell(title, desc, `${BASE}/`, body, ld, `${SITE}/images/ogp/outsourcing-index.png?v=3`)
 }
 
 function rpaPage(all: Gyomu[]): string {
@@ -550,9 +660,11 @@ async function run() {
   }
   for (const [k, w] of Object.entries(DAI.new)) await fs.writeFile(path.join(out, `${k}.html`), newWorkPage(k, w, all))
   for (const [k, g] of Object.entries(DAI.gyoushu)) await fs.writeFile(path.join(out, `${gySlug(k)}.html`), gyoushuPage(k, g, all))
+  for (const [k, g] of Object.entries(DAI.busho)) await fs.writeFile(path.join(out, `busho-${k}.html`), bushoPage(k, g, all))
+  await fs.writeFile(path.join(out, `${SAKUGEN}.html`), sakugenPage(all))
   await fs.writeFile(path.join(out, 'index.html'), indexPage(all))
   await fs.writeFile(path.join(out, 'rpa.html'), rpaPage(all))
-  const urls = [`${BASE}/`, `${BASE}/rpa.html`, ...all.map((g) => `${BASE}/${g.slug}.html`), ...Object.keys(DAI.new).map((k) => `${BASE}/${k}.html`), ...Object.keys(DAI.gyoushu).map((k) => `${BASE}/${gySlug(k)}.html`)]
+  const urls = [`${BASE}/`, `${BASE}/rpa.html`, ...all.map((g) => `${BASE}/${g.slug}.html`), ...Object.keys(DAI.new).map((k) => `${BASE}/${k}.html`), ...Object.keys(DAI.gyoushu).map((k) => `${BASE}/${gySlug(k)}.html`), ...Object.keys(DAI.busho).map((k) => `${BASE}/busho-${k}.html`), `${BASE}/${SAKUGEN}.html`]
   const sm = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`
   await fs.writeFile(path.join(out, 'sitemap.xml'), sm)
   console.log(`outsourcing: ${all.length + Object.keys(DAI.new).length}業務 + ${Object.keys(DAI.gyoushu).length}業種 + index + sitemap`)
