@@ -483,7 +483,7 @@ ${combosFor(cap.key).length ? `<section><div class="panel">
 ${outsFor(cap.key).length ? `<section><div class="panel">
 <h2>${h(cap.label)}まわりの業務を外注している方へ</h2>
 <p>代行や外注に出している業務を、AIの仕組みとして社内に作る場合の比較です。外注のままがいい場合も書いています。</p>
-<div class="cat-grid">${outsFor(cap.key).map((g) => `<a class="cat-card" href="${SITE}/outsourcing/${attr(g.slug)}.html?ref=ai-system-c-${attr(cap.key)}"><b>${h(g.name)}</b><span>${h(g.q ? g.q + 'を探す前に' : '外注する前に')}</span></a>`).join('')}</div>
+<div class="cat-grid">${outsFor(cap.key).map((g) => `<a class="cat-card" href="${SITE}/outsourcing/${attr(g.slug)}.html?ref=ai-system-c-${attr(cap.key)}"><b>${h(g.name)}</b><span>${h(g.q ? g.q + 'をAIで引き受けます' : 'AIで引き受けます')}</span></a>`).join('')}</div>
 </div></section>` : ''}
 <section><div class="panel">
 <h2>${h(cap.label)}のオープンソース、まずどれを見ればよいですか？</h2>

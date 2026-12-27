@@ -349,7 +349,7 @@ const LPS: Lp[] = [
     .map((x: any) => ({ url: `${SITE}/solution/${x.slug}.html`, label: x.kind === 'industry' ? '業種別の導入' : '業務別の導入',
       name: x.name, note: `${x.name}の業務を、オープンソースと自社サーバーで仕組みにする進め方と費用`, words: lpWords(x.name) })),
   ...(await fs.readFile(path.join(process.cwd(), 'data', 'outsourcing-list.json'), 'utf8').then((s) => JSON.parse(s)).catch(() => []))
-    .map((x: any) => ({ url: `${SITE}/outsourcing/${x.slug}.html`, label: '外注している業務を社内で', name: x.name,
+    .map((x: any) => ({ url: `${SITE}/outsourcing/${x.slug}.html`, label: 'この仕事をAIで引き受けます', name: x.name,
       note: (x.auto || `${x.name}を外注せず、社内の仕組みで回す方法`).slice(0, 66), words: lpWords(x.name), strict: true })),
 ]
 // 業種×業務のページ（/solution/<業種>/<業務>.html・527本）へのリンク（2026-11-06）。

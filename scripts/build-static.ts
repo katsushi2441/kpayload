@@ -305,7 +305,7 @@ ${body}
 ${pvRailHtml(pvTags)}
 <img src="${publicBase}/simpletrack.php?t=img&url=${encodeURIComponent(canonical)}" width="1" height="1" alt="" aria-hidden="true" style="position:absolute;left:-9999px">
 ${exbAbout('exb-about-kurage-oss')}
-<footer><div class="wrap"><div class="footer-links"><a href="${catalogBase}/">OSS一覧</a><a href="https://exbridge.jp/outsourcing/">業務のAI自動化</a><a href="${publicBase}/vibe-oss.html">OSSのバイブコーディング・カスタマイズ</a><a href="https://exbridge.jp/ai-development.html?ref=kurage-oss">AI開発・活用支援</a><a href="https://exbridge.jp/nagoya-system-development.html?ref=kurage-oss">AI導入お試し</a><a href="https://exbridge.jp/ai-system/?ref=kurage-oss">AIでできること</a><a href="${PROTO}/?ref=kurage-oss">触れるデモ一覧</a><a href="https://kappstore.exbridge.jp/?ref=kurage-oss">オンプレミスの業務システム（Kurage App Store）</a><a href="https://exbridge.jp/system-development-cost.html?ref=kurage-oss-cost">業務システムの受託開発（名古屋・概算見積無料）</a><a href="https://exbridge.jp/">株式会社エクスブリッジ</a><a href="https://exbridge.jp/leaflet.html?ref=kurage-oss-leaflet">会社案内リーフレット（PDF・印刷可）</a></div><p>Kurage Payload CMSは、業務OSSの選定、日本語導入、バイブコーディングによる自社向けカスタマイズを案内するカタログです。</p></div></footer>
+<footer><div class="wrap"><div class="footer-links"><a href="${catalogBase}/">OSS一覧</a><a href="https://exbridge.jp/outsourcing/">業務の代行をAIで</a><a href="${publicBase}/vibe-oss.html">OSSのバイブコーディング・カスタマイズ</a><a href="https://exbridge.jp/ai-development.html?ref=kurage-oss">AI開発・活用支援</a><a href="https://exbridge.jp/nagoya-system-development.html?ref=kurage-oss">AI導入お試し</a><a href="https://exbridge.jp/ai-system/?ref=kurage-oss">AIでできること</a><a href="${PROTO}/?ref=kurage-oss">触れるデモ一覧</a><a href="https://kappstore.exbridge.jp/?ref=kurage-oss">オンプレミスの業務システム（Kurage App Store）</a><a href="https://exbridge.jp/system-development-cost.html?ref=kurage-oss-cost">業務システムの受託開発（名古屋・概算見積無料）</a><a href="https://exbridge.jp/">株式会社エクスブリッジ</a><a href="https://exbridge.jp/leaflet.html?ref=kurage-oss-leaflet">会社案内リーフレット（PDF・印刷可）</a></div><p>Kurage Payload CMSは、業務OSSの選定、日本語導入、バイブコーディングによる自社向けカスタマイズを案内するカタログです。</p></div></footer>
 </body></html>`
 }
 
@@ -335,7 +335,7 @@ function ownProductsStrip(): string {
 ${P.map(([n, d, u]) => `<a class="own-card" href="${u}"><b>${h(n)}</b><span>${h(d)}</span></a>`).join('')}
 </div>
 <p class="sub">業務システムのオンプレミス版は <a href="https://kappstore.exbridge.jp/?ref=oss-strip">Kurage App Store</a>、
-外注をAI自動化に置き換える相談は <a href="https://exbridge.jp/outsourcing/?ref=oss-strip">業務のAI自動化</a> へ。</p>
+外注している仕事をAIに頼みたいときは <a href="https://exbridge.jp/outsourcing/?ref=oss-strip">業務の代行をAIで</a> へ。</p>
 </section>`
 }
 

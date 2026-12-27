@@ -8,9 +8,11 @@
  *
  * なぜ作るか（2026-09-06 実測）:
  *   外注先を探す語には実需要がある（SNS運用代行 14,800/指数63・経理代行 1,600/
- *   入札882〜4,684円・記帳代行 1,900）。当社は代行会社ではなく
- *   「外注をやめて、その業務のAI自動化を社内に作る」側。提供の実体は
- *   AI-IT顧問契約（月16時間・税別16万円）で、ai-it-komon.html と同一。
+ *   入札882〜4,684円・記帳代行 1,900）。
+ *   **2026-12-27 から、当社がAIで代行する（済んだ仕事を納める）窓口にした**（利用者の指示
+ *   「代行会社じゃありませんってもう書かなくていい。代行できる」）。頼み方は2つ：代行（見積り）と、
+ *   仕組みごと社内に作る（AI-IT顧問契約・月16時間・税別16万円）。引き受ける範囲は data/outsourcing-daikou.yaml。
+ *   業務の外注先を探す会社が業種から入れるように、業種別のページも同じ場所に作る。
  *   業務ごとに『外注するとどうなるか／AIで自動化するとどうなるか』を
  *   具体で書き分ける（データは data/outsourcing-list.json。発明しない）。
  *
@@ -19,6 +21,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import YAML from 'yaml'
 
 import { SITE, KURAGE } from './site'
 import { shell as baseShell, TODAY } from './page-shell'
@@ -39,6 +42,10 @@ let EXTRA: Extra = { cats: {}, products: {}, items: {} }
 type Content = { title: string; description: string; lead: string; sections: Array<{ h: string; p: string }>
   checklist: string[]; faqs: Array<{ q: string; a: string }>; _generated: string }
 const CONTENT = new Map<string, Content>()
+type Daikou = { mode?: 'part'; title?: string; take: string[]; send: string; get: string; ng: string; who: string[] }
+type NewWork = Daikou & { name: string; q: string; vol?: number; cat: string; title: string; lead: string; test?: boolean; faqs: Array<[string, string]> }
+type Gyoushu = { name: string; slug?: string; title: string; lead: string; h: string; p: string; work: string[]; ng: string }
+let DAI: { base: Record<string, Daikou>; new: Record<string, NewWork>; gyoushu: Record<string, Gyoushu>; cats: Record<string, string> } = { base: {}, new: {}, gyoushu: {}, cats: {} }
 const paras = (t: string) => t.split(/\n\n+/).map((x) => `<p class="keep">${h(x)}</p>`).join('')
 const STORE = 'https://kappstore.exbridge.jp/app.php?id='
 /** 題名・h1の先頭に置く語。実測の検索語が無い業務は「〇〇の外注・代行」 */
@@ -49,7 +56,7 @@ const isOut = (g: Gyomu) => /代行|外注|アウトソーシング|データ化
 const SHELL = {
   refPrefix: 'outsourcing',
   base: BASE,
-  footerLinks: `<a href="${SITE}/leaflet.html?ref=exbridge-outsourcing-leaflet">会社案内リーフレット（PDF・印刷可）</a>／<a href="${BASE}/">業務のAI自動化一覧</a>／<a href="${KOMON}">AI-IT顧問契約</a>／<a href="${SITE}/ai-development.html">AI開発・活用支援</a>／<a href="${KURAGE}/khojokin.php/?ref=exbridge-outsourcing">補助金ナビ（いま出せる補助金を条件で探す）</a>／<a href="${SITE}/contact.php">相談する</a>／<a href="${SITE}/system-development-cost.html?ref=exbridge-outsourcing-cost">業務システムの受託開発（名古屋・概算見積無料）</a>`,
+  footerLinks: `<a href="${SITE}/leaflet.html?ref=exbridge-outsourcing-leaflet">会社案内リーフレット（PDF・印刷可）</a>／<a href="${BASE}/">AIで引き受ける業務の一覧</a>／<a href="${KOMON}">AI-IT顧問契約</a>／<a href="${SITE}/ai-development.html">AI開発・活用支援</a>／<a href="${KURAGE}/khojokin.php/?ref=exbridge-outsourcing">補助金ナビ（いま出せる補助金を条件で探す）</a>／<a href="${SITE}/contact.php">相談する</a>／<a href="${SITE}/system-development-cost.html?ref=exbridge-outsourcing-cost">業務システムの受託開発（名古屋・概算見積無料）</a>`,
 }
 const shell = (t: string, d: string, u: string, b: string, l: unknown[], ogImage?: string) =>
   baseShell(t, d, u, b, l, { ...SHELL, ogImage })
@@ -154,6 +161,20 @@ const EXTRA_CSS = `<style>
 .pm img,.pm video{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .pc{display:block;font-size:12.5px;color:#55697a;padding:9px 12px 12px;line-height:1.6}
 .pnote{font-size:13.5px;font-weight:700;color:#0a726b;margin-top:14px}
+/* 引き受ける範囲（2026-12-27） */
+.scope{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.scope div{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.75;color:#37485a}
+.scope b{display:block;color:var(--tld);font-size:13px;margin-bottom:4px}
+.scope .ng{border-color:#e3e9ee;background:#fafbfc}.scope .ng b{color:#5b6b7a}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.two>div{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:18px 20px;font-size:14.5px;line-height:1.8;color:#37485a}
+.two h3{margin:0 0 6px;font-size:17px;color:var(--tld);border:0;padding:0}.two p{margin:0 0 6px}
+.wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wk a{display:block;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:#37485a;font-size:13.5px;line-height:1.7}
+.wk a:hover{border-color:var(--tl)}.wk b{display:block;color:var(--tld);font-size:15.5px;margin-bottom:3px}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}.shots figure{margin:0}
+.shots img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}.shots figcaption{font-size:12.5px;color:var(--mut);margin-top:5px}
+@media(max-width:760px){.scope,.two,.wk,.shots{grid-template-columns:minmax(0,1fr)}}
 /* レスポンシブ */
 @media(max-width:860px){.proofgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-in{flex-direction:column}.hero-chr{flex-basis:auto;width:100%;display:flex;gap:14px;align-items:center;text-align:left}.vs{grid-template-columns:1fr}.vs-arrow{transform:rotate(90deg);padding:2px 0}.price{flex-direction:column}.price-main{flex-basis:auto}}
 @media(max-width:560px){.proofgrid{grid-template-columns:1fr}.proofhead{padding-right:0;min-height:0}.proofchar{position:static;display:block;margin:0 auto 6px;width:90px;height:90px}.proofbubble{position:static;display:table;margin:0 auto 10px}.proofbubble::after{display:none}.final{flex-direction:column;text-align:center}.final p{margin-bottom:6px}.cols{columns:1}}
@@ -213,56 +234,162 @@ ${cards.map((c) => `<a class="pcard" href="${c.href}"${c.media.startsWith('<vide
 </div></section>`
 }
 
-function faqs(g: Gyomu) {
-  const c = CONTENT.get(g.slug)
-  if (c) {
-    return [...c.faqs,
-      { q: '費用はいくらですか？', a: 'AI-IT顧問契約と同一です。月16時間・税別160,000円（1時間あたり10,000円）。仕組みの構築も、その後の改善も、この時間の中で行います。' },
-      { q: '対応地域は？', a: 'オンサイトは名古屋市内、Zoom・リモート作業の組み合わせで進めます。仕組みの構築自体はリモートで完結することがほとんどです。' }]
-  }
+const contactUrl = (name: string, slug: string) => `${SITE}/contact.php?topic=daikou&amp;kw=${encodeURIComponent(name)}&amp;ref=outsourcing-${slug}#form`
+const workName = (slug: string, all: Gyomu[]) => DAI.new[slug]?.name ?? all.find((x) => x.slug === slug)!.name
+const daikouOf = (slug: string): Daikou => DAI.new[slug] ?? DAI.base[slug]
+const gySlug = (k: string) => DAI.gyoushu[k].slug ?? k
+const gyKey = (k: string) => (k === 'jimu-daikou' ? 'jimu-daikou-gaisha' : k)
+
+/** 引き受けること → いただくもの・お返しするもの・引き受けないこと */
+function scopeSection(name: string, d: Daikou): string {
+  return `<section class="sec sec-tint"><div class="wrap">
+  <h2>当社が<span class="ac">AIで引き受けること</span></h2>
+  <div class="steps">${d.take.map((t, k) => `<div class="step"><span class="sn">${k + 1}</span><p>${h(t)}</p></div>`).join('')}</div>
+  <div class="scope"><div><b>送っていただくもの</b>${h(d.send)}</div><div><b>お返しするもの</b>${h(d.get)}</div><div class="ng"><b>引き受けないこと</b>${h(d.ng)}</div></div>
+  <p class="keep" style="margin-top:14px">AIは間違えることがあります。できあがりは人が元の資料と見比べ、迷った所を一覧にしてお渡しします。</p>
+</div></section>`
+}
+
+/** 頼み方は2つ（代行・仕組みごと） */
+function waysSection(name: string, slug: string, auto?: string): string {
+  return `<section class="sec"><div class="wrap">
+  <h2>頼み方は2つあります</h2>
+  <div class="two">
+    <div><h3>代行で頼む</h3><p>材料を送っていただき、当社が${h(name)}をして、できあがりをお返しします。社内に新しいソフトを入れる必要はありません。</p><p><strong>費用</strong>：見本と件数を見て、お見積りします。</p></div>
+    <div><h3>仕組みごと社内に作る</h3><p>${auto ? `${h(auto)}。` : '代行で固まったやり方を、御社の中で動くシステムにします。'}毎月の件数が多い会社に向いています。</p><p><strong>費用</strong>：<a href="${KOMON}?ref=outsourcing-${h(slug)}">AI-IT顧問契約</a>（月16時間・税別16万円）の中で作ります。</p></div>
+  </div>
+</div></section>
+<section class="sec sec-tint"><div class="wrap">
+  <h2>始めるまでの流れ</h2>
+  <div class="steps">${['見本を1つ送っていただく。社名や個人名は消したもので構いません', 'できること・できないことと、見積りをお返しする', '少ない量で試し、できあがりを見ていただく', '決まった日に、決まった形で続ける'].map((t, k) => `<div class="step"><span class="sn">${k + 1}</span><p>${t}</p></div>`).join('')}</div>
+</div></section>`
+}
+
+const COMMON_FAQ = [
+  { q: '費用はいくらですか？', a: '代行は、見本と件数を見てお見積りします。同じ件数でも、原稿の状態や確かめる項目で手間が変わるためです。仕組みごと社内に作る場合は、AI-IT顧問契約（月16時間・税別160,000円）の中で行います。' },
+  { q: '社外に出せない情報が入っています。', a: 'AIの処理を、当社のサーバーの中だけで行う形を選べます。いただく項目を減らす、名前を番号に置き換えるといった方法も含めて、始める前に取り扱いを書面で決めます。' },
+  { q: '名古屋の会社でなくても頼めますか？', a: '頼めます。データのやり取りで進むので、全国から受け付けています。' },
+]
+
+function finalCta(name: string, slug: string): string {
+  return `<div class="final">
+    <img src="https://kurage.exbridge.jp/images/kurage-mascot-cutout.png" alt="" width="88" height="88" loading="lazy">
+    <div><h2>${h(name)}の見本を、1つ見せてください</h2>
+    <p>できること・できないことを、先にお返事します。</p></div>
+    <a class="btn-fill" href="${contactUrl(name, slug)}">この仕事を相談する</a>
+  </div>`
+}
+
+const faqHtml = (fq: Array<{ q: string; a: string }>) => `<section class="sec"><div class="wrap">
+  <h2>よくあるご質問</h2>
+  <div class="faqs">${fq.map((x) => `<details><summary>${h(x.q)}</summary><p>${h(x.a)}</p></details>`).join('\n')}</div>
+</div></section>`
+
+function ldFor(name: string, desc: string, url: string, fq: Array<{ q: string; a: string }>, crumb: string) {
   return [
-    { q: `${g.name}の外注・代行と、AI自動化は何が違いますか？`,
-      a: `外注は毎月・毎件の費用が続き、社内にノウハウが残りません。AI自動化は、${g.auto}。作った仕組みは御社の資産になり、件数が増えても費用はほぼ増えません。` },
-    { q: '費用はいくらですか？', a: 'AI-IT顧問契約と同一です。月16時間・税別160,000円（1時間あたり10,000円）。仕組みの構築も、その後の改善も、この時間の中で行います。' },
-    { q: 'どのくらいで動きますか？', a: 'まず1か月目に最小構成を動かし、実データで検証しながら広げます。当社自身が同じ型の自動化（記事作成・動画生成・バナー量産・データ判定）を社内で毎日運用しており、ゼロからの研究開発ではありません。' },
-    { q: `${g.name}を完全に無人化できますか？`, a: 'しません。判断や承認は人に残す設計にします。AIが下書き・分類・転記を行い、人は確認と例外対応に集中する形が、事故なく続く形だと考えています。' },
-    ...(g.keep ? [{ q: `${g.name}は、外注のままのほうがいい場合もありますか？`, a: `あります。${g.keep}` }] : []),
-    { q: '対応地域は？', a: 'オンサイトは名古屋市内、Zoom・リモート作業の組み合わせで進めます。仕組みの構築自体はリモートで完結することがほとんどです。' },
+    { '@context': 'https://schema.org', '@type': 'Service', name: `${name}（AIによる代行）`, serviceType: name, description: desc, url,
+      provider: { '@id': `${SITE}/#organization` }, areaServed: { '@type': 'Country', name: '日本' } },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: fq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '株式会社エクスブリッジ', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'AIで引き受ける業務', item: `${BASE}/` },
+      { '@type': 'ListItem', position: 3, name: crumb, item: url }] },
   ]
+}
+
+function heroHtml(crumb: string, badge: string, h1: string, leadText: string, slug: string, name: string): string {
+  return `<nav class="crumb wrap" aria-label="パンくず"><a href="${SITE}/">株式会社エクスブリッジ</a> / <a href="${BASE}/">AIで引き受ける業務</a> / ${h(crumb)}</nav>
+<section class="hero"><div class="wrap hero-in">
+  <div class="hero-txt">
+    <span class="badge">● ${h(badge)}</span>
+    <h1>${h1}</h1>
+    <p class="lead">${h(leadText)}</p>
+    <div class="cta-row"><a class="btn-fill" href="${contactUrl(name, slug)}">見本を見せて相談する</a>
+    <a class="btn-ghost" href="${BASE}/">ほかの業務を見る</a></div>
+  </div>
+  <div class="hero-chr">
+    <img src="https://kurage.exbridge.jp/images/kurage-mascot-cutout.png" alt="Kurageさん" width="150" height="150" loading="eager">
+    <p><strong>Kurage</strong><br>エクスブリッジのAI。読んで、打って、下書きするのが仕事です。</p>
+  </div>
+</div></section>`
+}
+
+const whoLinks = (d: Daikou) => d.who.map(gyKey).map((k) => `<a href="${BASE}/${gySlug(k)}.html">${h(DAI.gyoushu[k].name)}</a>`).join('／')
+
+/** CADの試験（2026-12-27）。画像と数字は exbridge_jp/outputs/cad_test・cad_test2 の実物 */
+const CAD_TEST = `<section class="sec"><div class="wrap">
+  <h2>試験の結果：画像から起こした寸法が、<span class="ac">正解と一致しました</span></h2>
+  <p class="keep">寸法をくじで決めたプレートの図面を6枚作り、傾きと汚れを付けて、紙をスキャンしたような画像にしました。正解を知らないAIに画像だけを渡し、DXFを作らせた結果です。</p>
+  <div class="shots"><figure><img src="${SITE}/images/outsourcing/cad-scan.jpg" alt="傾きと汚れのあるプレートの図面の画像" loading="lazy"><figcaption>渡した画像（試験用に当社が作った図面）</figcaption></figure>
+  <figure><img src="${SITE}/images/outsourcing/cad-dxf.png" alt="AIが作ったDXFを描いた図" loading="lazy"><figcaption>AIが作ったDXF</figcaption></figure></div>
+  <div class="tw"><table><tr><th>外形・角R・穴の径と位置・切り欠き</th><td>6枚とも正解と一致</td></tr><tr><th>試していないもの</th><td>建築の平面図・組立図・手書きの図面・かすれた古い図面</td></tr></table></div>
+  <p class="keep">1回目の3枚は、こちらのミスで寸法の桁が100倍に印字されていました。AIは穴の大きさとつり合わないことに気づき、「作図の前に確認が必要」と報告しています。実際の仕事でも、おかしな寸法は黙って直さず、一覧にしてお尋ねします。</p>
+</div></section>`
+
+function newWorkPage(slug: string, w: NewWork, all: Gyomu[]): string {
+  const url = `${BASE}/${slug}.html`
+  const desc = `${w.name}をAIで引き受けます。${w.take.join('。')}。お返しするのは、${w.get}。株式会社エクスブリッジ（名古屋・全国対応）。`
+  const fq = [...w.faqs.map(([q, a]) => ({ q: /[？?]$/.test(q) || !/(か|は)$/.test(q) ? q : `${q}？`, a })), ...COMMON_FAQ]
+  const near = Object.entries(DAI.new).filter(([k, x]) => k !== slug && (x.cat === w.cat || x.who.some((a) => w.who.includes(a)))).slice(0, 8)
+  const body = EXTRA_CSS + `<main class="lp">
+${heroHtml(w.name, `${w.q}をお探しの方へ`, `${h(w.q)}を、AIで。<br>${h(w.name)}は<em>エクスブリッジが引き受けます</em>`, w.lead, slug, w.name)}
+${scopeSection(w.name, w)}
+${w.test ? CAD_TEST : ''}
+${waysSection(w.name, slug)}
+${faqHtml(fq)}
+<section class="sec"><div class="wrap">${finalCta(w.name, slug)}
+  <p class="rel">この仕事が多い業種: ${whoLinks(w)}</p>
+  <p class="rel">近い業務: ${near.map(([k, x]) => `<a href="${BASE}/${k}.html">${h(x.name)}</a>`).join('／')}　<a href="${BASE}/">…全${all.length + Object.keys(DAI.new).length}業務</a></p>
+</div></section></main>`
+  return shell(w.title, desc, url, body, ldFor(w.name, desc, url, fq, w.name), `${SITE}/images/ogp/outsourcing-${slug}.png?v=2`)
+}
+
+function gyoushuPage(key: string, g: Gyoushu, all: Gyomu[]): string {
+  const slug = gySlug(key); const url = `${BASE}/${slug}.html`
+  const names = g.work.map((x) => workName(x, all))
+  const desc = `${g.name}の会社が外注している${names.slice(0, 4).join('・')}などの作業を、AIで引き受けて、できあがりを納めます。${g.ng}株式会社エクスブリッジ（名古屋・全国対応）。`
+  const fq = [
+    { q: `${g.name}では、どの作業から頼めばよいですか？`, a: `毎月必ずあり、手順が決まっていて、間違いに気づきやすい作業からです。${g.name}では「${names[0]}」「${names[1]}」が始めやすい候補です。` },
+    { q: '引き受けられない仕事はありますか？', a: g.ng }, ...COMMON_FAQ]
+  const body = EXTRA_CSS + `<main class="lp">
+${heroHtml(g.name, `${g.name}の会社の方へ`, `${h(g.name)}の外注仕事を、<br><em>AIで引き受けます</em>`, g.lead, slug, `${g.name}の業務`)}
+<section class="sec"><div class="wrap"><h2>${h(g.h)}</h2><p class="keep">${h(g.p)}</p></div></section>
+<section class="sec sec-tint"><div class="wrap"><h2>引き受ける<span class="ac">仕事</span></h2>
+<div class="wk">${g.work.map((x) => `<a href="${BASE}/${x}.html"><b>${h(workName(x, all))}</b>${h(daikouOf(x).take[0])}ところから。お返しするのは、${h(daikouOf(x).get)}。</a>`).join('')}</div>
+<p class="keep" style="margin-top:14px"><strong>引き受けないこと</strong>：${h(g.ng)}</p></div></section>
+${waysSection('その作業', slug)}
+${faqHtml(fq)}
+<section class="sec"><div class="wrap">${finalCta(`${g.name}の業務`, slug)}
+  <p class="rel">ほかの業種: ${Object.keys(DAI.gyoushu).filter((k) => k !== key).map((k) => `<a href="${BASE}/${gySlug(k)}.html">${h(DAI.gyoushu[k].name)}</a>`).join('／')}</p>
+</div></section></main>`
+  return shell(g.title, desc, url, body, ldFor(`${g.name}の業務代行`, desc, url, fq, g.name), `${SITE}/images/ogp/outsourcing-${slug}.png?v=2`)
+}
+
+function faqs(g: Gyomu) {
+  const c = CONTENT.get(g.slug); const d = DAI.base[g.slug]
+  return [
+    { q: `${g.name}は、どこまで引き受けてもらえますか？`, a: `${d.take.join('。')}。ここまでを引き受けます。引き受けないのは、${d.ng}。` },
+    ...(c?.faqs ?? []), ...COMMON_FAQ]
 }
 
 function page(g: Gyomu, all: Gyomu[]): string {
   const c = CONTENT.get(g.slug)
-  const title = c ? c.title : isOut(g) ? `${lead(g)}を探す前に｜AIで社内に自動化する方法と費用`
-    : `${lead(g)}をAIで自動化する方法と費用｜外注する前に`
-  const desc = c ? c.description : `${isOut(g) ? `${lead(g)}を探している方へ。` : `${lead(g)}を外注するか迷っている方へ。`}${g.auto}。外注のままのほうがいい場合も正直に書きます。構築はAI-IT顧問契約（月16時間・税別16万円）の中で行い、仕組みは御社の資産になります。名古屋のAIシステム開発会社エクスブリッジ。`
+  const d = DAI.base[g.slug]; const part = d.mode === 'part'
+  const title = d.title ?? (part ? `${lead(g)}の前後の作業をAIで引き受けます` : `${lead(g)}をAIで引き受けます${lead(g).includes(g.name) ? '' : `｜${g.name}`}`) + '｜エクスブリッジ'
+  const desc = `${g.name}をAIで引き受けます。${d.take.join('。')}。お返しするのは、${d.get}。仕組みごと社内に作ることもできます。株式会社エクスブリッジ（名古屋・全国対応）。`
   const url = `${BASE}/${g.slug}.html`
   const same = all.filter((x) => x.slug !== g.slug && g.cat && x.cat === g.cat)
   const rel = (same.length ? same : all.filter((x) => x.slug !== g.slug)).slice(0, 12)
   const catName = (g.cat && EXTRA.cats[g.cat]) || ''
   const own = (g.own ?? []).filter((id) => EXTRA.products[id])
   const fq = faqs(g)
-  const contact = `${SITE}/contact.php?subject=${encodeURIComponent(g.name + 'のAI自動化の相談')}`
 
   const body = EXTRA_CSS + `<main class="lp">
-<nav class="crumb wrap" aria-label="パンくず"><a href="${SITE}/">株式会社エクスブリッジ</a> / <a href="${BASE}/">業務のAI自動化</a> / ${h(g.name)}</nav>
+${heroHtml(g.name, isOut(g) ? `${lead(g)}をお探しの方へ` : `${lead(g)}を外に頼みたい方へ`, `${h(lead(g))}を、AIで。<br>${h(g.name)}${part ? 'の<em>下ごしらえと後処理を引き受けます</em>' : 'は<em>エクスブリッジが引き受けます</em>'}`, c ? c.lead : `${g.name}を、AIと人の確認で引き受けます。`, g.slug, g.name)}
 
-<section class="hero"><div class="wrap hero-in">
-  <div class="hero-txt">
-    <span class="badge">● ${h(lead(g))}${isOut(g) ? 'をお探しの方へ' : 'を外注する前に'}</span>
-    <h1>${isOut(g) ? `${h(lead(g))}を探す前に。<br>${h(g.name)}は<em>AIで自動化</em>して社内に残せます。`
-      : `${h(lead(g))}を、<br><em>AIで自動化</em>して社内に残す。`}</h1>
-    <p class="lead">${c ? h(c.lead) : `外注は毎月・毎件の費用が続き、社内に何も残りません。
-    同じ業務を、<strong>AIの仕組みとして御社の中に作る</strong>選択肢があります。`}</p>
-    <div class="chips"><span class="chip">構築費は月額に込み</span><span class="chip">成果物は御社の資産</span><span class="chip">件数が増えても費用ほぼ一定</span></div>
-    <div class="cta-row"><a class="btn-fill" href="${contact}">いまの回し方を聞かせてください</a>
-    <a class="btn-ghost" href="${KOMON}?ref=outsourcing-${h(g.slug)}">AI-IT顧問契約とは</a></div>
-  </div>
-  <div class="hero-chr">
-    <img src="https://kurage.exbridge.jp/images/kurage-mascot-cutout.png" alt="Kurageさん" width="150" height="150" loading="eager">
-    <p><strong>Kurage</strong><br>エクスブリッジのAI。この下の実物は、ぜんぶ私たちが毎日動かしています。</p>
-  </div>
-</div></section>
+${scopeSection(g.name, d)}
+
+${waysSection(g.name, g.slug, g.auto)}
 
 ${c ? c.sections.map((x, k) => `<section class="sec${k % 2 ? ' sec-tint' : ''}"><div class="wrap">
   <h2>${h(x.h)}</h2>
@@ -273,146 +400,84 @@ ${c ? c.sections.map((x, k) => `<section class="sec${k % 2 ? ' sec-tint' : ''}">
   <div class="price-body">${c.checklist.map((x) => `<div class="ck">${h(x)}</div>`).join('')}</div>
 </div></section>` : ''}
 
-<section class="sec"><div class="wrap">
-  <h2>外注と、AI自動化。<span class="ac">同じ業務</span>でこれだけ違う</h2>
-  <div class="vs">
-    <div class="vs-card vs-out">
-      <div class="vs-head">いままで — ${h(g.name)}を外注する</div>
-      <div class="vs-row x">${h(g.outsourced)}</div>
-      <div class="vs-row x">件数が増えるほど、費用も増える</div>
-      <div class="vs-row x">品質は外注先のスタッフ次第</div>
-      <div class="vs-row x">契約をやめれば、翌月から何も残らない</div>
-    </div>
-    <div class="vs-arrow" aria-hidden="true">➜</div>
-    <div class="vs-card vs-ai">
-      <div class="vs-head">これから — AIの仕組みを社内に作る</div>
-      <div class="vs-row o">${h(g.auto)}</div>
-      <div class="vs-row o">件数が10倍でも、追加費用はほぼ増えない</div>
-      <div class="vs-row o">判断・承認は人に残す。事故なく続く形</div>
-      <div class="vs-row o">仕組み・コード・手順が御社の資産に残る</div>
-    </div>
-  </div>
-</div></section>
-
 <section class="sec sec-tint"><div class="wrap">
-  <h2>作る仕組み — <span class="ac">${h(g.name)}</span>の場合</h2>
+  <h2>社内に作る場合の仕組み — <span class="ac">${h(g.name)}</span>の場合</h2>
   <div class="steps">
     ${g.steps.map((st, k) => `<div class="step"><span class="sn">${k + 1}</span><p>${h(st)}</p></div>`).join('')}
   </div>
 </div></section>
 
 ${g.keep || own.length ? `<section class="sec"><div class="wrap">
-  ${g.keep ? `<h2>外注のままがいい場合も、あります</h2>
+  ${g.keep ? `<h2>仕組みを作らないほうがいい場合</h2>
   <p class="keep">${h(g.keep)}</p>
-  <p class="keep">どちらが合うかは、いまの件数・費用・社内の人手で決まります。相談の段階で、外注のままが合理的ならそう言います。</p>` : ''}
+  <p class="keep">どちらが合うかは、件数と社内の人手で決まります。見本を見たときに、向いているほうをお伝えします。</p>` : ''}
   ${own.length ? `<h2>土台にする当社の製品</h2>
   <p class="keep">ゼロから作らず、当社が作って販売している次のシステムを土台にします。</p>
   <ul class="own">${own.map((id) => `<li><a href="${STORE}${id}&amp;ref=outsourcing-${h(g.slug)}">${h(EXTRA.products[id])}</a></li>`).join('')}</ul>` : ''}
 </div></section>` : ''}
 
-<section class="sec"><div class="wrap">
-  <h2>費用 — <span class="ac">AI-IT顧問契約</span>と同一です</h2>
-  <div class="price">
-    <div class="price-main"><span class="p-num">16<small>万円</small></span><span class="p-sub">月16時間・税別<br>（1時間あたり10,000円）</span></div>
-    <div class="price-body">
-      <div class="ck">${h(g.name)}の自動化の構築も、その後の改善も、この時間の中で行います</div>
-            <div class="ck">成果物（仕組み・コード・手順）はすべて御社に帰属</div>
-      <div class="ck">提供はこの業務に限らず、ITでできることをひととおり</div>
-      <p class="p-note">詳しい条件は<a href="${KOMON}?ref=outsourcing-${h(g.slug)}">AI-IT顧問契約のページ</a>へ。オンサイトは名古屋市内、Zoom・リモートの組み合わせで進めます。</p>
-    </div>
-  </div>
-</div></section>
-
 ${proofSection(g.slug)}
 
-<section class="sec"><div class="wrap">
-  <h2>よくあるご質問</h2>
-  <div class="faqs">${fq.map((x) => `<details><summary>${h(x.q)}</summary><p>${h(x.a)}</p></details>`).join('\n')}</div>
-</div></section>
+${faqHtml(fq)}
 
 <section class="sec"><div class="wrap">
-  <div class="final">
-    <img src="https://kurage.exbridge.jp/images/kurage-mascot-cutout.png" alt="" width="88" height="88" loading="lazy">
-    <div><h2>まず、いまの${h(g.name)}の回し方を聞かせてください</h2>
-    <p>外注のままが合理的な場合は、そう言います。比べるところからで構いません。</p></div>
-    <a class="btn-fill" href="${contact}">相談する（無料）</a>
-  </div>
-  <p class="rel">${catName ? `${h(catName)}のほかの業務` : 'ほかの業務'}: ${rel.map((x) => `<a href="${BASE}/${x.slug}.html">${h(x.name)}</a>`).join('／')}　<a href="${BASE}/">…全${all.length}業務</a></p>
+  ${finalCta(g.name, g.slug)}
+  <p class="rel">この仕事が多い業種: ${whoLinks(d)}</p>
+  <p class="rel">${catName ? `${h(catName)}のほかの業務` : 'ほかの業務'}: ${rel.map((x) => `<a href="${BASE}/${x.slug}.html">${h(x.name)}</a>`).join('／')}　<a href="${BASE}/">…全${all.length + Object.keys(DAI.new).length}業務</a></p>
 </div></section>
 </main>`
 
-  const ld = [
-    { '@context': 'https://schema.org', '@type': 'Service',
-      name: `${g.name}のAI自動化 構築サービス`,
-      serviceType: `${g.name}の業務自動化（AI-IT顧問契約）`,
-      description: desc, url,
-      provider: { '@id': `${SITE}/#organization` },
-      areaServed: [{ '@type': 'City', name: '名古屋市' }, { '@type': 'Country', name: '日本' }],
-      offers: { '@type': 'Offer', price: '160000', priceCurrency: 'JPY',
-        description: '月16時間・税別160,000円のAI-IT顧問契約に構築・改善を含む' } },
-    { '@context': 'https://schema.org', '@type': 'FAQPage',
-      mainEntity: fq.map((x) => ({ '@type': 'Question', name: x.q,
-        acceptedAnswer: { '@type': 'Answer', text: x.a } })) },
-    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: '株式会社エクスブリッジ', item: `${SITE}/` },
-      { '@type': 'ListItem', position: 2, name: '業務のAI自動化', item: `${BASE}/` },
-      { '@type': 'ListItem', position: 3, name: g.name, item: url }] },
-  ]
-  return shell(title, desc, url, body, ld, `${SITE}/images/ogp/outsourcing-${g.slug}.png`)
+  const ld = ldFor(g.name, desc, url, fq, g.name)
+  return shell(title, desc, url, body, ld, `${SITE}/images/ogp/outsourcing-${g.slug}.png?v=2`)
 }
 
 function indexPage(all: Gyomu[]): string {
-  // 実測: アウトソーシングとは 18,100/指数4・BPO 40,500/指数14。解説需要を正面から受ける
-  const title = 'アウトソーシング・BPOとは｜外注する前に「AIで自動化して社内に残す」比較 全' + all.length + '業務'
-  const desc = `アウトソーシング（外注・BPO・代行）の違いと費用の考え方を整理し、データ入力・経理・SNS運用など${all.length}業務それぞれについて「外注した場合」と「AIで自動化して社内に残す場合」を比べられる一覧です。構築はAI-IT顧問契約（月16時間・税別16万円）に含まれます。名古屋のAIシステム開発会社エクスブリッジ。`
-  const body = EXTRA_CSS + `<main class="wrap">
-<section><div class="panel">
-<p class="eyebrow">OUTSOURCING × AI</p>
-<h1>アウトソーシングを探す前に。<br>その業務、AIで自動化して社内に残せます。</h1>
-<p class="lead">外注・代行・BPO——どれも毎月費用が続き、やめた瞬間に何も残りません。
-このページは、外注されがちな${all.length}業務について「外注した場合」と
-「AIの仕組みを社内に作った場合」を比べるための一覧です。</p>
+  const nw = Object.entries(DAI.new); const n = all.length + nw.length
+  const title = `業務の代行をAIで｜データ入力・商品登録・図面のCAD化など全${n}業務`
+  const desc = `外注やフリーランスに出しているパソコンの仕事を、AIで引き受けて、できあがりを納めます。データ入力、商品登録、図面のCAD化、文字起こし、受注入力、資料作成など${n}業務。業種からも探せます。株式会社エクスブリッジ（名古屋・全国対応）。`
+  const cats: Array<[string, string]> = [...Object.entries(DAI.cats), ...Object.entries(EXTRA.cats)]
+  const list = cats.map(([k, v]) => ({ v, items: [
+    ...nw.filter(([, w]) => w.cat === k).map(([slug, w]) => ({ slug, name: w.name, q: w.q })),
+    ...all.filter((g) => g.cat === k).map((g) => ({ slug: g.slug, name: g.name, q: lead(g) }))] }))
+  const fq = [
+    { q: 'アウトソーシングとBPOの違いは何ですか？', a: 'アウトソーシングは業務を外部に委託する総称です。BPOは経理部門全体のように業務の流れごと長く外に出す形、代行は入力や文字起こしなど個別の作業を頼む形を指すことが多い言葉です。当社が引き受けるのは、主に代行にあたる作業です。' },
+    { q: 'AIだけで仕上げるのですか？', a: 'いいえ。読み取り・入力・下書きをAIが行い、できあがりは人が元の資料と見比べます。迷った所は一覧にしてお渡しします。' },
+    { q: 'Services as Software とは何ですか？', a: 'ソフトを貸すのではなく、仕事そのものをAIでこなし、済んだ結果を納める事業の形です。お客様はソフトの使い方を覚えずに、いつもの外注と同じように頼めます。' }, ...COMMON_FAQ]
+  const body = EXTRA_CSS + `<main class="lp">
+<section class="hero"><div class="wrap hero-in">
+  <div class="hero-txt"><span class="badge">● 外注・フリーランスに出している仕事のある会社へ</span>
+    <h1>パソコンの前の仕事を、<br><em>AIで引き受けます</em></h1>
+    <p class="lead">入力する、写す、分ける、下書きする。人を雇うか、外に頼むしかなかった仕事を、エクスブリッジがAIでこなし、できあがりを納めます。新しいソフトを覚える必要はありません。</p>
+    <div class="cta-row"><a class="btn-fill" href="${contactUrl('頼みたい業務', 'index')}">見本を見せて相談する</a><a class="btn-ghost" href="#work">業務から探す</a></div></div>
+  <div class="hero-chr"><img src="https://kurage.exbridge.jp/images/kurage-mascot-cutout.png" alt="Kurageさん" width="150" height="150" loading="eager"><p><strong>Kurage</strong><br>エクスブリッジのAI。読んで、打って、下書きするのが仕事です。</p></div>
 </div></section>
-<section><div class="panel">
-<h2>アウトソーシング・BPO・代行の違い</h2>
-<p>言葉は分かれていますが、構造は同じです。</p>
+<section class="sec"><div class="wrap"><h2>業種から探す</h2>
+<div class="wk">${Object.entries(DAI.gyoushu).map(([k, g]) => `<a href="${BASE}/${gySlug(k)}.html"><b>${h(g.name)}</b>${g.work.slice(0, 4).map((x) => h(workName(x, all))).join('・')}</a>`).join('')}</div></div></section>
+<section class="sec sec-tint" id="work"><div class="wrap"><h2>業務から探す（全${n}業務）</h2>
+${list.map((c) => `<h3>${h(c.v)}</h3>
+<ul class="cols">${c.items.map((x) => `<li><a href="${BASE}/${x.slug}.html">${h(x.name)}</a>${x.q !== x.name ? `<span class="sub">（${h(x.q)}）</span>` : ''}</li>`).join('')}</ul>`).join('\n')}
+<p style="margin-top:10px"><a href="${BASE}/rpa.html">RPAとの違いはこちら（RPAツールを買う前に）</a></p></div></section>
+<section class="sec"><div class="wrap"><h2>引き受けない仕事</h2>
+<p class="keep">税務の申告、社会保険の手続き、許認可の申請、契約の法的な判断など、資格の要る仕事は引き受けません。その手前の、入力と整理までを行います。電話に出る、荷物を運ぶ、現場で測るといった、その場に人が要る仕事もできません。</p></div></section>
+${waysSection('その作業', 'index')}
+<section class="sec"><div class="wrap"><h2>アウトソーシング・BPO・代行の違い</h2>
 <div class="tw"><table>
-<tr><th>アウトソーシング</th><td>業務のまとまりを外部企業へ委託する総称。契約は月額・年額が中心</td></tr>
-<tr><th>BPO</th><td>Business Process Outsourcing。業務プロセスごと(例: 経理部門全体)を長期で外部化</td></tr>
-<tr><th>代行</th><td>個別の作業(記帳・SNS投稿・データ入力など)を件数や月額で委託</td></tr>
+<tr><th>アウトソーシング</th><td>業務のまとまりを外部の企業に委託すること全体を指す言葉</td></tr>
+<tr><th>BPO</th><td>Business Process Outsourcing。経理部門全体のように、業務の流れごと長く外に出す形</td></tr>
+<tr><th>代行</th><td>入力・文字起こし・商品登録など、個別の作業を件数や月額で頼む形</td></tr>
 </table></div>
-<p>共通するのは、<strong>費用が続くこと</strong>と<strong>ノウハウが社外に貯まること</strong>です。</p>
-<h2>第3の選択肢 — AIで自動化して、社内に残す</h2>
-<p>いま外注されている業務の多くは「読む・転記する・分類する・下書きする」の組み合わせで、
-これはAIが最も得意な領域です。当社は代行会社ではありません。
-<strong>その業務を回すAIの仕組みを、御社の中に作る</strong>会社です。
-構築は<a href="${KOMON}?ref=outsourcing-index">AI-IT顧問契約</a>（月16時間・税別16万円）の中で行い、
-仕組み・コード・手順はすべて御社の資産になります。</p>
-</div></section>
-<section><div class="panel"><h2>業務から探す（全${all.length}業務）</h2>
-${Object.entries(EXTRA.cats).map(([k, v]) => `<h3>${h(v)}</h3>
-<ul class="cols">${all.filter((g) => g.cat === k).map((g) => `<li><a href="${BASE}/${g.slug}.html">${h(g.name)}</a><span class="sub">（${h(lead(g))}）</span></li>`).join('')}</ul>`).join('\n')}
-<p style="margin-top:10px"><a href="${BASE}/rpa.html">RPAとの違いはこちら（RPAツールを買う前に）</a></p>
-</div></section>
-</main>`
+<p class="keep">仕事をAIでこなして結果を納める形は、米国では Services as Software と呼ばれています。<a href="${SITE}/vibeblog/2026-12-27-services-as-software-chusho-shinjigyou.html?ref=outsourcing-index">考え方はこちらの記事に書きました</a>。</p></div></section>
+${faqHtml(fq)}
+<section class="sec"><div class="wrap">${finalCta('頼みたい業務', 'index')}</div></section></main>`
   const ld = [
-    { '@context': 'https://schema.org', '@type': 'ItemList', name: title,
-      numberOfItems: all.length,
-      itemListElement: all.map((g, i) => ({ '@type': 'ListItem', position: i + 1,
-        name: `${g.name}のAI自動化`, url: `${BASE}/${g.slug}.html` })) },
-    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-      { '@type': 'Question', name: 'アウトソーシングとBPOの違いは何ですか？',
-        acceptedAnswer: { '@type': 'Answer', text: 'アウトソーシングは業務を外部委託する総称、BPOは経理部門全体のように業務プロセスごと長期で外部化する形、代行は記帳やSNS投稿など個別作業の委託を指すことが多い言葉です。いずれも費用が継続し、ノウハウは社外に蓄積されます。' } },
-      { '@type': 'Question', name: '外注とAI自動化はどちらが安いですか？',
-        acceptedAnswer: { '@type': 'Answer', text: '件数が少ないうちは外注が安いことがあります。件数が増えるほどAI自動化が有利になります。外注は件数に比例して費用が増えるのに対し、社内に作った仕組みは件数が増えても費用がほぼ増えないためです。' } },
-      { '@type': 'Question', name: 'AI自動化の構築費用はいくらですか？',
-        acceptedAnswer: { '@type': 'Answer', text: 'AI-IT顧問契約（月16時間・税別160,000円）の中で構築します。成果物は御社に帰属します。' } },
-    ] },
+    { '@context': 'https://schema.org', '@type': 'ItemList', name: title, numberOfItems: n,
+      itemListElement: list.flatMap((c) => c.items).map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: `${BASE}/${x.slug}.html` })) },
+    ...ldFor('業務の代行', desc, `${BASE}/`, fq, 'AIで引き受ける業務').slice(0, 2),
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: '株式会社エクスブリッジ', item: `${SITE}/` },
-      { '@type': 'ListItem', position: 2, name: 'アウトソーシング×AI自動化', item: `${BASE}/` }] },
+      { '@type': 'ListItem', position: 2, name: 'AIで引き受ける業務', item: `${BASE}/` }] },
   ]
-  return shell(title, desc, `${BASE}/`, body, ld, `${SITE}/images/ogp/outsourcing-index.png`)
+  return shell(title, desc, `${BASE}/`, body, ld, `${SITE}/images/ogp/outsourcing-index.png?v=2`)
 }
 
 function rpaPage(all: Gyomu[]): string {
@@ -421,7 +486,7 @@ function rpaPage(all: Gyomu[]): string {
   const desc = 'RPAは決めた手順を高速で繰り返す仕組み、AI自動化は読み取り・分類・下書きなど判断の入る作業まで肩代わりする仕組みです。UiPathやWinActorなどのRPAツールを導入する前に、どちらが自社の業務に合うかを判断するための整理と、業務別の具体例をまとめました。'
   const url = `${BASE}/rpa.html`
   const body = EXTRA_CSS + `<main class="wrap">
-<nav class="crumb" aria-label="パンくず"><a href="${SITE}/">株式会社エクスブリッジ</a> / <a href="${BASE}/">アウトソーシング×AI自動化</a> / RPAとは</nav>
+<nav class="crumb" aria-label="パンくず"><a href="${SITE}/">株式会社エクスブリッジ</a> / <a href="${BASE}/">AIで引き受ける業務</a> / RPAとは</nav>
 <section><div class="panel">
 <p class="eyebrow">RPA × AI</p>
 <h1>RPAとは。ツールを買う前に、<br>AI自動化との違いを知ってください。</h1>
@@ -443,8 +508,8 @@ function rpaPage(all: Gyomu[]): string {
 <p>実務では「AIが読み取り・下書き → 人が承認 → 登録は自動」という組み合わせが、
 止まらずに続く形だと考えています。当社はこの型で自社業務（記事作成・動画生成・データ判定）を毎日回しています。</p>
 <h2>どの業務で使えるか</h2>
-<p>外注されがちな${all.length}業務について、AI自動化の具体例を業務別にまとめています:
-<a href="${BASE}/">業務のAI自動化 一覧</a></p>
+<p>当社がAIで引き受けている業務を、業務別・業種別にまとめています:
+<a href="${BASE}/">AIで引き受ける業務の一覧</a></p>
 <p>構築は<a href="${KOMON}?ref=outsourcing-rpa">AI-IT顧問契約</a>（月16時間・税別16万円）の中で行います。
 RPAツールの年間ライセンスを買う前に、一度ご相談ください。</p>
 <p style="margin-top:14px"><a class="btn btn-main" href="${SITE}/contact.php?subject=${encodeURIComponent('RPA・AI自動化の相談')}">いま自動化したい業務を聞かせてください</a></p>
@@ -464,7 +529,7 @@ RPAツールの年間ライセンスを買う前に、一度ご相談くださ�
     ] },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: '株式会社エクスブリッジ', item: `${SITE}/` },
-      { '@type': 'ListItem', position: 2, name: 'アウトソーシング×AI自動化', item: `${BASE}/` },
+      { '@type': 'ListItem', position: 2, name: 'AIで引き受ける業務', item: `${BASE}/` },
       { '@type': 'ListItem', position: 3, name: 'RPAとは', item: url }] },
   ]
   return shell(title, desc, url, body, ld, `${SITE}/images/ogp/outsourcing-rpa.png`)
@@ -477,17 +542,20 @@ async function run() {
   }
   const all: Gyomu[] = (JSON.parse(await fs.readFile(path.join(root, 'data', 'outsourcing-list.json'), 'utf8')) as Gyomu[])
     .map((g) => ({ ...g, ...(EXTRA.items[g.slug] ?? {}) }))
+  DAI = YAML.parse(await fs.readFile(path.join(root, 'data', 'outsourcing-daikou.yaml'), 'utf8'))
   const out = path.join(root, 'dist', 'outsourcing')
   await fs.mkdir(out, { recursive: true })
   for (const g of all) {
     await fs.writeFile(path.join(out, `${g.slug}.html`), page(g, all))
   }
+  for (const [k, w] of Object.entries(DAI.new)) await fs.writeFile(path.join(out, `${k}.html`), newWorkPage(k, w, all))
+  for (const [k, g] of Object.entries(DAI.gyoushu)) await fs.writeFile(path.join(out, `${gySlug(k)}.html`), gyoushuPage(k, g, all))
   await fs.writeFile(path.join(out, 'index.html'), indexPage(all))
   await fs.writeFile(path.join(out, 'rpa.html'), rpaPage(all))
-  const urls = [`${BASE}/`, `${BASE}/rpa.html`, ...all.map((g) => `${BASE}/${g.slug}.html`)]
-  const sm = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${u}</loc><lastmod>${CONTENT.get(u.replace(`${BASE}/`, '').replace('.html', ''))?._generated || TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`
+  const urls = [`${BASE}/`, `${BASE}/rpa.html`, ...all.map((g) => `${BASE}/${g.slug}.html`), ...Object.keys(DAI.new).map((k) => `${BASE}/${k}.html`), ...Object.keys(DAI.gyoushu).map((k) => `${BASE}/${gySlug(k)}.html`)]
+  const sm = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`
   await fs.writeFile(path.join(out, 'sitemap.xml'), sm)
-  console.log(`outsourcing: ${all.length}業務 + index + sitemap`)
+  console.log(`outsourcing: ${all.length + Object.keys(DAI.new).length}業務 + ${Object.keys(DAI.gyoushu).length}業種 + index + sitemap`)
 }
 
 run()
