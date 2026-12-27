@@ -583,7 +583,7 @@ ${rows.map(([a, b, c]) => `<tr><th>${h(a)}</th><td>${h(b)}</td><td>${h(c)}</td><
 <p class="keep" style="margin-top:14px">どの仕事がどこに合うかは、外に出している仕事を書き出すと見えてきます。<a href="${BASE}/${SAKUGEN}.html">アウトソーシングを減らす進め方</a>に、順番をまとめました。</p></div></section>
 <section class="sec"><div class="wrap"><h2>形にしたのが、<span class="ac">X-Direct Kurage ビジネス</span>です</h2>
 <p class="keep">この考え方を、実際の掲示板にしました。名古屋・愛知の会社が業務委託で外に出している仕事が載り、AIを使える在宅の人が、会社へ直接応募します。会員登録はありません。掲載料も成約の手数料もありません。応募する方の情報を、運営は受け取りません。</p>
-<div class="cta-row"><a class="btn-fill" href="${KBIZ}#ref=exbridge-crowd-body">X-Direct Kurage ビジネスを見る</a><a class="btn-ghost" href="${KBIZ}post.html#ref=exbridge-crowd-body">仕事を載せたい会社の方</a><a class="btn-ghost" href="${BASE}/claude-code-dounyu.html">Claude Code の導入支援</a></div></div></section>
+<div class="cta-row"><a class="btn-fill" href="${KBIZ}#ref=exbridge-crowd-body">X-Direct Kurage ビジネスを見る</a><a class="btn-ghost" href="${KBIZ}post.html#ref=exbridge-crowd-body">会社の方（案件を載せる）</a><a class="btn-ghost" href="${BASE}/claude-code-dounyu.html">Claude Code の導入支援</a></div></div></section>
 ${faqHtml(fq)}
 </main>`
   const ld = [
