@@ -983,7 +983,7 @@ function indexHtml(): string {
 <div class="vb-topl">
   <p class="vb-eyebrow">VWork Blog ・ 株式会社エクスブリッジ（名古屋）</p>
   <h1>バイブコーディング的仕事ブログ</h1>
-  <p class="lead">AIだけが仕事する会社で、株式上場を目指す</p>
+  <p class="lead" style="background:none;border:0;padding:0;box-shadow:none">AIだけが仕事する会社で、株式上場を目指す</p>
   <p class="vb-tag">バイブコーディングでやったことを、そのまま書いています。現在 <strong>${blogPosts.length}本</strong>（ほかに AI OSS技術解説 ${ossPosts.length}本）。
     <a href="${BASE}/feed.xml" style="display:inline-block;margin-left:8px;padding:2px 10px;border:1px solid #e0831a;border-radius:999px;color:#b35c00;font-size:13px;font-weight:800;text-decoration:none;white-space:nowrap">RSS で新着を受け取る</a></p>
   <div class="vb-search" id="search">
