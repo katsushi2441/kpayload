@@ -471,6 +471,7 @@ section h2{font-size:18.5px;padding-left:11px;border-left:4px solid #0a9a8f;marg
 .vb-head{margin:10px 0 30px;background:none;color:inherit;padding:0}
 .vb-head .vb-eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:#0a9a8f;margin:0 0 6px}
 .vb-head h1{font-size:34px;letter-spacing:.01em;margin:0 0 8px}
+.vb-head .lead{font-size:19px;font-weight:800;line-height:1.5;color:#17323d;margin:0 0 12px}
 .vb-head .vb-tag{font-size:14.5px;color:#5f7078;margin:0 0 18px}
 .vb-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .vb-def{background:#fff;border:1px solid #dcebe9;border-radius:12px;padding:14px 16px}
@@ -924,7 +925,7 @@ function authorBox(offer = false, slug = ''): string {
     <a class="vb-acard" href="https://x.com/xb_bittensor" target="_blank" rel="noopener"><img src="https://kurage.exbridge.jp/images/bittensorman.webp" width="400" height="400" alt="BittensorMan（小嶋 篤）のアイコン" loading="eager"><span class="vb-arole">書いている人</span><b>小嶋 篤</b><span class="vb-asub">BittensorMan ・ @xb_bittensor</span></a>
     <a class="vb-acard" href="https://kappstore.exbridge.jp/#ref=vibeblog-author"><img class="vb-akg" src="https://kurage.exbridge.jp/images/kurage-mascot-cutout-300.webp" width="300" height="339" alt="Kurage のマスコットキャラクター" loading="eager"><span class="vb-arole">開発しているシステム</span><b>Kurage</b><span class="vb-asub">Kurage App Store</span></a>
   </div>
-  <p class="vb-abio">株式会社エクスブリッジ代表取締役。1995年から業務システムを作り、いまは名古屋で、AIとシステム開発で社会の課題を解くシステムを開発しています。このブログには、その仕事でやったこと・測ったこと・やめたことを、そのまま書いています。</p>
+  <p class="vb-abio">株式会社エクスブリッジ代表取締役。1995年から業務システムを作り、いまは名古屋で、AIとシステム開発で社会の課題を解くシステムを開発しています。AIだけが仕事する会社で、株式上場を目指しています。このブログには、その仕事でやったこと・測ったこと・やめたことを、そのまま書いています。</p>
   <a class="vb-alink" href="https://kurage.exbridge.jp/#ref=vibeblog-author">プロフィールと開発しているシステム<span>→</span></a>
   <a class="vb-alink" href="${SITE}/profile.html#ref=vibeblog-author">運営：株式会社エクスブリッジ（名古屋・2004年設立）<span>→</span></a>
   ${offer ? KIBAN_OFFER : bookPick(slug)}
@@ -961,7 +962,7 @@ function indexHtml(): string {
   // VWork には「バイブコーディングのフレームワーク VWork」と
   // 「バイブコーディングで仕事をすること（VWork）」の2つの意味がある。
   // どちらか片方に寄せた言い方をしない。
-  const desc = `バイブコーディングのフレームワーク VWork と、バイブコーディングでやった仕事の解説・考察（${blogPosts.length}本）と、オープンソースのAIを動かして解説したAI OSS技術解説（${ossPosts.length}本）を公開しています。株式会社エクスブリッジ（名古屋）。`
+  const desc = `AIだけが仕事する会社で、株式上場を目指す、バイブコーディング的仕事ブログ。フレームワーク VWork と、バイブコーディングでやった仕事の解説・考察（${blogPosts.length}本）と、オープンソースのAIを動かして解説したAI OSS技術解説（${ossPosts.length}本）を公開しています。株式会社エクスブリッジ（名古屋）。`
   const ld = [{
     '@context': 'https://schema.org', '@type': 'Blog', '@id': `${url}#blog`,
     url, name: 'バイブコーディング的仕事ブログ', alternateName: 'VWork Blog',
@@ -982,6 +983,7 @@ function indexHtml(): string {
 <div class="vb-topl">
   <p class="vb-eyebrow">VWork Blog ・ 株式会社エクスブリッジ（名古屋）</p>
   <h1>バイブコーディング的仕事ブログ</h1>
+  <p class="lead">AIだけが仕事する会社で、株式上場を目指す</p>
   <p class="vb-tag">バイブコーディングでやったことを、そのまま書いています。現在 <strong>${blogPosts.length}本</strong>（ほかに AI OSS技術解説 ${ossPosts.length}本）。
     <a href="${BASE}/feed.xml" style="display:inline-block;margin-left:8px;padding:2px 10px;border:1px solid #e0831a;border-radius:999px;color:#b35c00;font-size:13px;font-weight:800;text-decoration:none;white-space:nowrap">RSS で新着を受け取る</a></p>
   <div class="vb-search" id="search">
