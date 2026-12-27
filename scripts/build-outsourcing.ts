@@ -534,6 +534,67 @@ ${faqHtml(fq)}
   return shell(title, desc, url, body, ld, `${SITE}/images/ogp/outsourcing-${g.slug}.png?v=3`)
 }
 
+/** /crowd/ — 「AIクラウドソーシング」という考え方の説明（2026-12-27）。具体の場は X-Direct Kurage ビジネス（exdirect.net/business/）。 */
+const KBIZ = 'https://www.exdirect.net/business/'
+function crowdPage(): string {
+  const url = `${SITE}/crowd/`
+  const title = 'AIクラウドソーシングとは｜AIを使える在宅の人に件単価で直接頼む仕組み'
+  const desc = 'AIクラウドソーシングは、AIを使いこなす在宅の人に、時給ではなく件単価で、会社が直接仕事を頼む形です。従来のクラウドソーシングとの違い、会社と働く人それぞれの利点、社内でAIにやらせる場合との使い分けをまとめました。Kurage AIクラウドソーシング（株式会社エクスブリッジ）。'
+  const rows: Array<[string, string, string]> = [
+    ['頼み方', '時給や人月で、時間を買う', '1件いくら・いつまで、で成果を買う'],
+    ['選び方', '経歴と評価の数で選ぶ', 'AIで仕上げた見本と、できあがりの確かめ方で選ぶ'],
+    ['AIの扱い', '使ってよいかが、あいまいなまま進む', '資料をAIに読ませてよいかを、最初に決める'],
+    ['速い人の収入', '速く終えるほど、受け取る額が減る', '速く正確なほど、時間あたりの収入が上がる'],
+    ['会社の費用', '時間が延びると増える', '総額が先に決まる']]
+  const fq = [
+    { q: 'AIクラウドソーシングとは何ですか？', a: 'AIを使いこなす在宅の人に、会社が件単価で直接仕事を頼む形のことです。時間ではなく成果に払うので、AIで速く仕上げる人は時間あたりの収入が上がり、会社は総額が先に分かります。当社がこの考え方に付けた呼び名です。' },
+    { q: '従来のクラウドソーシングと何が違いますか？', a: '頼み方と選び方が違います。時給でなく件単価で頼み、経歴でなく、AIで仕上げた見本と確かめ方で選びます。預ける資料をAIに読ませてよいかも、最初に決めます。' },
+    { q: 'AIを使う人に頼むと、品質は大丈夫ですか？', a: 'AIは間違えることがあります。大事なのは、できあがりを人がどう確かめているかです。応募を受けるときに、どこをAIに任せ、どこを自分の目で見ているかを聞いてください。少ない量で試してから続けるのが安全です。' },
+    { q: '時間あたりの単価が高くなっても、会社は得をしますか？', a: '件単価で比べてください。たとえば同じ仕事を5分の1の時間で仕上げる人なら、時間あたりの額が3倍でも、1件あたりの額は下がります。ただし、どれだけ速くなるかは仕事と人で変わるので、見本と試しの発注で確かめます。' },
+    { q: '社内でAIにやらせるのと、どちらがよいですか？', a: '毎月の件数が多く、手順が決まっている仕事は、社内でAIにやらせる仕組みにしたほうが合います（AI-IT顧問契約）。量に波がある仕事、たまにしか出ない仕事は、AIを使える人に頼むほうが合います。' },
+    { q: 'どこで頼めますか？', a: 'この考え方を形にした掲示板が、X-Direct Kurage ビジネスです。名古屋・愛知の会社の仕事が載り、AIを使える在宅の人が会社へ直接応募します。登録も手数料もありません。' }]
+  const body = EXTRA_CSS + `<main class="lp">
+<nav class="crumb wrap" aria-label="パンくず"><a href="${SITE}/">株式会社エクスブリッジ</a> / AIクラウドソーシングとは</nav>
+<section class="hero"><div class="wrap hero-in">
+  <div class="hero-txt"><span class="badge">● Kurage AIクラウドソーシング</span>
+    <h1>AIを使える人に、件単価で直接頼む。<br><em>それが、AIクラウドソーシングです</em></h1>
+    <p class="lead">同じ入力、同じ図面、同じ資料づくりでも、AIを使いこなす人は短い時間で仕上げます。その人に、時給ではなく「1件いくら」で頼めば、会社は安く早く受け取れ、働く人の時間あたりの収入は上がります。この頼み方を、当社は AIクラウドソーシングと呼んでいます。</p>
+    <div class="cta-row"><a class="btn-fill" href="${KBIZ}#ref=exbridge-crowd-hero">X-Direct Kurage ビジネスを見る</a><a class="btn-ghost" href="#chigai">従来との違い</a></div></div>
+  <div class="hero-chr"><img src="https://kurage.exbridge.jp/images/kurage-mascot-cutout.png" alt="Kurageさん" width="150" height="150" loading="eager"><p><strong>Kurage</strong><br>エクスブリッジのAI。読んで、打って、下書きするのが仕事です。</p></div>
+</div></section>
+<section class="sec"><div class="wrap"><h2>なぜ、いま<span class="ac">この頼み方</span>なのか</h2>
+<p class="keep">これまでの在宅の仕事は、時間で値段が決まっていました。1時間でできる量は、誰がやってもそれほど変わらなかったからです。</p>
+<p class="keep">AIを使う人が出てきて、ここが変わりました。資料を読む、表に写す、下書きを作る。こうした作業は、AIを使いこなす人と、手で進める人とで、かかる時間が大きく違います。それなのに時給で頼んでいると、速い人ほど受け取る額が減り、会社はその速さの恩恵を受けられません。</p>
+<p class="keep">件単価にすれば、両方が得をします。たとえば、同じ仕事を5分の1の時間で仕上げる人なら、時間あたりの額が3倍になっても、会社が払う1件あたりの額は下がります。どれだけ速くなるかは仕事と人で変わるので、見本と、少ない量の試しで確かめます。</p></div></section>
+<section class="sec sec-tint" id="chigai"><div class="wrap"><h2>従来のクラウドソーシングとの<span class="ac">違い</span></h2>
+<div class="tw"><table><tr><th></th><td><strong>従来の頼み方</strong></td><td><strong>AIクラウドソーシング</strong></td></tr>
+${rows.map(([a, b, c]) => `<tr><th>${h(a)}</th><td>${h(b)}</td><td>${h(c)}</td></tr>`).join('')}</table></div></div></section>
+<section class="sec"><div class="wrap"><h2>会社にとって、働く人にとって</h2>
+  <div class="two">
+    <div><h3>仕事を出す会社</h3><p>総額が先に分かります。忙しい月だけ頼むこともできます。応募のときに見本と確かめ方を見るので、頼む前に仕事の進め方が分かります。</p></div>
+    <div><h3>AIを使って在宅で働く人</h3><p>速く正確に仕上げる力が、そのまま収入になります。プログラムが書けなくても、AIに日本語で指示して仕事を仕上げられる人なら、エンジニアでなくても評価されます。</p></div>
+  </div></div></section>
+<section class="sec sec-tint"><div class="wrap"><h2>外に出している仕事の、<span class="ac">3つの行き先</span></h2>
+<div class="steps">
+  <div class="step"><span class="sn">1</span><p><strong>これまでどおり、人に外注する</strong><br>電話、訪問、現場、資格の要る仕事。人にしかできない仕事は、これからも人に頼みます。</p></div>
+  <div class="step"><span class="sn">2</span><p><strong>AIを使える人に、件単価で頼む</strong><br>量に波がある仕事、たまに出る仕事。AIクラウドソーシングが合います。</p></div>
+  <div class="step"><span class="sn">3</span><p><strong>社内で、AIにやらせる</strong><br>毎月の件数が多く、手順が決まっている仕事。<a href="${KOMON}?ref=exbridge-crowd">AI-IT顧問契約</a>で、社内の仕組みにします。</p></div>
+</div>
+<p class="keep" style="margin-top:14px">どの仕事がどこに合うかは、外に出している仕事を書き出すと見えてきます。<a href="${BASE}/${SAKUGEN}.html">アウトソーシングを減らす進め方</a>に、順番をまとめました。</p></div></section>
+<section class="sec"><div class="wrap"><h2>形にしたのが、<span class="ac">X-Direct Kurage ビジネス</span>です</h2>
+<p class="keep">この考え方を、実際の掲示板にしました。名古屋・愛知の会社が業務委託で外に出している仕事が載り、AIを使える在宅の人が、会社へ直接応募します。会員登録はありません。掲載料も成約の手数料もありません。応募する方の情報を、運営は受け取りません。</p>
+<div class="cta-row"><a class="btn-fill" href="${KBIZ}#ref=exbridge-crowd-body">X-Direct Kurage ビジネスを見る</a><a class="btn-ghost" href="${KBIZ}post.html#ref=exbridge-crowd-body">仕事を載せたい会社の方</a><a class="btn-ghost" href="${BASE}/claude-code-dounyu.html">Claude Code の導入支援</a></div></div></section>
+${faqHtml(fq)}
+</main>`
+  const ld = [
+    { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: 'AIクラウドソーシング', description: fq[0].a, url },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: fq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '株式会社エクスブリッジ', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'AIクラウドソーシングとは', item: url }] }]
+  return baseShell(title, desc, url, body, ld, { ...SHELL, refPrefix: 'crowd', ogImage: `${SITE}/images/ogp/crowd.png?v=1` })
+}
+
 function indexPage(all: Gyomu[]): string {
   const nw = Object.entries(DAI.new); const n = all.length + nw.length
   const title = `アウトソーシングをAIに｜外注していた入力・図面・資料づくりなど全${n}業務`
@@ -557,7 +618,7 @@ function indexPage(all: Gyomu[]): string {
 <section class="sec"><div class="wrap"><h2>お立場に合わせて、<span class="ac">2つの入口</span>があります</h2>
   <div class="two">
     <div><h3>外注を発注している会社の方へ</h3><p>AI-IT顧問契約で、アウトソーシングを減らしましょう。いま外に出している仕事を、御社の中でAIが進める形に変えます。最初は当社が代行して、仕上がりを確かめていただけます。</p><p><a href="${BASE}/${SAKUGEN}.html">アウトソーシングを減らす進め方</a>／<a href="${KOMON}?ref=outsourcing-index">AI-IT顧問契約</a></p></div>
-    <div><h3>フリーランス・在宅で仕事を請けている方へ</h3><p>請けている仕事にAIを入れるところを、一緒に進めます。同じ時間で、より多くの仕事を、確かめながら進められるようになります。</p><p><a href="${BASE}/claude-code-dounyu.html">Claude Code の導入支援</a>／<a href="${BASE}/daikou-gaisha.html">代行会社・BPOの方へ</a></p></div>
+    <div><h3>フリーランス・在宅で仕事を請けている方へ</h3><p>請けている仕事にAIを入れるところを、一緒に進めます。同じ時間で、より多くの仕事を、確かめながら進められるようになります。</p><p><a href="${BASE}/claude-code-dounyu.html">Claude Code の導入支援</a>／<a href="${BASE}/daikou-gaisha.html">代行会社・BPOの方へ</a>／<a href="${SITE}/crowd/">AIクラウドソーシングとは</a></p></div>
   </div></div></section>
 <section class="sec sec-tint"><div class="wrap"><h2>部署から探す</h2>
 <div class="wk">${Object.entries(DAI.busho).map(([k, g]) => `<a href="${BASE}/busho-${k}.html"><b>${h(g.name)}</b>${g.work.slice(0, 4).map((x) => h(workName(x, all))).join('・')}</a>`).join('')}</div></div></section>
@@ -664,6 +725,9 @@ async function run() {
   for (const [k, g] of Object.entries(DAI.busho)) await fs.writeFile(path.join(out, `busho-${k}.html`), bushoPage(k, g, all))
   await fs.writeFile(path.join(out, `${SAKUGEN}.html`), sakugenPage(all))
   await fs.writeFile(path.join(out, 'index.html'), indexPage(all))
+  const crowdOut = path.join(root, 'dist', 'crowd'); await fs.mkdir(crowdOut, { recursive: true })
+  await fs.writeFile(path.join(crowdOut, 'index.html'), crowdPage())
+  await fs.writeFile(path.join(crowdOut, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${SITE}/crowd/</loc><lastmod>${TODAY}</lastmod></url>\n</urlset>\n`)
   await fs.writeFile(path.join(out, 'rpa.html'), rpaPage(all))
   const urls = [`${BASE}/`, `${BASE}/rpa.html`, ...all.map((g) => `${BASE}/${g.slug}.html`), ...Object.keys(DAI.new).map((k) => `${BASE}/${k}.html`), ...Object.keys(DAI.gyoushu).map((k) => `${BASE}/${gySlug(k)}.html`), ...Object.keys(DAI.busho).map((k) => `${BASE}/busho-${k}.html`), `${BASE}/${SAKUGEN}.html`]
   const sm = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`

@@ -120,6 +120,11 @@ if [ "$what" = "outsourcing" ] || [ "$what" = "all" ]; then
   sync_dist outsourcing
   put_tree /home/kojima/work/exbridge_jp exbridge_jp outsourcing || rc=1
 fi
+if [ "$what" = "crowd" ] || [ "$what" = "outsourcing" ] || [ "$what" = "all" ]; then
+  echo "== exbridge.jp: crowd/（AIクラウドソーシングとは。build-outsourcing.ts が作る） =="
+  sync_dist crowd
+  put_tree /home/kojima/work/exbridge_jp exbridge_jp crowd || rc=1
+fi
 
 if [ "$what" = "vibeblog" ] || [ "$what" = "all" ]; then
   echo "== exbridge.jp: vibeblog/ =="
