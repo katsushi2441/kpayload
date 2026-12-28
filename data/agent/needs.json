@@ -1,0 +1,3707 @@
+{
+ "walidboulanouar--freefall": {
+  "h": "3c65cabfd383",
+  "needs": [
+   "pc"
+  ],
+  "raw": [
+   "pc"
+  ],
+  "vh": "v1"
+ },
+ "wrong-nebula--sculta": {
+  "h": "2f3e3cf99263",
+  "needs": [],
+  "raw": [
+   "connect"
+  ],
+  "vh": "v1"
+ },
+ "yetone--alma": {
+  "h": "670d748df1d0",
+  "needs": [
+   "multi"
+  ],
+  "raw": [
+   "multi"
+  ],
+  "vh": "v1"
+ },
+ "context-dot-dev--blood-browser": {
+  "h": "8c8c08014f8b",
+  "needs": [
+   "browser"
+  ],
+  "raw": [
+   "browser"
+  ],
+  "vh": "v1"
+ },
+ "saadkamal--opensky": {
+  "h": "45f297de7d66",
+  "needs": [
+   "pc"
+  ],
+  "raw": [
+   "pc"
+  ],
+  "vh": "v1"
+ },
+ "lymvista--deskdive": {
+  "h": "c5aca5c4e5ed",
+  "needs": [
+   "pc"
+  ],
+  "raw": [
+   "pc"
+  ],
+  "vh": "v1"
+ },
+ "erkamyaman--rust-anything": {
+  "h": "f59fe4184da6",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "gary23w--f-ck_data_brokers": {
+  "h": "51993bb9fcc0",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "bndrwe--bob": {
+  "h": "1459febb1b38",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "future-agi--omega": {
+  "h": "8cb8620b1ae5",
+  "needs": [
+   "multi"
+  ],
+  "raw": [
+   "multi"
+  ],
+  "vh": "v1"
+ },
+ "liteloadercc--liteloadercc": {
+  "h": "51eeed4be37c",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "microsoft--freehand": {
+  "h": "a2c6f77498b2",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "pyckamil--skyfall": {
+  "h": "c6b8c85cb14b",
+  "needs": [
+   "pc"
+  ],
+  "raw": [
+   "pc"
+  ],
+  "vh": "v1"
+ },
+ "sai2fast--zword": {
+  "h": "a7a6a186fb5b",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "doorlessai--explainer-video": {
+  "h": "7c53b2139f0a",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "deadinternetstudios--100x-engineer-skill": {
+  "h": "dc727f1dc6e4",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "popostai--popost": {
+  "h": "22e24fb0f23e",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "adaptyteam--paywall-expert": {
+  "h": "a1c704021fa7",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "browser-use--jev-ultrafast": {
+  "h": "b7bcc6a001ac",
+  "needs": [
+   "browser"
+  ],
+  "raw": [
+   "browser"
+  ],
+  "vh": "v1"
+ },
+ "nexu-io--opengame": {
+  "h": "2d8fb185195c",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "el4cteo--fast-anything": {
+  "h": "f0854d80d59b",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "pingdotgg--t3os": {
+  "h": "34517fec3363",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "tielixir--blender-anything": {
+  "h": "3270cd572707",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "nexu-io--opentv": {
+  "h": "11863b9974a9",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "sudhendra--pretrain-index": {
+  "h": "44a892cb1b70",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "mrnote-ai--mrnote": {
+  "h": "fed8be445a9f",
+  "needs": [
+   "office"
+  ],
+  "raw": [
+   "office"
+  ],
+  "vh": "v1"
+ },
+ "whitebr1ck--agy-powertools": {
+  "h": "a3f28ce796d0",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "nvlabs--nanolize": {
+  "h": "c621107bfca1",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "clipy-recorder--clipy": {
+  "h": "3c38cd6e01fa",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "agentlylabs--openfactory": {
+  "h": "92be659c6bb5",
+  "needs": [
+   "multi"
+  ],
+  "raw": [
+   "multi"
+  ],
+  "vh": "v1"
+ },
+ "ink-q--agy-fast": {
+  "h": "fffc5251350a",
+  "needs": [],
+  "raw": [
+   "connect"
+  ],
+  "vh": "v1"
+ },
+ "xikhar--pixelcore": {
+  "h": "d122c5ede570",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "openai--mcpfs": {
+  "h": "f894f575a3a5",
+  "needs": [],
+  "raw": [
+   "connect"
+  ],
+  "vh": "v1"
+ },
+ "rmvdesi--obsidian-prism": {
+  "h": "94692a71d8a8",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "qybaihe--skyphone": {
+  "h": "7857c7f5d5cc",
+  "needs": [],
+  "raw": [
+   "pc"
+  ],
+  "vh": "v1"
+ },
+ "xikhar--papercraft": {
+  "h": "a80165b2bfa0",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "cloudspannerecosystem--spannercg": {
+  "h": "29e3dbcdf4d5",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "thom-heinrich--piratecontextprotocol": {
+  "h": "8870d9ebcbeb",
+  "needs": [
+   "browser"
+  ],
+  "raw": [
+   "browser"
+  ],
+  "vh": "v1"
+ },
+ "erkamyaman--sleepytoken": {
+  "h": "815289d78d32",
+  "needs": [
+   "multi"
+  ],
+  "raw": [
+   "multi"
+  ],
+  "vh": "v1"
+ },
+ "51bodila--101-percent-of-astra-6.3": {
+  "h": "25e721ef6586",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "ibelick--skills": {
+  "h": "d78e2c1e4f15",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "pierridotite--mobile-agent-testers": {
+  "h": "11ae04c355ae",
+  "needs": [
+   "pc"
+  ],
+  "raw": [
+   "pc"
+  ],
+  "vh": "v1"
+ },
+ "web-casa--divemakeup": {
+  "h": "f3eeb3716799",
+  "needs": [
+   "pc"
+  ],
+  "raw": [
+   "pc"
+  ],
+  "vh": "v1"
+ },
+ "cayden970207--nb3-pixel-craft": {
+  "h": "9c21d5b0abce",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "rustyardorg--rustyard": {
+  "h": "37dc56020b85",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "qwinkletee--fastsh": {
+  "h": "78ce7d786940",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "mig-nju--miniskydive": {
+  "h": "cf6498e7a239",
+  "needs": [
+   "pc"
+  ],
+  "raw": [
+   "pc"
+  ],
+  "vh": "v1"
+ },
+ "gwevans--skills": {
+  "h": "bbb6315e7f09",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "xuliang2024--lowb": {
+  "h": "43dba3f7cc43",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "zhenbai123--gpt-code-video-skills": {
+  "h": "f2cf4916a1c1",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "datawhalechina--how-agentic": {
+  "h": "6e689666692e",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "qianyiai--kurocat": {
+  "h": "0cf2d3f02c5d",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "xzx34--paperdraw": {
+  "h": "33935fd1c869",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "onlyterp--terppilot": {
+  "h": "adf48a8ec75b",
+  "needs": [
+   "pc"
+  ],
+  "raw": [
+   "pc"
+  ],
+  "vh": "v1"
+ },
+ "mikutyan4--p-accept": {
+  "h": "6376c6a7b27e",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "huizhi-ai--ai-iam": {
+  "h": "59d214a090c0",
+  "needs": [
+   "connect"
+  ],
+  "raw": [
+   "connect"
+  ],
+  "vh": "v1"
+ },
+ "sybil-solutions--inference-optimisation-skill": {
+  "h": "2b439cd2ff02",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "o2eg--prompt-and-agent-engineering": {
+  "h": "feeca4e9de75",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "mirabase--mirabase": {
+  "h": "8c3fce526062",
+  "needs": [
+   "memory"
+  ],
+  "raw": [
+   "memory"
+  ],
+  "vh": "v1"
+ },
+ "starixs--stardive": {
+  "h": "80ac18410172",
+  "needs": [
+   "pc"
+  ],
+  "raw": [
+   "pc"
+  ],
+  "vh": "v1"
+ },
+ "gogoymh--ontology-anything": {
+  "h": "044421d41960",
+  "needs": [
+   "docs"
+  ],
+  "raw": [
+   "docs"
+  ],
+  "vh": "v1"
+ },
+ "danielwh2--ply2d": {
+  "h": "8cc46650ec14",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "anomalyco--baku": {
+  "h": "ed2b38df56a5",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "sol1560--captae": {
+  "h": "6b6637bd653c",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "joasasantos--artex-arsenal-kit": {
+  "h": "cbcede1f0e90",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "hejingzhouai--geminidock": {
+  "h": "50bad45a0bc6",
+  "needs": [
+   "connect"
+  ],
+  "raw": [
+   "connect"
+  ],
+  "vh": "v1"
+ },
+ "zacko2o--wenfeng": {
+  "h": "b6a56139937c",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "51bodila--awesome-chatgpt-trading": {
+  "h": "7905bb5422e9",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "el4cteo--rust-blender-mcp": {
+  "h": "f08db2928995",
+  "needs": [],
+  "raw": [
+   "connect"
+  ],
+  "vh": "v1"
+ },
+ "threatdefence--agentic-attack-detections": {
+  "h": "8ac6d927a3f7",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "igorsyrbu--openboard": {
+  "h": "656329092b9f",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "binkljinokef--hyperframes": {
+  "h": "b58dd0e512a9",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "flowith-ai--awesome-gpt-6.3-astra": {
+  "h": "b9e9ac7017f5",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "targetzero1--paperbat": {
+  "h": "c11e5a7e5606",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "nebusec--artexpot": {
+  "h": "c84f191772fb",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "crispens--fanqiecli": {
+  "h": "fb9150442e70",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "a7s-ai--a7s-builder": {
+  "h": "87f3d97fc12e",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "scrolltide--ai-studio-skill": {
+  "h": "31c0472c65a8",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "jidouqie--goldcage": {
+  "h": "d00e50b17ba7",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "jaksenc--icon-design": {
+  "h": "8e0cc35467ad",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "testingspecialist999--global-ai-api-gateway-rankings": {
+  "h": "c4075960211b",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "exploit-garbage--plumb": {
+  "h": "9db94ca0e5fb",
+  "needs": [
+   "multi"
+  ],
+  "raw": [
+   "multi"
+  ],
+  "vh": "v1"
+ },
+ "githubnext--pdd-kit": {
+  "h": "5fd402a2713f",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "hyunseob--droidpod": {
+  "h": "bda75a5df28b",
+  "needs": [
+   "connect"
+  ],
+  "raw": [
+   "connect"
+  ],
+  "vh": "v1"
+ },
+ "jjordan0c--owlr-ai": {
+  "h": "483000f9433f",
+  "needs": [
+   "coding"
+  ],
+  "raw": [
+   "coding"
+  ],
+  "vh": "v1"
+ },
+ "gmidave--ai-motion-studio": {
+  "h": "5d346db05b27",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "daugf2527--maiyulao-cad": {
+  "h": "1f8a5688314e",
+  "needs": [],
+  "raw": [
+   "docs"
+  ],
+  "vh": "v1"
+ },
+ "ldjx7--multi-agent-account-manager": {
+  "h": "18416efffd49",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "brainintelli--biosignal-guided-llm-reinforcement-learning": {
+  "h": "310ed12e3fd4",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "khang99kl--orca": {
+  "h": "4ed117dd2dbf",
+  "needs": [
+   "multi"
+  ],
+  "raw": [
+   "multi"
+  ],
+  "vh": "v1"
+ },
+ "deadinternetstudios--unslop-godot": {
+  "h": "45604f0fb06b",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "openartifactsai--open-artifacts": {
+  "h": "609ebce17f0c",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "infinitary-labs--infinitary-apps": {
+  "h": "506640602992",
+  "needs": [
+   "multi"
+  ],
+  "raw": [
+   "multi"
+  ],
+  "vh": "v1"
+ },
+ "sarvarbekabdupattoyev--dictator-win": {
+  "h": "d0753be35df8",
+  "needs": [
+   "pc"
+  ],
+  "raw": [
+   "pc"
+  ],
+  "vh": "v1"
+ },
+ "chen9965--shift": {
+  "h": "231deb24682d",
+  "needs": [
+   "multi"
+  ],
+  "raw": [
+   "multi"
+  ],
+  "vh": "v1"
+ },
+ "prithvi-web--cinematic-city-blender": {
+  "h": "fa6000e83785",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "hridaya423--kelvin": {
+  "h": "5c5d38ca1092",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "dream-num--openworkspace": {
+  "h": "2caec9561e65",
+  "needs": [
+   "multi"
+  ],
+  "raw": [
+   "multi"
+  ],
+  "vh": "v1"
+ },
+ "sherwinvishesh--clara": {
+  "h": "97a6fb3ed2c7",
+  "needs": [
+   "connect"
+  ],
+  "raw": [
+   "connect"
+  ],
+  "vh": "v1"
+ },
+ "clipy-recorder--claude-code-screen-recorder": {
+  "h": "4a87ebed2a2a",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "clipy-recorder--video-to-markdown": {
+  "h": "6147afb3288d",
+  "needs": [],
+  "raw": [
+   "docs"
+  ],
+  "vh": "v1"
+ },
+ "papapitufo--atlas": {
+  "h": "87c0422efb5d",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "taku-os--taku-os": {
+  "h": "9639eb1e8d51",
+  "needs": [],
+  "raw": [
+   "pc"
+  ],
+  "vh": "v1"
+ },
+ "clipy-recorder--codex-screen-recorder": {
+  "h": "af85a9e8f043",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "clipy-recorder--claude-watch-video": {
+  "h": "0beb62af11c9",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "wzc520pyfm--open-intelligent-ui": {
+  "h": "c3c59ef7bf78",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "sybil-solutions--skill-distill": {
+  "h": "bfd2249abe3d",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "icodehq--icode-dive": {
+  "h": "bb3d87d974b0",
+  "needs": [
+   "pc"
+  ],
+  "raw": [
+   "pc"
+  ],
+  "vh": "v1"
+ },
+ "jonnyhlkw--muse-xkit": {
+  "h": "a033988d3754",
+  "needs": [
+   "connect"
+  ],
+  "raw": [
+   "connect"
+  ],
+  "vh": "v1"
+ },
+ "bubugx--lumo": {
+  "h": "64f73eb92af4",
+  "needs": [
+   "multi"
+  ],
+  "raw": [
+   "multi"
+  ],
+  "vh": "v1"
+ },
+ "lonely-dance-lab--viral-topic-distill": {
+  "h": "3b5e27e80808",
+  "needs": [
+   "browser"
+  ],
+  "raw": [
+   "browser"
+  ],
+  "vh": "v1"
+ },
+ "intelfy-co--virality-skills": {
+  "h": "057b247391f2",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "posthog--tastelab": {
+  "h": "390cc0fe8a30",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "erkamyaman--safe-anything": {
+  "h": "b67cd806745c",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "stanislavv01--pdfctx": {
+  "h": "fec8f3cba08b",
+  "needs": [
+   "docs"
+  ],
+  "raw": [
+   "docs"
+  ],
+  "vh": "v1"
+ },
+ "mingzi206-gh--gembridge": {
+  "h": "6d1cd636709e",
+  "needs": [
+   "connect"
+  ],
+  "raw": [
+   "connect"
+  ],
+  "vh": "v1"
+ },
+ "jamesdimachkie--make-the-film": {
+  "h": "c0bae32efc95",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "moh4696--inkworks-skill": {
+  "h": "0f65f6751b70",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "belluxx--sharp-search": {
+  "h": "d65bb511e5e0",
+  "needs": [
+   "connect"
+  ],
+  "raw": [
+   "connect"
+  ],
+  "vh": "v1"
+ },
+ "matheusmongarde--zapflow": {
+  "h": "946ea68d2cc9",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "chanke17--kurocat": {
+  "h": "18858582698e",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "blotato--contentskills": {
+  "h": "20e40949d0a2",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "lumtekvn--lumreels": {
+  "h": "ea6c62a6ab29",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "andrewngcanton-gif--mcp-superassistant-g": {
+  "h": "5a8d38e11b28",
+  "needs": [],
+  "raw": [
+   "browser"
+  ],
+  "vh": "v1"
+ },
+ "sherwinvishesh--intelligent-model-router": {
+  "h": "75f084c8b50b",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "meka-im--google-trends-for-agent": {
+  "h": "bc03e447493b",
+  "needs": [
+   "connect"
+  ],
+  "raw": [
+   "connect"
+  ],
+  "vh": "v1"
+ },
+ "fahniazz--shorts-studio-skills": {
+  "h": "a6c36d329acb",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "chenhg5--linker": {
+  "h": "e477e40e3f41",
+  "needs": [
+   "connect"
+  ],
+  "raw": [
+   "connect"
+  ],
+  "vh": "v1"
+ },
+ "0xkaka--homeport": {
+  "h": "6dbef7dc253b",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "tasihi89--vibe-learning": {
+  "h": "f8017b672378",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "pibotspace--pibot": {
+  "h": "e286899647be",
+  "needs": [
+   "multi"
+  ],
+  "raw": [
+   "multi"
+  ],
+  "vh": "v1"
+ },
+ "zaht3--china": {
+  "h": "c307fbaa5931",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "erkamyaman--rea-games": {
+  "h": "7c1008c0fd0b",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "facebookresearch--code-proof": {
+  "h": "9db619c62c20",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "aenvo--muselink": {
+  "h": "a94e44d7fb9e",
+  "needs": [
+   "coding"
+  ],
+  "raw": [
+   "coding"
+  ],
+  "vh": "v1"
+ },
+ "rezait00--agent-demos": {
+  "h": "bae53fcccaf2",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "boringmarketer--boring-marketing-skills": {
+  "h": "e2b1540b8722",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "nkjdslcvanv--antigravity-codex-theme": {
+  "h": "3af46b1d1bc7",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "sakuraoxo-clio--weiyu-vibevideo-skills": {
+  "h": "26721dc25496",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "carm1ne6--quant-strategies": {
+  "h": "37e98c27efdf",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "mocasus--unprompted": {
+  "h": "93b0a45a7f2a",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "agnogad--ohmyrust": {
+  "h": "a56b9a0c8982",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "agentnativeinc--v2": {
+  "h": "659a562ce724",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "gee-fox--geefox": {
+  "h": "c402ce4d8d97",
+  "needs": [
+   "browser"
+  ],
+  "raw": [
+   "browser"
+  ],
+  "vh": "v1"
+ },
+ "sidharthrajaram--walle": {
+  "h": "9c6edfe8aa60",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "petergyang--video-explainer": {
+  "h": "f6242ab43fe3",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "itsthecsguy--ratchet": {
+  "h": "7189fab4f805",
+  "needs": [
+   "coding"
+  ],
+  "raw": [
+   "coding"
+  ],
+  "vh": "v1"
+ },
+ "jackson-cmd--claude-multi-desktop": {
+  "h": "a891a266e95e",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "staryone--motlab": {
+  "h": "022377148e5a",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "el4cteo--shrink-anything": {
+  "h": "08cf6505cb11",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "yuuluo--spirenet": {
+  "h": "b0d997d67018",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "sresarehumantoo--artex-cc": {
+  "h": "257a53525e25",
+  "needs": [
+   "multi"
+  ],
+  "raw": [
+   "multi"
+  ],
+  "vh": "v1"
+ },
+ "zhaoyang51--vpn-tizi-fanqiang": {
+  "h": "d9524b699829",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "nyxera0x--blueprint": {
+  "h": "ccf7e0cbd88e",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "google-deepmind--robotics-antigravity-plugin": {
+  "h": "e408b2c28d88",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "haruhi764--saturncad-skill": {
+  "h": "2dbd38ef3611",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "tarqmamdouh--agent-theater": {
+  "h": "3ae547e27f94",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "diego3g--craft": {
+  "h": "caa57758891c",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "lasenu--roblox-in-this-town": {
+  "h": "047610d3c3e5",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "duozokker--bridge-anything": {
+  "h": "704b88556596",
+  "needs": [
+   "connect"
+  ],
+  "raw": [
+   "connect"
+  ],
+  "vh": "v1"
+ },
+ "lynote-ai--ai-study-guide-maker": {
+  "h": "c82296ba351b",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "ersinkoc--phonebox": {
+  "h": "27042bec690b",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "simplexai-labs--linger": {
+  "h": "73fa14975f3d",
+  "needs": [
+   "pc"
+  ],
+  "raw": [
+   "pc"
+  ],
+  "vh": "v1"
+ },
+ "cayden970207--nb3-pixel-character-craft": {
+  "h": "a8eebcf5dac1",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "frigadehq--yogurt": {
+  "h": "81470f059662",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "erkamyaman--unslop-anything": {
+  "h": "3e3ed9c5580e",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "xinatian--mroffice": {
+  "h": "1e988c956db2",
+  "needs": [
+   "office"
+  ],
+  "raw": [
+   "office"
+  ],
+  "vh": "v1"
+ },
+ "lmdk321321--ai-api-gateway-rankings": {
+  "h": "386eb7ea9993",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "fengyiqicoder--awesome-fable-5.2": {
+  "h": "7032c9562697",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "aaryan1524--visualize": {
+  "h": "7e7619c492d2",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "agentes-chat--agentes-chat": {
+  "h": "9d17caddb04e",
+  "needs": [
+   "multi"
+  ],
+  "raw": [
+   "multi"
+  ],
+  "vh": "v1"
+ },
+ "mankidev--antialgorithm": {
+  "h": "26f71192c11d",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "moh4696--cinematic-skill": {
+  "h": "9f0660b99229",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "jdhruv14--line-art-animation": {
+  "h": "4c2c3552fd11",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "21stware--bowel": {
+  "h": "e991f2a543c2",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "ankurmans--caldrin-search-oss": {
+  "h": "14f5e785257a",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "huggingface--pybot": {
+  "h": "0150109cbaf9",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "dodaios--ste80-humanizer": {
+  "h": "a87498013849",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "failsafe-security--artex": {
+  "h": "6a5b2f6f865c",
+  "needs": [
+   "multi"
+  ],
+  "raw": [
+   "multi"
+  ],
+  "vh": "v1"
+ },
+ "allswebtech--hoprig": {
+  "h": "c583ceb94881",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "alexeyw--lot-map": {
+  "h": "1207815a8ec9",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "lmdk321321--gpt-rankings": {
+  "h": "72144713888a",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "fahniazz--claude-shorts-skills": {
+  "h": "e31c8dc6fea6",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "yiyihuohuo--wmpfworkbench-go": {
+  "h": "f7a63b70d751",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "dabingfy-dot--solo-to-team-skills": {
+  "h": "b9df09c32aae",
+  "needs": [
+   "multi"
+  ],
+  "raw": [
+   "multi"
+  ],
+  "vh": "v1"
+ },
+ "kociden--sakurai-skill": {
+  "h": "19a8681f0456",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "yungsnat--reformed-agent": {
+  "h": "40b31f51bacc",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "bookleme--bookleme": {
+  "h": "7a43f1894929",
+  "needs": [
+   "memory"
+  ],
+  "raw": [
+   "memory"
+  ],
+  "vh": "v1"
+ },
+ "matheusmongarde--garimpo": {
+  "h": "7230c30416d0",
+  "needs": [
+   "connect"
+  ],
+  "raw": [
+   "connect"
+  ],
+  "vh": "v1"
+ },
+ "bigpizzav3--claudemom": {
+  "h": "8c3425123be0",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "sirioberati--ai-filmmaking-camera-control-seedance-2-5": {
+  "h": "d7601f060fc7",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "arwidcool--betterspice": {
+  "h": "d09c6b71d4df",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "threerocks--article2media": {
+  "h": "bd074dce4db7",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "lxe--phoneuse": {
+  "h": "953a4d6ad6bb",
+  "needs": [
+   "pc"
+  ],
+  "raw": [
+   "pc"
+  ],
+  "vh": "v1"
+ },
+ "gokayfem--image-to-sculpt": {
+  "h": "c5c0fa523fae",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "lemonface0309--charles-skills": {
+  "h": "f4c48ae22721",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "op7418--guizang-game-skill": {
+  "h": "55056d44b636",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "scottduncanai--pid-to-knowledge-graph": {
+  "h": "173a395bec97",
+  "needs": [
+   "docs"
+  ],
+  "raw": [
+   "docs"
+  ],
+  "vh": "v1"
+ },
+ "shawtim--gemini-app2api": {
+  "h": "0455a217bf9d",
+  "needs": [
+   "connect"
+  ],
+  "raw": [
+   "connect"
+  ],
+  "vh": "v1"
+ },
+ "0xs4n4tg--kinetograph": {
+  "h": "4bb6bfce49e9",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "1llu50ry--decompile": {
+  "h": "fb07eee6b17e",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "aa1143--namiagent": {
+  "h": "7a5a5684db74",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "abdiraimov-otabek--dashboard-design-skill": {
+  "h": "a9c76b5cec20",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "academa-labs--manimgx": {
+  "h": "f01147ee40b7",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "actionow-ai--vvv": {
+  "h": "3ef3d659a701",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "afangteam--printlab": {
+  "h": "6eaceac61281",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "afk-surf--comma": {
+  "h": "418e32bc0693",
+  "needs": [
+   "browser",
+   "pc"
+  ],
+  "raw": [
+   "browser",
+   "pc"
+  ],
+  "vh": "v1"
+ },
+ "agentsystemlabs--agent-office": {
+  "h": "94ab74dfa42a",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "ai-timon--timon": {
+  "h": "c2145eb847ad",
+  "needs": [
+   "multi"
+  ],
+  "raw": [
+   "multi"
+  ],
+  "vh": "v1"
+ },
+ "aicodeking--leanrea": {
+  "h": "99fc60e7878a",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "aicodeking--pandacode": {
+  "h": "381823019d67",
+  "needs": [
+   "coding"
+  ],
+  "raw": [
+   "coding"
+  ],
+  "vh": "v1"
+ },
+ "aishihzong--awesome-reverse-engineer-anything": {
+  "h": "1b067bf9da0b",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "alchaincyf--huashu-art-motion": {
+  "h": "f1f5574e5a95",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "alchaincyf--huashu-bird-sticker": {
+  "h": "bbe6c2b67d13",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "alchaincyf--huashu-motion": {
+  "h": "ab43ecbd5f01",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "alexgaoth--awesome-reverse-engineered": {
+  "h": "dbb9d7694121",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "alexsergivan--kwant": {
+  "h": "55cb22da0093",
+  "needs": [
+   "multi"
+  ],
+  "raw": [
+   "multi"
+  ],
+  "vh": "v1"
+ },
+ "amosblomqvist--learnharness": {
+  "h": "b2e893073c49",
+  "needs": [],
+  "raw": [
+   "memory"
+  ],
+  "vh": "v1"
+ },
+ "andrew-babo--muse4ai": {
+  "h": "5227d3025280",
+  "needs": [
+   "memory"
+  ],
+  "raw": [
+   "memory"
+  ],
+  "vh": "v1"
+ },
+ "andyhuo520--digital-human-koubo": {
+  "h": "003910875a5c",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "andyhuo520--vibe-knowledge": {
+  "h": "20ac3fe7f0e8",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "ankurmans--vertov-screen-recorder": {
+  "h": "17be155de41c",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "anomalyco--browse": {
+  "h": "f41dc9c1d5b7",
+  "needs": [
+   "browser"
+  ],
+  "raw": [
+   "browser"
+  ],
+  "vh": "v1"
+ },
+ "ansub--tv-detox": {
+  "h": "0efd0c1d0b36",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "artemnovitckii--claude-animation-skills": {
+  "h": "bf985d9dfad3",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "aryanutkarsh--seecode": {
+  "h": "03ea79dd0a96",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "atuizz--posewear": {
+  "h": "e582a228b251",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "baarai--artex": {
+  "h": "d2781053b7de",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "barty-bart--motion-graphics": {
+  "h": "bfaff85707de",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "bbylw--rea-cn": {
+  "h": "0207ec63ffe9",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "beautifulrem--tower": {
+  "h": "2a1b64b3060c",
+  "needs": [
+   "coding"
+  ],
+  "raw": [
+   "coding"
+  ],
+  "vh": "v1"
+ },
+ "benjitaylor--skills": {
+  "h": "161c113444f4",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "blakeandersonw--ai-app-playbook": {
+  "h": "0d92218d217b",
+  "needs": [],
+  "raw": [
+   "docs"
+  ],
+  "vh": "v1"
+ },
+ "brianlee0113--hire-your-mck": {
+  "h": "73eb2e2b7a2c",
+  "needs": [
+   "office"
+  ],
+  "raw": [
+   "office"
+  ],
+  "vh": "v1"
+ },
+ "caru-ini--stack-diagram": {
+  "h": "930022dc3386",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "chipfighter--context-attachment-manager": {
+  "h": "2efd5bf4ac4b",
+  "needs": [
+   "memory"
+  ],
+  "raw": [
+   "memory"
+  ],
+  "vh": "v1"
+ },
+ "chutingyean--agent-cockpit": {
+  "h": "e0e661b2994d",
+  "needs": [
+   "connect"
+  ],
+  "raw": [
+   "connect"
+  ],
+  "vh": "v1"
+ },
+ "cloveric--tarobird": {
+  "h": "277abd7893a5",
+  "needs": [
+   "multi"
+  ],
+  "raw": [
+   "multi"
+  ],
+  "vh": "v1"
+ },
+ "codepawl--crucible": {
+  "h": "553895ada644",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "computeruseagent--autocua": {
+  "h": "98abaa567f6e",
+  "needs": [
+   "pc"
+  ],
+  "raw": [
+   "pc"
+  ],
+  "vh": "v1"
+ },
+ "copilotkit--openduet": {
+  "h": "d8d555ee9965",
+  "needs": [
+   "browser"
+  ],
+  "raw": [
+   "browser"
+  ],
+  "vh": "v1"
+ },
+ "cranebeaker--coop-anything": {
+  "h": "5f626e7123f4",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "cth9191--animate": {
+  "h": "b74742dda939",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "ctoldigital--axuse": {
+  "h": "78b99a9ed383",
+  "needs": [
+   "browser",
+   "pc"
+  ],
+  "raw": [
+   "browser",
+   "pc"
+  ],
+  "vh": "v1"
+ },
+ "cutetailbud--ff-ruyijs": {
+  "h": "33fbaa9d2ebf",
+  "needs": [
+   "browser"
+  ],
+  "raw": [
+   "browser"
+  ],
+  "vh": "v1"
+ },
+ "cygnux-labs--tracekit": {
+  "h": "cfc95ad5e633",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "dagoste--squadra": {
+  "h": "092ba7a7c06f",
+  "needs": [
+   "multi"
+  ],
+  "raw": [
+   "multi"
+  ],
+  "vh": "v1"
+ },
+ "dagroup-pku--researchboost-agent": {
+  "h": "cbe47bff909f",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "dansugc--reverse-engineer-marketing": {
+  "h": "c275c1ca63c4",
+  "needs": [],
+  "raw": [
+   "browser"
+  ],
+  "vh": "v1"
+ },
+ "daveebbelaar--bama": {
+  "h": "024a03ae78a7",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "deepseek-ai--dsh-superagent-prototype": {
+  "h": "15d4c2028af5",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "denissergeevitch--ex-ussr-kinship-research": {
+  "h": "acc94d1253e6",
+  "needs": [],
+  "raw": [
+   "docs"
+  ],
+  "vh": "v1"
+ },
+ "developing-gamer--agent-sim": {
+  "h": "be1dbf6ff23c",
+  "needs": [
+   "pc"
+  ],
+  "raw": [
+   "pc"
+  ],
+  "vh": "v1"
+ },
+ "devvmhq--devvm": {
+  "h": "a819c47cb2f4",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "diygod--pinky": {
+  "h": "884fd6d9dad0",
+  "needs": [
+   "pc"
+  ],
+  "raw": [
+   "pc"
+  ],
+  "vh": "v1"
+ },
+ "dominikmartn--harp": {
+  "h": "cd823ff1b3db",
+  "needs": [
+   "coding"
+  ],
+  "raw": [
+   "coding"
+  ],
+  "vh": "v1"
+ },
+ "dominikscholz--open-bot-avatar": {
+  "h": "a80e09c643db",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "dotslashsimran--simcraft": {
+  "h": "1df36894a8f5",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "dozentwelve--papermorph": {
+  "h": "b8b97074329f",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "dualface--ste-zh": {
+  "h": "fe1067f06c2c",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "claude-guardian--claude-guardian": {
+  "h": "220917f11d5c",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "duskbotai--duskbot": {
+  "h": "2f480b129108",
+  "needs": [
+   "multi"
+  ],
+  "raw": [
+   "multi"
+  ],
+  "vh": "v1"
+ },
+ "duyunzhoudyz--dyz-gongwen-skills": {
+  "h": "2fac883808b1",
+  "needs": [
+   "office"
+  ],
+  "raw": [
+   "office"
+  ],
+  "vh": "v1"
+ },
+ "duyunzhoudyz--dyz-med-paper-skills": {
+  "h": "24abb78ebed8",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "dzhng--jevgrep": {
+  "h": "6ef5ab8708d1",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "echris6--motion-video-kit": {
+  "h": "80a127b189ff",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "edenfunf--reelmimic": {
+  "h": "19cfbc2a5bf4",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "eduwxyz--tucano": {
+  "h": "ca30e81b8e1f",
+  "needs": [
+   "multi"
+  ],
+  "raw": [
+   "multi"
+  ],
+  "vh": "v1"
+ },
+ "edwardxlai--easyread": {
+  "h": "e86b7fc41a6d",
+  "needs": [],
+  "raw": [
+   "docs"
+  ],
+  "vh": "v1"
+ },
+ "el4cteo--blender-skills": {
+  "h": "8323cae9953c",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "elvarofficial--teardown": {
+  "h": "713f149adb58",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "emanuele-em--kanzo": {
+  "h": "3190ec27b45c",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "ericjujianzou--rederive": {
+  "h": "c7d1aa9a2581",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "ersinkoc--ai-video-factory": {
+  "h": "3500effc19c2",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "expo--exact": {
+  "h": "0eaf1fcddb87",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "oss-invisible--playwright_mcp": {
+  "h": "c359bc77d21c",
+  "needs": [
+   "browser"
+  ],
+  "raw": [
+   "browser"
+  ],
+  "vh": "v1"
+ },
+ "feitangyuan--onetake": {
+  "h": "60b14e6ff4a8",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "felipebasurto--unslop-ui": {
+  "h": "972324b939ea",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "finiteloop--truss": {
+  "h": "feb6a91579e8",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "flock-php--flock": {
+  "h": "3e5343a82e30",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "flohoeller--affectui": {
+  "h": "53014a53b472",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "franzenzenhofer--big-arrow-on-the-screen": {
+  "h": "d2ac26c8cb33",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "genex-games--genex-desktop": {
+  "h": "13a0acb76e0d",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "gentleman-programming--gentle-shell-gpui": {
+  "h": "18a2703053fc",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "gogoymh--auto-ontology-mcp": {
+  "h": "650fc2fbdf4d",
+  "needs": [
+   "connect"
+  ],
+  "raw": [
+   "connect"
+  ],
+  "vh": "v1"
+ },
+ "goodnight000--api-anything": {
+  "h": "d050f85943cc",
+  "needs": [
+   "connect"
+  ],
+  "raw": [
+   "connect"
+  ],
+  "vh": "v1"
+ },
+ "gortexai--franco": {
+  "h": "cacf3542bcb4",
+  "needs": [
+   "browser"
+  ],
+  "raw": [
+   "browser"
+  ],
+  "vh": "v1"
+ },
+ "graphicle-ai--graphicle": {
+  "h": "e09a593d2226",
+  "needs": [
+   "memory"
+  ],
+  "raw": [
+   "memory"
+  ],
+  "vh": "v1"
+ },
+ "gulucaptain--best-paper-writing-skill": {
+  "h": "9942cd98fe7f",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "hanzohanzhe--grandet": {
+  "h": "d4a1fee219f5",
+  "needs": [
+   "connect"
+  ],
+  "raw": [
+   "connect"
+  ],
+  "vh": "v1"
+ },
+ "harvil1--codeagent": {
+  "h": "71e1501f3496",
+  "needs": [
+   "coding"
+  ],
+  "raw": [
+   "coding"
+  ],
+  "vh": "v1"
+ },
+ "haydenschmitty--floorplan": {
+  "h": "7d87ee1958c9",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "hazat--ultimate": {
+  "h": "b55566542a3c",
+  "needs": [
+   "coding"
+  ],
+  "raw": [
+   "coding"
+  ],
+  "vh": "v1"
+ },
+ "helixdb--helix-foundry": {
+  "h": "ef238e485f1c",
+  "needs": [
+   "connect"
+  ],
+  "raw": [
+   "connect"
+  ],
+  "vh": "v1"
+ },
+ "hellohub1212--dsh-windows-mcp": {
+  "h": "503438683cdf",
+  "needs": [
+   "pc"
+  ],
+  "raw": [
+   "pc"
+  ],
+  "vh": "v1"
+ },
+ "heqiangdiao-wq--ai-cross-border-ecommerce-agent-toolkit": {
+  "h": "0a92cfe5f024",
+  "needs": [
+   "multi"
+  ],
+  "raw": [
+   "multi"
+  ],
+  "vh": "v1"
+ },
+ "herdrdev--herdr-core": {
+  "h": "f64557d422da",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "hevnsnt--cvengine": {
+  "h": "077537f747a1",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "heychengc--vibe-knowledge-film": {
+  "h": "36a1cb0dcb51",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "heychengc--wallstreet-explainer": {
+  "h": "11d73d538c7a",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "heydamir--unslop": {
+  "h": "cfa26d3ed5f9",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "howseen-ai--claude-motion-design": {
+  "h": "e1c70a568f75",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "huaxialucaicaizi--ai-startup-skills": {
+  "h": "5f62745b80a0",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "hujjun--mcd-saver-strategist": {
+  "h": "7f9f6feda70f",
+  "needs": [],
+  "raw": [
+   "connect"
+  ],
+  "vh": "v1"
+ },
+ "i12bp8--decomp.wtf": {
+  "h": "27df4cae3367",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "indras-mirror--xolotl": {
+  "h": "4ff18b4aefed",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "innei--artideck": {
+  "h": "b9c1e880b403",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "ipedrax--bimcraft": {
+  "h": "ceb458608f96",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "islandmed--sculptforge": {
+  "h": "4d3792e0e158",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "jackson-cmd--risk-aware-trading-agents": {
+  "h": "86b382c75dff",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "jackson-cmd--zeus-options-terminal": {
+  "h": "02dc981e2e21",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "jackulau--coding.sh": {
+  "h": "54fcd7c56f9d",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "jakeschincariol--arena-skill": {
+  "h": "b990ec537fec",
+  "needs": [
+   "multi"
+  ],
+  "raw": [
+   "multi"
+  ],
+  "vh": "v1"
+ },
+ "jakeschincariol--founder-skill": {
+  "h": "c6d461a19b26",
+  "needs": [
+   "multi"
+  ],
+  "raw": [
+   "multi"
+  ],
+  "vh": "v1"
+ },
+ "jakeschincariol--replica-skill": {
+  "h": "bf3b9acb0791",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "jakeschincariol--trader-skill": {
+  "h": "78f8c52a1b55",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "janestreet--agent_skills": {
+  "h": "b0a33224b717",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "jazzenchen--agent-hud-open": {
+  "h": "94d364aef4aa",
+  "needs": [
+   "coding"
+  ],
+  "raw": [
+   "coding"
+  ],
+  "vh": "v1"
+ },
+ "jiwoochris--artex-global": {
+  "h": "81191ad76b34",
+  "needs": [
+   "multi"
+  ],
+  "raw": [
+   "multi"
+  ],
+  "vh": "v1"
+ },
+ "jmanico--grim-prompter": {
+  "h": "01c0887f9325",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "joeseesun--opus-video-prompts": {
+  "h": "78badcb10c43",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "josssphzhou--poki": {
+  "h": "7caeb52c018f",
+  "needs": [
+   "pc"
+  ],
+  "raw": [
+   "pc"
+  ],
+  "vh": "v1"
+ },
+ "juneyaooo--rea-video": {
+  "h": "e1b99cc72a51",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "jwuthri-cloud--tracely-ai": {
+  "h": "1598f61f1f42",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "kaankiziltug--logo-design-skill": {
+  "h": "44ebcb923a78",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "kai-jungsthoefel--soma": {
+  "h": "716becf1057a",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "kanaworksai-hue--audio-studio-mcp": {
+  "h": "65bc27c0ea0c",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "kkkkhazix--agent-autoloop": {
+  "h": "f7ba23d3d6bb",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "kkkkhazix--aihot": {
+  "h": "33f843870b41",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "knifelemon--droidline": {
+  "h": "c48d241f6bc4",
+  "needs": [
+   "pc"
+  ],
+  "raw": [
+   "pc"
+  ],
+  "vh": "v1"
+ },
+ "komako-workshop--stringers": {
+  "h": "397c03bfa0a8",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "konlu--story-studio": {
+  "h": "6771fd6c74a4",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "kubai087--kubai-icons": {
+  "h": "8e56425e90c7",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "lemomo-ai--lemo-animi": {
+  "h": "3695fda4b58b",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "lemomo-ai--lemo-opuscar": {
+  "h": "0f491bc0958d",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "lemonadesaltbagel--airlock": {
+  "h": "acb12c0f4d57",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "lemonadesaltbagel--crab": {
+  "h": "e9ef9a3924c3",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "lemonadesaltbagel--sill": {
+  "h": "44d5a01fa245",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "leonxlnx--athenaion": {
+  "h": "507a7102d312",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "leonxlnx--cinetic": {
+  "h": "2dbc4615d4f2",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "leonxlnx--cook": {
+  "h": "88b16d01b386",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "leonxlnx--earshot": {
+  "h": "4bf91b87ec5d",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "lexifina--global-law": {
+  "h": "9b4c265f63e6",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "lingcore--winshun": {
+  "h": "da29563510f1",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "liuhaisi2026212-maker--taishang-laojun": {
+  "h": "4ad6e3f898ad",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "looplj--reveric": {
+  "h": "44f89877395c",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "louis-cfm--coucou": {
+  "h": "9da152fa4d9c",
+  "needs": [
+   "coding"
+  ],
+  "raw": [
+   "coding"
+  ],
+  "vh": "v1"
+ },
+ "luoyangdekai--chatgpt-plus-pro-recharge-china": {
+  "h": "7cec5ac3a226",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "majorminorlabs--hermes-voice": {
+  "h": "da4f0f926ceb",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "maobao-ai--banana3-25d-parallax": {
+  "h": "bd290e7f9aa3",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "marclou--mailcheap": {
+  "h": "1dda8e80a0d6",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "marycache--imozuru": {
+  "h": "3ce5cbfbe480",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "mdiri-ai--soduwork": {
+  "h": "bfed37b4becd",
+  "needs": [
+   "multi"
+  ],
+  "raw": [
+   "multi"
+  ],
+  "vh": "v1"
+ },
+ "microsoft--tokeneconomizer": {
+  "h": "74e6393a37d9",
+  "needs": [
+   "memory"
+  ],
+  "raw": [
+   "memory"
+  ],
+  "vh": "v1"
+ },
+ "mihirgupta0900--tv-home": {
+  "h": "338370f89d0c",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "minimax-ai--mcode-stack": {
+  "h": "8a906ef98da2",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "misakago--langcore-live2d-studio": {
+  "h": "dcf364763af9",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "miuuyy--octopus-si-os": {
+  "h": "3c8392a9a912",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "mochiiwuff--capri-desktop": {
+  "h": "44edd16a1ec7",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "modelflare-ai--anymodelbot": {
+  "h": "80fae1c2de77",
+  "needs": [
+   "pc"
+  ],
+  "raw": [
+   "pc"
+  ],
+  "vh": "v1"
+ },
+ "moessif--code-video-showcase": {
+  "h": "c08235717bf1",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "moh4696--open-3d-skills": {
+  "h": "8eb76288a59f",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "morajabi--poo": {
+  "h": "c0e7f027e760",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "morganlinton--beautifulrust": {
+  "h": "4827c0b8f00c",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "morluto--awesome-reverse-engineering": {
+  "h": "125bf3ce1ecc",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "motionsites-ai--claude-skill": {
+  "h": "4f1b96ef3201",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "mromidev--claude-animated-shorts": {
+  "h": "5f56f2c885ff",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "mutonby--agentring": {
+  "h": "7ebe4f242eb5",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "nabilrfg12--reverse-engineer-anything": {
+  "h": "8621a8c48f74",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "nanaism--yomiyasu": {
+  "h": "415ba7e31cee",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "nateherkai--roast-room": {
+  "h": "40be670e075f",
+  "needs": [
+   "multi"
+  ],
+  "raw": [
+   "multi"
+  ],
+  "vh": "v1"
+ },
+ "nb-corp--gpt-with-taste": {
+  "h": "5121f28110b0",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "ngocanhnckh--renderlint": {
+  "h": "ebb4b9fbe5fb",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "niazmorshed2007--reanimate": {
+  "h": "8a478e71cfab",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "nimbleway--webrouter": {
+  "h": "5a7481b5b0ae",
+  "needs": [
+   "connect"
+  ],
+  "raw": [
+   "connect"
+  ],
+  "vh": "v1"
+ },
+ "noniv--web-ocean": {
+  "h": "fbe69c78e2f7",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "nousresearch--hermes-official-plugins": {
+  "h": "e31aa7ec0117",
+  "needs": [
+   "connect"
+  ],
+  "raw": [
+   "connect"
+  ],
+  "vh": "v1"
+ },
+ "nuglifeleoji--sentry": {
+  "h": "599aa4c50cf1",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "nykooi1--vibe-wise": {
+  "h": "5f9a6640cb1b",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "nyxera0x--cutaway": {
+  "h": "181fef15a0bf",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "oil-oil--oil-ui": {
+  "h": "2cfc06f75e21",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "op7418--dsh-guizang-design": {
+  "h": "b1a755483248",
+  "needs": [
+   "office"
+  ],
+  "raw": [
+   "office"
+  ],
+  "vh": "v1"
+ },
+ "open-net-worth-ai--open-net-worth": {
+  "h": "be703f21323b",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "openai--mcp-extensions": {
+  "h": "ecc1b654bf58",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "openfilm--openfilm": {
+  "h": "7e82f7632766",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "openqodex--openqodex": {
+  "h": "f452399f6da2",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "opensec-git--pi-bolt": {
+  "h": "1246e4ca6138",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "opensensenova--sensenova-roborsi": {
+  "h": "0a8466555b9e",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "opentodoapp--opentodo": {
+  "h": "16b896dffaf6",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "outcrawlai--scout": {
+  "h": "50d25e31276f",
+  "needs": [
+   "browser"
+  ],
+  "raw": [
+   "browser"
+  ],
+  "vh": "v1"
+ },
+ "papilotai--papilot": {
+  "h": "a9553bba5d72",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "paradigm-study--claude-share": {
+  "h": "e2b3c235b97d",
+  "needs": [],
+  "raw": [
+   "multi"
+  ],
+  "vh": "v1"
+ },
+ "patch-gg--pixelfx": {
+  "h": "aa1b9b49f44d",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "perplexityai--space": {
+  "h": "afdf77d69e09",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "phone-harness--mcp": {
+  "h": "4094e9ab27b6",
+  "needs": [
+   "connect"
+  ],
+  "raw": [
+   "connect"
+  ],
+  "vh": "v1"
+ },
+ "phuryn--product-engineering": {
+  "h": "d87494a66838",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "pinganbbovo--ai-companion-kit": {
+  "h": "8029177f979d",
+  "needs": [
+   "memory"
+  ],
+  "raw": [
+   "memory"
+  ],
+  "vh": "v1"
+ },
+ "pluviobyte--saas-growth-agents": {
+  "h": "d682ec561793",
+  "needs": [
+   "browser"
+  ],
+  "raw": [
+   "browser"
+  ],
+  "vh": "v1"
+ },
+ "pomerado--pomerado": {
+  "h": "b9640dd20123",
+  "needs": [
+   "connect"
+  ],
+  "raw": [
+   "connect"
+  ],
+  "vh": "v1"
+ },
+ "pullboard-dev--pullboard": {
+  "h": "3fc9b7c8a7d9",
+  "needs": [
+   "multi"
+  ],
+  "raw": [
+   "multi"
+  ],
+  "vh": "v1"
+ },
+ "qingyuna--answer-me-with-html": {
+  "h": "63d06e1adb8b",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "qybaihe--bla": {
+  "h": "da69a5dbc115",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "rainbowluocs--gamer": {
+  "h": "667b094f70c7",
+  "needs": [
+   "pc"
+  ],
+  "raw": [
+   "pc"
+  ],
+  "vh": "v1"
+ },
+ "reacher-z--awesome-cua": {
+  "h": "1d8c9d2b13e0",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "reacher-z--awesome-rea": {
+  "h": "956ea4a23ab2",
+  "needs": [],
+  "raw": [
+   "docs"
+  ],
+  "vh": "v1"
+ },
+ "reason-machines--reason-network": {
+  "h": "13522d78da3d",
+  "needs": [
+   "multi"
+  ],
+  "raw": [
+   "multi"
+  ],
+  "vh": "v1"
+ },
+ "rehan-remade--universal-modder": {
+  "h": "d33e25440825",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "respanai--respan-gateway": {
+  "h": "e1d2bc9ffc87",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "richiemcilroy--tov": {
+  "h": "820e0264d606",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "roboparty--rp1": {
+  "h": "ed9196faa68e",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "rociiu--talorys": {
+  "h": "af7babdc8db9",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "rossark0--rossark-motion-skill": {
+  "h": "e4a25d4732ae",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "ruoji6--artex": {
+  "h": "4d05f39f6068",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "rustxng--rustxng": {
+  "h": "11b3156760ae",
+  "needs": [
+   "connect"
+  ],
+  "raw": [
+   "connect"
+  ],
+  "vh": "v1"
+ },
+ "saarthurr--atticus-mac": {
+  "h": "5bef0e87a44c",
+  "needs": [
+   "pc"
+  ],
+  "raw": [
+   "pc"
+  ],
+  "vh": "v1"
+ },
+ "sahenjp--rustxng-old": {
+  "h": "f45a6a86d443",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "sakanaai--ai-scientist-v3": {
+  "h": "76191c5226ca",
+  "needs": [],
+  "raw": [
+   "coding"
+  ],
+  "vh": "v1"
+ },
+ "sam-hui-dot--mcd-budget-meal": {
+  "h": "a1c055f6ffd8",
+  "needs": [],
+  "raw": [
+   "connect"
+  ],
+  "vh": "v1"
+ },
+ "sarpstar--cinecode": {
+  "h": "c3770469612c",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "seagey--couch-tv": {
+  "h": "ec9b683871a5",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "shader-effects-inc--shaders": {
+  "h": "4e8d848c238f",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "shinshin86--mesh-avatar-studio": {
+  "h": "7049dc4f7e98",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "shuaimxu--happyhands": {
+  "h": "e9820d386677",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "shx2005--codex-account-switcher": {
+  "h": "b1bb037e1950",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "simpsoka--zigzag": {
+  "h": "024e2389d79a",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "sloemo01--diorama": {
+  "h": "18033ea913a4",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "sno-ai--agent-skills": {
+  "h": "6f1c7682f5c3",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "solongate--agent-security": {
+  "h": "53156c1bc2c6",
+  "needs": [
+   "coding"
+  ],
+  "raw": [
+   "coding"
+  ],
+  "vh": "v1"
+ },
+ "somarkai--oxr": {
+  "h": "5124008141f9",
+  "needs": [
+   "docs"
+  ],
+  "raw": [
+   "docs"
+  ],
+  "vh": "v1"
+ },
+ "sonicloudtech--mouse-mcp": {
+  "h": "2e67efee89e0",
+  "needs": [
+   "pc"
+  ],
+  "raw": [
+   "pc"
+  ],
+  "vh": "v1"
+ },
+ "spideymooon--mcoracle": {
+  "h": "148c1fc11c13",
+  "needs": [],
+  "raw": [
+   "connect"
+  ],
+  "vh": "v1"
+ },
+ "startluxlabs--startlux-decision": {
+  "h": "82f297940352",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "stashdock--stashdock": {
+  "h": "efa77b953018",
+  "needs": [
+   "memory"
+  ],
+  "raw": [
+   "memory"
+  ],
+  "vh": "v1"
+ },
+ "staysup--agentbus": {
+  "h": "a1d66fec3aae",
+  "needs": [
+   "coding"
+  ],
+  "raw": [
+   "coding"
+  ],
+  "vh": "v1"
+ },
+ "sunghwan0112--spritecast": {
+  "h": "d934aa15c1da",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "sv3nbeast--agent-manager-lite": {
+  "h": "555e144d6b9e",
+  "needs": [
+   "coding"
+  ],
+  "raw": [
+   "coding"
+  ],
+  "vh": "v1"
+ },
+ "swipt-automation--swipt": {
+  "h": "71030aaf5a64",
+  "needs": [],
+  "raw": [
+   "pc"
+  ],
+  "vh": "v1"
+ },
+ "t3dotgg--tstack": {
+  "h": "1efd59ad2ae4",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "t8y2--motty": {
+  "h": "4d2c326b364c",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "tangency-labs--fieldcraft": {
+  "h": "dadcd755eebf",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "tangency-labs--solidcraft": {
+  "h": "effb2cc21538",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "tejashmakwana--motionmaxxing": {
+  "h": "5a55ab601760",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "thinkflowlab--opendirector": {
+  "h": "8e0c5a9bed26",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "tiger-ai-lab--websitebench": {
+  "h": "70b41e4e8588",
+  "needs": [],
+  "raw": [
+   "browser"
+  ],
+  "vh": "v1"
+ },
+ "tixxin--fuyu": {
+  "h": "32638bbb5981",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "tonf1917--claude-desktop-multiple-windows-different-api": {
+  "h": "a2e25fc1f386",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "tongyi-mai--opengcua": {
+  "h": "5cbaf7b153cb",
+  "needs": [
+   "pc"
+  ],
+  "raw": [
+   "pc"
+  ],
+  "vh": "v1"
+ },
+ "tubelabhq--youtube-research-skills": {
+  "h": "949df5004544",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "uclanlp--openvlharness": {
+  "h": "3777df04f991",
+  "needs": [
+   "pc"
+  ],
+  "raw": [
+   "pc"
+  ],
+  "vh": "v1"
+ },
+ "ucslabs--mailcraft": {
+  "h": "4049dc860613",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "udhaykumarbala--cleanyourtv-app": {
+  "h": "69b5e82e05b3",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "underleveledbuilder--awesome-short-drama-skills": {
+  "h": "71203e18a9c2",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "vapi-network--vapi-network": {
+  "h": "32bccd409dec",
+  "needs": [],
+  "raw": [
+   "connect"
+  ],
+  "vh": "v1"
+ },
+ "vercel-labs--ui": {
+  "h": "980feb4da9d7",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "vibha-ramprakash--claude-video-effects": {
+  "h": "993440f671ba",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "vincentsch--explainroo": {
+  "h": "a5e83633e3d7",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "vitasid57--bluntcore-intimacy-lab": {
+  "h": "b2a0ed2875b8",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "voyager-so--vork": {
+  "h": "7003af2f1621",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "wangrongding--tv-fresh": {
+  "h": "918ee27df219",
+  "needs": [],
+  "raw": [
+   "pc"
+  ],
+  "vh": "v1"
+ },
+ "wangzan101--mika": {
+  "h": "3edeb7c6adf6",
+  "needs": [
+   "browser"
+  ],
+  "raw": [
+   "pc",
+   "browser"
+  ],
+  "vh": "v1"
+ },
+ "whaleyxbt--claude-motion": {
+  "h": "f6ea66820628",
+  "needs": [
+   "video"
+  ],
+  "raw": [
+   "video"
+  ],
+  "vh": "v1"
+ },
+ "wheresryan22--anatomy": {
+  "h": "8e4825f2e762",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "x18n-dev--x18n": {
+  "h": "c5a670048731",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "xiaoyecodes--code-animation-prompts": {
+  "h": "978a30c62863",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "xsser--agx": {
+  "h": "d969a0c377c5",
+  "needs": [
+   "connect"
+  ],
+  "raw": [
+   "connect"
+  ],
+  "vh": "v1"
+ },
+ "xuliang2024--wechat-notify-agent": {
+  "h": "531f2410fe7e",
+  "needs": [
+   "connect"
+  ],
+  "raw": [
+   "connect"
+  ],
+  "vh": "v1"
+ },
+ "y5ez3g--facadecode": {
+  "h": "c80f88a24559",
+  "needs": [
+   "multi"
+  ],
+  "raw": [
+   "multi"
+  ],
+  "vh": "v1"
+ },
+ "yeonwoosung--my-claude-code-mods": {
+  "h": "e456ee798ca3",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "yeqv111--mccarbon": {
+  "h": "98d660242212",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "yjid--kensaku": {
+  "h": "6b557d1846c4",
+  "needs": [
+   "docs"
+  ],
+  "raw": [
+   "docs"
+  ],
+  "vh": "v1"
+ },
+ "ysunyang4--nexus": {
+  "h": "d0f04b5dfee0",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "ythx-101--live-panel-skill": {
+  "h": "d58c99e031ae",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "yzlin286-wq--deepscient": {
+  "h": "8c2fc444ad9a",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "zaneris--passenger": {
+  "h": "22f36a122652",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "zcbacxc--mcd-party-planner": {
+  "h": "f38066b5f1f0",
+  "needs": [
+   "connect"
+  ],
+  "raw": [
+   "connect"
+  ],
+  "vh": "v1"
+ },
+ "zen-labs-corp--hatamoto": {
+  "h": "a84f5222155d",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "zgsfsec--full-chain-sentinel-system": {
+  "h": "e38ab9ad0742",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "zgx949--ai-pojia": {
+  "h": "8110a2f33282",
+  "needs": [
+   "coding"
+  ],
+  "raw": [
+   "coding"
+  ],
+  "vh": "v1"
+ },
+ "zhanghao123vip--ai-manju-skills": {
+  "h": "e56d1094b113",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "zhongerxin--iphone-use": {
+  "h": "d6999f5d2674",
+  "needs": [
+   "pc"
+  ],
+  "raw": [
+   "pc"
+  ],
+  "vh": "v1"
+ },
+ "zhuyansen--awesome-claude-video-skills": {
+  "h": "93edb9025144",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "zhuyansen--new-term-radar": {
+  "h": "7426e48b6b70",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "zichuanlan--agent-purge": {
+  "h": "5389df2b985e",
+  "needs": [
+   "coding"
+  ],
+  "raw": [
+   "coding"
+  ],
+  "vh": "v1"
+ },
+ "zleap-ai--sag-wiki": {
+  "h": "cb08000113b3",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "getcheap-dev--get-cheap-claude": {
+  "h": "36034e392ca0",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "cutetailbud--ruyijs": {
+  "h": "353340fe1df6",
+  "needs": [
+   "browser"
+  ],
+  "raw": [
+   "browser"
+  ],
+  "vh": "v1"
+ },
+ "bharinosha--stock-research": {
+  "h": "8aeb4336a2da",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "haruhi764--omnicad-skill": {
+  "h": "93891f23c2dd",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "lynote-ai--ai-study-agent": {
+  "h": "56a8c07a3f08",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "aburakk--paywall-expert": {
+  "h": "e1a2a7af6c29",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "tensorpass--aiconnect": {
+  "h": "1853e75cefc5",
+  "needs": [],
+  "raw": [],
+  "vh": "v1"
+ },
+ "kriswuli006--k-graph-saas": {
+  "h": "2a389f1c7d8c",
+  "needs": [
+   "docs"
+  ],
+  "raw": [
+   "docs"
+  ],
+  "vh": "v1"
+ },
+ "juliobsz--skills": {
+  "h": "d20a05c8ca80",
+  "needs": [],
+  "raw": [
+   "browser"
+  ],
+  "vh": "v1"
+ }
+}

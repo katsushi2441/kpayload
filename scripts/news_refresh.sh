@@ -12,7 +12,8 @@ bash scripts/deploy.sh news
 /usr/bin/python3 /home/kojima/work/kappstore/scripts/build_news_data.py --deploy || true
 # Kurage AIエージェント開発トラッカー（exbridge.jp/agent/・2026-11-07）。1日1回だけ（その日の★の記録がまだ無いときに作り直す）
 if [ ! -f "data/agent/stars/$(TZ=Asia/Tokyo date +%F).json" ]; then
-  /usr/bin/python3 scripts/agent-fetch.py && npx tsx scripts/build-agent.ts && bash scripts/deploy.sh agent || true
+  # agent-needs.py は新しく載った OSS だけを困りごとの区分に振り分ける（gemma4・2026-12-29）。失敗してもページは作る
+  /usr/bin/python3 scripts/agent-fetch.py && { /usr/bin/python3 scripts/agent-needs.py || true; } && npx tsx scripts/build-agent.ts && bash scripts/deploy.sh agent || true
 fi
 # Kurage 悪用された脆弱性トラッカー（exbridge.jp/vuln/・2026-12-21）。CISA KEV は毎日のように追加されるので1日1回取り込み直す。
 # 説明の日本語訳（gemma4・1件10秒前後）に時間がかかるので、毎時の処理を止めないよう裏で回し、flock で重ねない。

@@ -9,6 +9,7 @@
  *
  * データ: data/agent/items.json（scripts/agent-fetch.py が毎日作る）
  * 出力:   /home/kojima/work/exbridge_jp/agent/{index.html, p/<大手>.html, r/<owner--repo>.html, sitemap.xml}
+ * 困りごと: data/agent/needs.json（scripts/agent-needs.py が新しく載った OSS だけ振り分ける）→ n/<区分>.html
  * 画像:   outputs/agent-ogp-specs.json → scripts/make_agent_ogp.py
  * 配置:   bash scripts/deploy.sh agent
  *   npx tsx scripts/build-agent.ts
@@ -58,10 +59,13 @@ function og(spec: OgSpec): string {
 }
 const ymd = (s: string) => (s || '').replace(/^(\d{4})-(\d{2})-(\d{2}).*/, '$1年$2月$3日').replace(/年0/, '年').replace(/月0/, '月')
 const num = (n: number) => n.toLocaleString('en-US')
+/** 増減（＋186・−2）。★が減った日に「＋-2」と出ていた（2026-12-29） */
+const sgn = (n: number) => (n < 0 ? `−${num(-n)}` : `＋${num(n)}`)
 const rUrl = (r: Repo) => `${BASE}/r/${r.slug}.html`
 const pUrl = (l: Launch) => `${BASE}/p/${l.slug}.html`
 const short = (r: Repo) => r.repo.split('/')[1]
 const ARC_URL = `${BASE}/archive.html`
+const SEC_URL = `${BASE}/security.html`
 
 const xw = (t: string) => [...t].reduce((a, c) => a + (c.charCodeAt(0) < 0x1100 ? 1 : 2), 0)
 function shareBox(text: string, url: string, kind: string): string {
@@ -99,6 +103,10 @@ const CSS = `<style>
 .ag-hn small{color:var(--muted)}
 .ag-share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0;padding:12px 14px;background:#e6f7f3;border:1px solid #bcecd3;border-radius:12px}.ag-share b{font-size:14px;margin-right:4px}
 .ag-x,.ag-copy{display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border-radius:999px;font-weight:800;font-size:14px;text-decoration:none;cursor:pointer;border:1px solid #0a726b}.ag-x{background:#12202f;border-color:#12202f;color:#fff}.ag-copy{background:#fff;color:#0a726b;font-family:inherit}.ag-done{font-size:13px;color:#0a726b;font-weight:700}
+.hero .ag-point{margin:8px 0 0;display:inline-block;background:rgba(255,255,255,.14);border-radius:8px;padding:6px 12px;font-weight:800;font-size:15px;line-height:1.6}
+.ag-need{font-size:13.5px;margin:8px 0 0;line-height:1.9}.ag-need a{font-weight:700;margin-right:6px}
+.ag-tbl{overflow-x:auto}.ag-tbl table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px;background:#fff}.ag-tbl th,.ag-tbl td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}.ag-tbl th{background:#f2f7f8;font-size:13px}
+.ag-needs{display:flex;flex-wrap:wrap;gap:8px}.ag-needs a{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;text-decoration:none;color:var(--ink)}.ag-needs a small{color:var(--muted);font-weight:600;margin-left:4px}
 .ag-cta{background:#12202f;color:#e8f1f2;border-radius:14px;padding:18px 20px;font-size:14.5px;line-height:1.85}.ag-cta a{color:#7fe0d4;font-weight:800}
 @media(max-width:520px){.ag-box dl{grid-template-columns:1fr}.ag-box dd{margin:0 0 6px}}
 </style>`
@@ -119,7 +127,7 @@ function tags(r: Repo): string {
   if (r.license) t.push(`<span class="ag-tag">${h(r.license === 'NOASSERTION' ? 'ライセンス要確認' : r.license)}</span>`)
   return t.join('')
 }
-const growth = (r: Repo) => r.d1 != null ? `前日から＋${num(r.d1)}★` : `1日あたり約${num(r.per_day)}★`
+const growth = (r: Repo) => r.d1 != null ? `前日から${sgn(r.d1)}★` : `1日あたり約${num(r.per_day)}★`
 const repoCard = (r: Repo, ref: string) => `<a class="ag-card" href="${rUrl(r)}#ref=${REF}-${ref}"><b>${h(short(r))}</b><i>${h(r.name_ja || r.repo)}</i><p>${h(r.what)}</p>`
   + `<div class="meta">★${num(r.stars)}・${growth(r)}・${ymd(r.created)}公開</div>${tags(r)}</a>`
 const pastCard = (r: Repo, ref: string) => `<a class="ag-card" href="${rUrl(r)}#ref=${REF}-${ref}"><b>${h(short(r))}</b><i>${h(r.name_ja || r.repo)}</i><p>${h(r.what)}</p>`
@@ -136,13 +144,44 @@ const repoLead = (r: Repo, old: boolean) => `${r.repo}（GitHub）は、${r.what
   + `ライセンスは${r.license && r.license !== 'NOASSERTION' ? `${r.license}で` : '表示がなく'}、`
   + (r.keys.length ? `README によると外部のAIサービスのキー（${r.keys.map((k) => k.replace('_API_KEY', '')).join('・')}）が要る作りです。` : r.local ? 'README に手元のモデル（Ollama など）で動かす方法が書かれています。' : 'README から外部のAIサービスへ送る作りかどうかは読み取れませんでした。')
 
+/** 冒頭の1行（2026-12-29）。ChatGPT などに聞く人が知りたい「手元で動くか・キーが要るか・ライセンス・伸び」を、説明より前に言い切る。 */
+const runs = (r: Repo) => (r.keys.length ? `外部AIのキーが要る（${r.keys.map((k) => k.replace('_API_KEY', '')).join('・')}）` : r.local ? 'APIキー無しで手元のモデルでも動く作り' : '外部のAIへ送る作りかは README から読み取れない')
+const lic = (r: Repo) => (r.license && r.license !== 'NOASSERTION' ? `ライセンス ${r.license}` : 'ライセンス表示なし')
+const point = (r: Repo, old: boolean) => [runs(r), lic(r), old ? `★${num(r.stars)}（${ymd(r.checked || r.last_seen || TODAY)}時点）` : r.d7 != null ? `1週間で★${sgn(r.d7)}` : `1日あたり約${num(r.per_day)}★`].join('・')
+
+// ---------- 困りごとから探す（2026-12-29 ユーザー「AIエージェント開発トラッカーもchatgptに拾われるようにして」）
+// ChatGPT に人が聞くのは OSS の名前でなく「PDF を AI に読ませたい」のような困りごとの形。区分ごとにまとめのページを作り、
+// 冒頭で「この条件ならこれ」と言い切る。振り分けは scripts/agent-needs.py（gemma4）が data/agent/needs.json に残す。
+// local だけは README の判定（local・keys）から作る。id を足すときは agent-needs.py の NEEDS も直す。
+type Need = { id: string; label: string; q: string; tips: string[] }
+const NEEDS: Need[] = [
+  { id: 'local', label: 'APIキー無し・手元のモデルで動く', q: 'APIキー無しで、手元のモデルで動くAIエージェントのOSS', tips: ['README に Ollama などの手元のモデルで動かす方法が書かれていて、外部AIのキーの設定が見当たらないものを並べています。動かして確かめた結果ではありません。', '要るGPUのメモリはモデルの大きさで変わります。まず小さいモデルで試し、足りなければ大きくしてください。'] },
+  { id: 'docs', label: 'PDF・社内文書をAIに読ませる', q: 'PDFや社内文書をAIに読ませたい', tips: ['表や図の多いPDFは、文字だけを取り出す方式だと崩れます。表の形やレイアウトを残して変換できるかを、手元の文書で試してください。', '社外に出せない文書は、外部AIのキーが要る作りのものに渡さないでください。'] },
+  { id: 'browser', label: 'ブラウザの作業をAIに任せる', q: 'ブラウザの作業（Webサイトの操作・情報の取得）をAIに任せたい', tips: ['ログインが要るサイトを任せると、そのアカウントの権限をエージェントに渡すことになります。専用のアカウントを作り、権限を絞ってください。', 'サイトの利用規約が自動の操作を禁じていないかを確かめてください。'] },
+  { id: 'pc', label: 'パソコンの操作をAIに任せる', q: 'パソコンの操作をAIに任せたい', tips: ['画面に写っているもの（メール・顧客の情報など）をAIのサービスへ送る作りのものがあります。送り先を確かめてください。', '最初は、誤って操作しても困らないパソコンや仮想環境で試してください。'] },
+  { id: 'coding', label: 'Claude Code・Codexを使いやすくする', q: 'Claude Code・CodexなどのコーディングエージェントをもっとAI任せで使いたい', tips: ['エージェントに渡す権限（触れるフォルダ・実行できるコマンド・本番の鍵）を絞ってから入れてください。', '拡張機能やスキルは、出している人を確かめてください。公式に見える名前でも別の人が出したものがあります。'] },
+  { id: 'memory', label: 'AIに前のやりとりを覚えさせる', q: 'AIエージェントに前のやりとりや知識を覚えさせたい', tips: ['覚えさせた内容がどこに保存されるか（手元のファイルか、外部のサービスか）を確かめてください。', '個人情報や社外秘を覚えさせると、別の作業の答えに出てくることがあります。覚えさせる範囲を決めてください。'] },
+  { id: 'office', label: 'Excel・Word・PowerPointをAIで作る', q: 'Excel・Word・PowerPointの資料をAIで作りたい', tips: ['作った資料の数字や引用は、元の資料と突き合わせてから使ってください。', '社外秘の資料を読ませるなら、外部AIのキーが要る作りかを先に確かめてください。'] },
+  { id: 'video', label: '動画をAIで作る', q: '動画をAIで作りたい', tips: ['使う素材（画像・音楽・人の声）の権利を確かめてから使ってください。', '動画の生成は外部のAIサービスの利用料がかさみやすいので、上限を決めてから動かしてください。'] },
+  { id: 'connect', label: '社内のシステムをAIから使えるようにする', q: '社内のシステムやWebサービスを、AIから使えるようにしたい（MCPなど）', tips: ['AIから呼べる操作を「読むだけ」と「書き換える」に分け、書き換える操作には人の確認を挟んでください。', 'MCPサーバーは出している人を確かめ、渡す鍵の権限を絞ってください。'] },
+  { id: 'multi', label: '複数のAIエージェントに役割を分ける', q: '複数のAIエージェントに役割を分けて仕事をさせたい', tips: ['エージェントの数だけAIの利用料がかかります。上限を決めてから動かしてください。', 'エージェント同士のやりとりの記録を残し、どこで間違えたかを後から追えるようにしてください。'] },
+]
+const needsFile = path.join(root, 'data', 'agent', 'needs.json')
+const needsOf = (await fs.stat(needsFile).then(() => true, () => false)) ? JSON.parse(await fs.readFile(needsFile, 'utf8')) as Record<string, { needs: string[] }> : {}
+const allRepos = [...repos.map((x) => [x, false] as const), ...past.map((x) => [x, true] as const)]
+const inNeed = (id: string, r: Repo) => (id === 'local' ? r.local && !r.keys.length : (needsOf[r.slug]?.needs || []).includes(id))
+const needRepos = Object.fromEntries(NEEDS.map((n) => [n.id, allRepos.filter(([r]) => inNeed(n.id, r)).sort((a, b) => b[0].stars - a[0].stars)]))
+const liveNeeds = NEEDS.filter((n) => needRepos[n.id].length >= 3)   // 3件に満たない区分はページを作らない
+const nUrl = (n: Need) => `${BASE}/n/${n.id}.html`
+const needLinks = (r: Repo, ref: string) => { const xs = liveNeeds.filter((n) => inNeed(n.id, r)); return xs.length ? `<p class="ag-need">目的から探す: ${xs.map((n) => `<a href="${nUrl(n)}#ref=${REF}-${ref}">${h(n.label)}</a>`).join('　')}</p>` : '' }
+
 // ---------- リポジトリごと
-for (const [r, old] of [...repos.map((x) => [x, false] as const), ...past.map((x) => [x, true] as const)]) {
+for (const [r, old] of allRepos) {
   const url = rUrl(r)
   const asOf = ymd(r.checked || r.last_seen || TODAY)
   const rel = launches.filter((l) => r.related.includes(l.slug))
   const title = `${short(r)}とは｜${r.name_ja || 'AIエージェント'}・GitHubで話題${old ? 'になったOSS' : ''}｜${NAME}`
-  const desc = `${r.repo}（${ymd(r.created)}公開・★${num(r.stars)}）は${r.what.replace(/。$/, '')}。手元のモデルで動くか、外部のAIサービスのキーが要るか、ライセンスをまとめました。`
+  const desc = `${r.repo}（${ymd(r.created)}公開・★${num(r.stars)}）は${r.what.replace(/。$/, '')}。${point(r, old)}。`
   const warn: string[] = []
   if (r.keys.length) warn.push(`README に ${r.keys.map((k) => `<code>${h(k)}</code>`).join('・')} の設定が書かれています。指示やページの中身を、そのAIサービスへ送って判断する作りと考えられます。社外に出せない情報を扱うなら、送り先を社内のモデルに替えられるかを先に確かめてください。`)
   if (r.telemetry) warn.push('README に利用データ（テレメトリ）の送信についての記述があります。止め方を確かめてから使ってください。')
@@ -152,10 +191,10 @@ for (const [r, old] of [...repos.map((x) => [x, false] as const), ...past.map((x
   else if (/AGPL|GPL|CC-BY-NC|BUSL|SSPL/i.test(r.license)) warn.push(`ライセンスは ${h(r.license)} です。社内で使うだけか、改造して配るか、サービスとして公開するかで守ることが変わります。`)
   const others = repos.filter((x) => x.slug !== r.slug).slice(0, 6)
   const kicker = old ? 'これまでに話題になったOSS' : 'いま話題のOSS'
-  const starLine = old ? `${num(r.stars)}（${asOf}時点）` : `${num(r.stars)}（1日あたり約${num(r.per_day)}${r.d1 != null ? `・前日から＋${num(r.d1)}` : ''}${r.d7 != null ? `・1週間で＋${num(r.d7)}` : ''}）`
+  const starLine = old ? `${num(r.stars)}（${asOf}時点）` : `${num(r.stars)}（1日あたり約${num(r.per_day)}${r.d1 != null ? `・前日から${sgn(r.d1)}` : ''}${r.d7 != null ? `・1週間で${sgn(r.d7)}` : ''}）`
   const pastOthers = old ? past.filter((x) => x.slug !== r.slug).slice(0, 6) : []
-  const body = `${CSS}<section class="hero"><div class="wrap"><p class="kicker">${NAME}｜${kicker}</p><h1>${h(short(r))}</h1><p class="lead">${h(repoLead(r, old))}</p>${META(`<a href="${attr(r.url)}" rel="noopener">GitHub の ${h(r.repo)}</a>（★の数・README）`, old ? `これまでに話題になったOSS ${num(past.length)}件` : `いま話題のOSS ${num(repos.length)}件`)}</div></section>
-<div class="wrap"><p class="crumb" style="font-size:13px;color:var(--muted);padding:14px 0 0"><a href="${BASE}/">${NAME}</a> › ${old ? `<a href="${ARC_URL}">${kicker}</a>` : kicker}</p>
+  const body = `${CSS}<section class="hero"><div class="wrap"><p class="kicker">${NAME}｜${kicker}</p><h1>${h(short(r))}</h1><p class="ag-point">${h(point(r, old))}</p><p class="lead">${h(repoLead(r, old))}</p>${META(`<a href="${attr(r.url)}" rel="noopener">GitHub の ${h(r.repo)}</a>（★の数・README）`, old ? `これまでに話題になったOSS ${num(past.length)}件` : `いま話題のOSS ${num(repos.length)}件`)}</div></section>
+<div class="wrap"><p class="crumb" style="font-size:13px;color:var(--muted);padding:14px 0 0"><a href="${BASE}/">${NAME}</a> › ${old ? `<a href="${ARC_URL}">${kicker}</a>` : kicker}</p>${needLinks(r, `r-${r.slug}`)}
 <section class="ag-sec"><h2>${old ? 'どんなリポジトリか' : 'なぜ話題か'}</h2><div class="ag-box"><dl><dt>リポジトリ</dt><dd><a href="${attr(r.url)}" rel="noopener" target="_blank">${h(r.repo)}</a></dd><dt>公開</dt><dd>${ymd(r.created)}</dd>
 <dt>★の数</dt><dd>${starLine}</dd>${old && r.last_seen ? `<dt>このトラッカーに載っていた日</dt><dd>${ymd(r.last_seen)}まで（GitHub で★の伸びが大きいOSSとして毎日載せていました）</dd>` : ''}
 <dt>言語</dt><dd>${h(r.lang || '—')}</dd><dt>ライセンス</dt><dd>${h(r.license || '表示なし')}</dd><dt>最後の更新</dt><dd>${ymd(r.pushed)}</dd>
@@ -174,6 +213,37 @@ ${pastOthers.length ? `<section class="ag-sec"><h2>これまでに話題にな�
   await write(`r/${r.slug}.html`, shell(title, desc, url, body, ld, ogi, shareBox(`【${NAME}】${short(r)}（★${num(r.stars)}）— ${r.what}`, url, old ? 'past' : 'r')))
   urls.push(url)
   lastmod[url] = r.pushed || r.created   // 毎日 now を打たない（サイトマップの lastmod が信用されなくなる）
+}
+
+// ---------- 困りごとのまとめのページ
+for (const n of liveNeeds) {
+  const url = nUrl(n)
+  const xs = needRepos[n.id]
+  const nl = xs.filter(([r]) => r.local && !r.keys.length).length
+  const nk = xs.filter(([r]) => r.keys.length).length
+  const top3 = xs.slice(0, 3).map(([r]) => `${short(r)}（${r.name_ja || 'AIエージェント'}）`).join('・')
+  const lead = `${n.q}なら、GitHubで話題になったOSSでは ${top3} が★の多い順です。`
+    + (n.id === 'local' ? `ここに並べた${num(xs.length)}件は、いずれも README に手元のモデル（Ollama など）で動かす方法が書かれ、外部AIのキーの設定が見当たりません。`
+      : `${num(xs.length)}件のうち、APIキー無しで手元のモデルでも動く作りは${num(nl)}件、外部AIのキーが要る作りは${num(nk)}件です。社外に出せないデータを扱うなら、手元で動く作りのものから試してください。`)
+  const shown = xs.slice(0, 60)
+  const table = `<div class="ag-tbl"><table><thead><tr><th>OSS</th><th>何をするものか</th><th>★</th><th>動かし方</th><th>ライセンス</th></tr></thead><tbody>${xs.slice(0, 10).map(([r, old]) => `<tr><td><a href="${rUrl(r)}#ref=${REF}-n-${n.id}">${h(short(r))}</a></td><td>${h(r.name_ja || '')}</td><td>${num(r.stars)}${old ? '' : `<br><small>1週間で${r.d7 != null ? sgn(r.d7) : '—'}</small>`}</td><td>${h(runs(r))}</td><td>${h(r.license && r.license !== 'NOASSERTION' ? r.license : '表示なし')}</td></tr>`).join('')}</tbody></table></div>`
+  const others = liveNeeds.filter((x) => x.id !== n.id)
+  const title = `${n.q}｜使えるOSS${num(xs.length)}件と選び方（手元で動くか・ライセンス）｜${NAME}`
+  const desc = lead
+  const body = `${CSS}<section class="hero"><div class="wrap"><p class="kicker">${NAME}｜目的から探す</p><h1>${h(n.q)}</h1><p class="lead">${h(lead)}</p>${META('GitHub（★の数・README）', `${h(n.label)} ${num(xs.length)}件`)}</div></section>
+<div class="wrap"><p class="crumb" style="font-size:13px;color:var(--muted);padding:14px 0 0"><a href="${BASE}/">${NAME}</a> › 目的から探す › ${h(n.label)}</p>
+<section class="ag-sec"><h2>★の多い10件を比べる</h2><p class="lead2">「動かし方」は README の記述から判定したもので、動かして確かめた結果ではありません。★は、いま話題のものはきょう、これまでに話題になったものは取り直した日の数です。</p>${table}</section>
+<section class="ag-sec"><h2>選ぶときに確かめること</h2><div class="ag-box warn"><ul>${n.tips.map((t) => `<li>${h(t)}</li>`).join('')}<li>ライセンスがはっきりしないもの、AGPL・GPL のものは、社内で使うだけか、改造して配るか、サービスとして公開するかで守ることが変わります。業務で使う前に確かめてください。</li><li>拡張機能やエージェントが何を外へ送るかは、<a href="${SEC_URL}#ref=${REF}-n-${n.id}">AIエージェントとセキュリティ</a>にもまとめています。</li></ul></div></section>
+<section class="ag-sec"><h2>${h(n.label)}のOSS <small>${num(xs.length)}件・★の多い順${xs.length > shown.length ? `・上位${shown.length}件` : ''}</small></h2><div class="ag-grid">${shown.map(([r, old]) => (old ? pastCard(r, `n-${n.id}`) : repoCard(r, `n-${n.id}`))).join('')}</div></section>
+${cta(`n-${n.id}`)}
+<section class="ag-sec"><h2>ほかの目的から探す</h2><div class="ag-needs">${others.map((x) => `<a href="${nUrl(x)}#ref=${REF}-n-${n.id}">${h(x.label)}<small>${num(needRepos[x.id].length)}件</small></a>`).join('')}</div></section>
+<section class="ag-sec">${ABOUT}</section></div>`
+  const ld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url, description: desc, dateModified: UPDATED },
+    { '@context': 'https://schema.org', '@type': 'ItemList', numberOfItems: xs.length, itemListElement: xs.slice(0, 10).map(([r], i) => ({ '@type': 'ListItem', position: i + 1, url: rUrl(r), name: r.repo })) }]
+  const ogi = og({ name: `n-${n.id}`, title: n.label, sub: `GitHubで話題のOSS ${num(xs.length)}件・手元で動くか・ライセンス`, chips: xs.slice(0, 3).map(([r]) => short(r)), badge: '目的から探す' })
+  await write(`n/${n.id}.html`, shell(title, desc, url, body, ld, ogi, shareBox(`【${NAME}】${n.q}。GitHubで話題のOSS ${num(xs.length)}件を、手元のモデルで動くか・ライセンスつきで比べています。`, url, `n-${n.id}`)))
+  urls.push(url)
+  lastmod[url] = TODAY
 }
 
 // ---------- 大手の発表ごと
@@ -219,7 +289,6 @@ const secRepos = repos.filter((r) => {
   return SEC_EN.test(r.desc) || SEC_JA.test(r.what) || r.topics.some((t) => SEC_TOPIC.has(t))
 })
 const secHn = data.hn.filter((x) => SEC_HN.test(x.title))
-const SEC_URL = `${BASE}/security.html`
 {
   const url = SEC_URL
   const KINDS: [string, string, string][] = [
@@ -276,6 +345,7 @@ ${cta('archive')}
   const body = `${CSS}<section class="hero"><div class="wrap"><p class="kicker">いま話題のAIエージェントの技術・毎日更新</p><h1>${NAME}</h1><p class="lead">${h(desc)}</p>${META('GitHub（★の数・README）・各社の発表・Hacker News', `いま話題のOSS ${num(repos.length)}件・これまでに話題になったOSS ${num(past.length)}件・大手の発表 ${launches.length}件`)}</div></section>
 <div class="wrap">
 <section class="ag-sec"><div class="ag-box"><p><b><a href="${SEC_URL}#ref=${REF}-index">AIエージェントとセキュリティ</a></b>　拡張機能のバックドアや情報の送信など、開発者の間で起きたことと、AIで弱点を点検するOSS（${secRepos.length}件）をまとめています。</p></div></section>
+<section class="ag-sec"><h2>目的から探す</h2><p class="lead2">やりたいことごとに、GitHubで話題になったOSSを、手元のモデルで動くか・ライセンスつきで比べています。</p><div class="ag-needs">${liveNeeds.map((n) => `<a href="${nUrl(n)}#ref=${REF}-index">${h(n.label)}<small>${num(needRepos[n.id].length)}件</small></a>`).join('')}</div></section>
 <section class="ag-sec"><h2>大手の新しいエージェント</h2><div class="ag-grid">${launches.map((l) => launchCard(l, 'index')).join('')}</div></section>
 <section class="ag-sec"><h2>GitHubで急に伸びているOSS <small>${top.length}件・★の伸びの順</small></h2><p class="lead2">直近45日に公開されたAIエージェント関連のリポジトリを、1日あたりの★の増え方で並べています。</p><div class="ag-grid">${top.map((r) => repoCard(r, 'index')).join('')}</div></section>
 ${past.length ? `<section class="ag-sec"><h2>これまでに話題になったOSS <small><a href="${ARC_URL}#ref=${REF}-index">${num(past.length)}件の一覧</a></small></h2><p class="lead2">公開から45日を過ぎたものは、★の多い順にこちらに残しています。</p><div class="ag-grid">${past.slice(0, 12).map((r) => pastCard(r, 'index')).join('')}</div></section>` : ''}
