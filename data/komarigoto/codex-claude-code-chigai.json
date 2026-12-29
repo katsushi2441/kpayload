@@ -1,0 +1,106 @@
+{
+  "slug": "codex-claude-code-chigai",
+  "site": "agent",
+  "title": "ChatGPTのCodexとClaude Codeの違いは？",
+  "subtitle": "どう使い分けるか",
+  "need": "coding",
+  "answer": "CodexはOpenAIの、Claude CodeはAnthropicのコーディングエージェントで、どちらも手元のフォルダのファイルを読み、書き換え、コマンドを実行してくれます。大きな違いは契約で、CodexはChatGPTのプランで、Claude CodeはClaudeのプランかClaude Consoleで使います。すでに払っている契約に合わせて選び、迷うなら同じ作業を両方に頼んで比べるのが確実です。",
+  "situation": "ChatGPTを仕事で使っていて、コードを書かせるならCodexがよいと聞いたものの、いつものチャットと何が違うのかが分からない。周りではClaude Codeを使っている人も多く、どちらを入れればよいか決められない。Macで使いたいがどちらが向いているのか。こうした迷いはよく聞かれます。どちらも「会話で答えを返す」のではなく「手元のファイルを実際に触って作業する」ものなので、チャットとは使い方も、気をつける点も変わります。",
+  "options": [
+    {
+      "name": "Codex（ChatGPTのデスクトップアプリ・CLI・IDE拡張）",
+      "how": "ChatGPTのデスクトップアプリでサイドバーのCodexを選ぶか、ターミナルでCodex CLIを入れてプロジェクトのフォルダで codex と打ち、ChatGPTのアカウントでサインインします。",
+      "fit": "ChatGPTのPlus・Pro・Businessなどをすでに契約していて、その範囲でコードの作業も任せたいとき。",
+      "watch": "使える量はプランごとに決まっていて、ChatGPTとCodexで共有のこともあります。APIキーで使った分は、プランとは別にAPIの料金がかかります。"
+    },
+    {
+      "name": "Claude Code（ターミナル・VS Codeなど・デスクトップアプリ）",
+      "how": "ターミナルでClaude Codeを入れて claude と打ち、Claudeのアカウントでログインします。デスクトップアプリやVS Codeなどの拡張からも使えます。",
+      "fit": "ClaudeのPro・Max・Ultra・Team・Enterpriseを契約しているとき。使った分だけ払うClaude Consoleで使いたいとき。",
+      "watch": "パソコンに ANTHROPIC_API_KEY という環境変数が設定されていると、プランの範囲ではなくAPIの料金で動きます。"
+    },
+    {
+      "name": "両方入れて使い分ける",
+      "how": "同じリポジトリで、片方に作らせ、もう片方に確かめさせるといった使い方をします。プロジェクトの決まりを AGENTS.md に書いておけば、Codexは読み、Claude CodeもCLAUDE.mdの代わりに読むことができます。",
+      "fit": "片方の使える量の上限に当たることが多いとき。大事な変更を別のAIにも見てほしいとき。",
+      "watch": "契約が2つになります。2つが同じファイルを同時に書き換えないよう、作業するブランチやフォルダを分けてください。"
+    },
+    {
+      "name": "チャットのまま使う",
+      "how": "ChatGPTやClaudeのチャットにコードや画面の文言を貼って、書き方を聞いたり短いコードを書いてもらったりします。",
+      "fit": "数行のコードの質問や、エラーの意味を知りたいだけのとき。",
+      "watch": "自分で貼り付けて動かすので、ファイルが多い作業では手間と写し間違いが増えます。そうなったら、コーディングエージェントに移る目安です。"
+    }
+  ],
+  "extra": null,
+  "checks": [
+    "今契約しているのはChatGPTのプランか、Claudeのプランか（両方なら、使える量の多いほうから）",
+    "会社のコードを社外のAIに送ってよいか、会社の決まりを確かめたか",
+    "gitで作業前の状態に戻せるようにしてあるか",
+    "プロジェクトの決まり（使う言語・テストの流し方・触ってはいけない場所）を AGENTS.md や CLAUDE.md に書いたか"
+  ],
+  "ours": "当社は社内の開発や運用の多くをClaude Codeなどのコーディングエージェントに任せています。導入の代行や、使い始めたあとの相談もお受けしています。",
+  "links": [
+    [
+      "Claude Code・Codexを使いやすくするOSS",
+      "https://exbridge.jp/agent/n/coding.html"
+    ],
+    [
+      "Claude Code で非エンジニアの仕事を4つに分ける（当社のブログ）",
+      "https://exbridge.jp/vibeblog/2026-12-27-claude-code-hi-engineer-shigoto-4tsu-ni-wakeru.html"
+    ],
+    [
+      "Claude Code の導入の代行",
+      "https://exbridge.jp/outsourcing/claude-code-dounyu.html"
+    ]
+  ],
+  "faq": [
+    {
+      "q": "ChatGPTのチャットとCodexは何が違うの？",
+      "a": "チャットは会話の中で答えやコードを返し、それを自分で使います。Codexは手元のフォルダのファイルを読み、書き換え、テストなどのコマンドを実行するところまで自分で進めます。ChatGPTのデスクトップアプリでも、コードの作業はサイドバーのCodexを選ぶように案内されています。"
+    },
+    {
+      "q": "Claude CodeとCodexはどっちが賢い？",
+      "a": "使うモデルは時期によって入れ替わるので、一概には言えません。自分の仕事で同じ作業を両方に頼み、直す回数や確かめやすさで比べるのが一番確かです。"
+    },
+    {
+      "q": "Macで使うならどちらがいい？",
+      "a": "どちらもMacで使えます。Codexはターミナル用のインストーラーかHomebrew、またはChatGPTのデスクトップアプリで、Claude Codeはターミナル用のインストーラーかデスクトップアプリで入れられます。Macかどうかでは決まらないので、契約で選んでください。"
+    },
+    {
+      "q": "両方契約しないといけない？",
+      "a": "片方だけで十分に仕事になります。上限に当たる回数が多い、別のAIにも確かめてほしいといった理由がはっきりしてから、もう片方を足せば足ります。"
+    }
+  ],
+  "sources": [
+    [
+      "Codex CLI（OpenAI公式）",
+      "https://learn.chatgpt.com/docs/codex/cli"
+    ],
+    [
+      "ChatGPT desktop app（OpenAI公式）",
+      "https://learn.chatgpt.com/docs/app"
+    ],
+    [
+      "Codex Pricing（OpenAI公式）",
+      "https://learn.chatgpt.com/docs/pricing"
+    ],
+    [
+      "Claude Code overview（Anthropic公式）",
+      "https://code.claude.com/docs/en/overview"
+    ],
+    [
+      "Claude Code Authentication（Anthropic公式）",
+      "https://code.claude.com/docs/en/authentication"
+    ],
+    [
+      "Claude Code memory（CLAUDE.md・AGENTS.md）（Anthropic公式）",
+      "https://code.claude.com/docs/en/memory"
+    ],
+    [
+      "Use Claude Code with your Pro, Max, or Ultra plan（Claudeヘルプセンター）",
+      "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan"
+    ]
+  ],
+  "checked": "2026-12-29"
+}

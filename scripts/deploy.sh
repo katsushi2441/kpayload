@@ -167,6 +167,12 @@ if [ "$what" = "agent" ] || [ "$what" = "all" ]; then
   /usr/bin/python3 "$SD/put_changed.py" /home/kojima/work/exbridge_jp /web/exbridge_jp agent || rc=1
 fi
 
+if [ "$what" = "komarigoto" ] || [ "$what" = "all" ]; then
+  echo "== exbridge.jp: solution/q/ =="
+  # 業務のシステムの困りごと（2026-12-29）。build-komarigoto.ts が exbridge_jp/solution/q/ に直接書く。原稿は data/komarigoto（site: solution）
+  /usr/bin/python3 "$SD/put_changed.py" /home/kojima/work/exbridge_jp /web/exbridge_jp solution/q || rc=1
+fi
+
 if [ "$what" = "vuln" ] || [ "$what" = "all" ]; then
   echo "== exbridge.jp: vuln/ =="
   # Kurage 悪用された脆弱性トラッカー（2026-12-21）。build-vuln.ts が exbridge_jp/vuln/ に直接書く。データは data/vuln（vuln-fetch.py が毎日）

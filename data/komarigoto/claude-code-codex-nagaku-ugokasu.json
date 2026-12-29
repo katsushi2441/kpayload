@@ -1,0 +1,111 @@
+{
+  "slug": "claude-code-codex-nagaku-ugokasu",
+  "site": "agent",
+  "title": "Claude Code・Codexを承認なしで長く動かしたい",
+  "subtitle": "安全に任せる設定",
+  "need": "coding",
+  "answer": "長く任せたいときは、確認をすべて外すのではなく、Claude Codeならauto モード、CodexならAuto（作業フォルダの中の編集と実行は任せ、外に出る操作だけ確認）を使い、よく使うコマンドを許可しておくのが安全です。確認を丸ごと外す起動の仕方は、コンテナや仮想マシンのように壊れても困らない隔離した環境の中だけにしてください。",
+  "situation": "テストを流すたび、ファイルを1つ直すたびに「実行してよいか」と聞かれ、席を外すと作業が止まってしまう。夜のあいだや会議中に進めておいてほしいのに、戻ってくると最初の確認で待っていた。そこで確認を出さない起動の仕方を探して、そのまま普段のパソコンで使ってしまう人が少なくありません。確認を減らすこと自体は正しい方向ですが、「どこまで任せるか」と「任せた操作が届く範囲」を分けて考えないと、思わぬファイルの削除や情報の持ち出しにつながります。",
+  "options": [
+    {
+      "name": "Claude Code：auto モードと許可の一覧",
+      "how": "auto モードでは、いちいち聞かずに進め、実行の前に別のモデルが危ない操作かを確かめて止めます。よく使うコマンドは settings.json の許可（allow）に、触らせたくない操作は拒否（deny）に書いておきます。",
+      "fit": "普段のパソコンで、方向がはっきりした作業を長めに任せたいとき。",
+      "watch": "公式ドキュメントでも、auto モードは確認を減らすものであって安全を保証するものではないとされています。本番の操作や大事なデータに触る作業は、人が確かめてください。"
+    },
+    {
+      "name": "Codex：Auto と自動の承認レビュー",
+      "how": "既定の Auto（--sandbox workspace-write --ask-for-approval on-request）では、作業フォルダの中の読み書きとコマンドの実行は聞かずに進み、フォルダの外の編集やネットワークを使うときだけ確認します。approvals_reviewer = \"auto_review\" にすると、その確認も別のAIが見て判断します。",
+      "fit": "ネットワークを使わない作業を、手元のリポジトリの中で長く任せたいとき。",
+      "watch": "ネットワークを許可するとコマンドが外に自由につながるので、許可するなら行き先を決めて絞ってください。"
+    },
+    {
+      "name": "確認が要る操作は断る設定で、決まった作業だけ流す",
+      "how": "Claude Codeなら claude -p に --permission-mode dontAsk と --allowedTools を付け、許可したもの以外は断らせます。Codexなら --ask-for-approval never をサンドボックスと組み合わせ、確認を出さずにサンドボックスの範囲だけで動かします。",
+      "fit": "テストや決まった点検のように、使う操作が前もって分かっている自動の処理。",
+      "watch": "許可していない操作は止まらずに断られるので、途中でうまくいかなかった箇所を後から記録で確かめる必要があります。"
+    },
+    {
+      "name": "コンテナや仮想マシンの中で確認をすべて外す",
+      "how": "Claude Codeの --dangerously-skip-permissions（bypassPermissions）や、Codexの --dangerously-bypass-approvals-and-sandbox（--yolo）を、隔離した環境の中だけで使います。",
+      "fit": "壊れても作り直せる使い捨ての環境で、完全に人の手を離して動かしたいとき。",
+      "watch": "ほとんどの操作が誰にも確かめられずに動くので、読んだファイルやWebページに仕込まれた指示（プロンプトインジェクション）にも従ってしまうおそれがあります。その環境に置いたAPIキーやログイン情報は持ち出されうると考えてください。"
+    }
+  ],
+  "extra": {
+    "title": "任せ方と、操作が届く範囲は別に決める",
+    "items": [
+      "どこまで聞かずに進めるかは、Claude Codeは権限のモードと許可・拒否の一覧で、Codexは承認の方針（approval policy）で決めます。",
+      "操作がどこまで届くかは、サンドボックスやコンテナで決めます。Codexは手元では既定でネットワークを切り、書き込みを作業フォルダに限ります。",
+      "Claude CodeのBashのサンドボックスは便利ですが、公式ドキュメントでは「セキュリティの境界ではない」とされています。Claude Code自体が届く範囲を絞るなら、コンテナや仮想マシンを使います。",
+      "Claude Codeの拒否（deny）の一覧は、確認をすべて外すモードでも効きます。消されて困る場所や本番への反映は、拒否に書いておくと安心です。"
+    ]
+  },
+  "checks": [
+    "作業用のブランチで動かし、始める前にコミットして戻せるようにしたか",
+    "その環境から本番のサーバーやAPIキー、ログイン情報が読めないか",
+    "ネットワークを許可するなら、つなげてよい行き先を決めたか",
+    "消されて困るものや本番への反映を、拒否の一覧や確認の対象に入れたか",
+    "任せたあとに、何を実行したかを記録や差分で確かめる段取りがあるか"
+  ],
+  "ours": "当社は社内の開発や運用の多くをClaude Codeなどに任せていて、長く動かすときも書き換えの確定は人が画面で行う作りにしています。権限の決め方を含めた導入の代行や、AIエージェントの安全な使い方の相談もお受けしています。",
+  "links": [
+    [
+      "AIエージェントとセキュリティ",
+      "https://exbridge.jp/agent/security.html"
+    ],
+    [
+      "Claude Code・Codexを使いやすくするOSS",
+      "https://exbridge.jp/agent/n/coding.html"
+    ],
+    [
+      "Claude Code の導入の代行",
+      "https://exbridge.jp/outsourcing/claude-code-dounyu.html"
+    ]
+  ],
+  "faq": [
+    {
+      "q": "--dangerously-skip-permissions を普段のパソコンで使っても大丈夫？",
+      "a": "おすすめしません。公式ドキュメントでは、このモードはインターネットにつながらないコンテナや仮想マシンなど、手元のパソコンを壊すおそれのない隔離した環境だけで使うように書かれています。確認を減らしたいだけなら、auto モードと許可の一覧で足ります。"
+    },
+    {
+      "q": "サンドボックスを有効にすれば、全部許可しても安全？",
+      "a": "安全とは言えません。Claude CodeのBashのサンドボックスはセキュリティの境界ではないとされていて、ファイルの読み書きをするClaude Code自身の機能や、手元のMCPサーバーはサンドボックスの外で動きます。届く範囲をきちんと絞るなら、コンテナや仮想マシンの中で動かしてください。"
+    },
+    {
+      "q": "Codexで確認を出さずに動かすには？",
+      "a": "--ask-for-approval never（-a never）で確認を出さなくできます。サンドボックスの設定とは別なので、workspace-write などと組み合わせれば、作業フォルダの外やネットワークには出られないまま確認なしで進みます。サンドボックスも外す --yolo は、隔離した環境の中だけにしてください。"
+    },
+    {
+      "q": "夜のあいだ動かしておいて、朝に確かめるのは危ない？",
+      "a": "作業用のブランチで動かし、本番に触れない環境にしておけば、朝に差分を見て採るか捨てるかを決める使い方ができます。危ないのは、本番の認証情報が読める環境で確認をすべて外して動かすことです。"
+    }
+  ],
+  "sources": [
+    [
+      "Configure permissions（Claude Code公式）",
+      "https://code.claude.com/docs/en/permissions"
+    ],
+    [
+      "Choose a permission mode（Claude Code公式）",
+      "https://code.claude.com/docs/en/permission-modes"
+    ],
+    [
+      "Bash sandboxing overview（Claude Code公式）",
+      "https://code.claude.com/docs/en/sandboxing"
+    ],
+    [
+      "Claude Code settings（Claude Code公式）",
+      "https://code.claude.com/docs/en/settings"
+    ],
+    [
+      "Sandbox environments（Claude Code公式）",
+      "https://code.claude.com/docs/en/sandbox-environments"
+    ],
+    [
+      "Agent approvals & security（OpenAI Codex公式）",
+      "https://learn.chatgpt.com/docs/agent-approvals-security"
+    ]
+  ],
+  "checked": "2026-12-29"
+}

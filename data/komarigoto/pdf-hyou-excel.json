@@ -1,0 +1,103 @@
+{
+  "slug": "pdf-hyou-excel",
+  "site": "solution",
+  "title": "PDFの表をエクセルに変換するには",
+  "subtitle": "崩れる理由と、会社のPCで使える方法",
+  "need": null,
+  "answer": "PDFの表をエクセルにするには、まず Excel の「データの取得」から PDF を選ぶ方法（Power Query）を試すのが近道で、ネットの変換サイトに書類を上げずに会社のパソコンの中だけで済みます。Acrobat を使える職場なら「PDF を書き出し」で Excel 形式にもできます。ただし、紙をスキャンしただけの PDF は文字が画像なので、先に OCR で文字にしないと表になりません。",
+  "situation": "取引先から届いた見積や一覧表が PDF で、Excel で集計し直したいという相談はよくあります。コピーして貼ると列がずれる、セルの結合が崩れる、数字が文字として入って計算できない、といったことが起きがちです。職場のパソコンはセキュリティの決まりで、ネットの変換サイトに社外の書類を上げられないことも多く、手で打ち直すしかないと思われがちです。",
+  "options": [
+    {
+      "name": "Excel の「データの取得」から PDF を読み込む（Power Query）",
+      "how": "Excel の［データの取得］でファイルの種類から PDF を選び、表示された表の一覧（ナビゲーター）から欲しい表を選んで読み込むか、Power Query エディターで整えてから読み込みます。",
+      "fit": "文字の入った PDF（Word や Excel から作られた PDF）で、PDF の取り込みに対応した Excel を使っている職場",
+      "watch": "複数行にまたがる行がうまく分かれないことがあります。そのときは Power Query の「フィル」や「グループ化」で整えます。ページの多い PDF は読み込むページを絞ると速くなります。"
+    },
+    {
+      "name": "Acrobat で Excel 形式に書き出す",
+      "how": "Acrobat で PDF を開き、［変換］または［PDF を書き出し］からスプレッドシート（Excel）を選びます。表の部分だけを選んで「選択範囲を書き出し」で XLSX にする方法もあります。",
+      "fit": "有償の Acrobat を使える職場、表の体裁もある程度残したい場合",
+      "watch": "結合セルや罫線の無い表は、書き出したあとで列を手直しすることがあります。"
+    },
+    {
+      "name": "スキャンした PDF は OCR で文字にしてから変換する",
+      "how": "Acrobat の編集や OCR の機能で、画像の PDF を文字の入った PDF にしてから、上の2つの方法で Excel にします。",
+      "fit": "紙をスキャンした PDF、FAX で届いた PDF",
+      "watch": "OCR は数字の読み違い（1と7、0と8など）が起きます。合計の行と照らして確かめてください。"
+    },
+    {
+      "name": "たくさんの PDF をまとめて AI が読める形にする",
+      "how": "Microsoft の MarkItDown などで PDF を Markdown の文字に変え、表をプログラムや AI で Excel に組み直します。",
+      "fit": "同じ形の PDF が毎月何十枚も届く場合",
+      "watch": "MarkItDown は文字の入った PDF 向けで、スキャンした PDF からは文字が取れません。プログラムを用意する手間がかかります。"
+    }
+  ],
+  "extra": {
+    "title": "表が崩れる主な理由",
+    "items": [
+      "PDF には「表」という情報が無く、文字が置かれた位置しか入っていないものが多い",
+      "罫線の無い表は、どこで列が分かれるかを読む側が推し量るしかない",
+      "スキャンした PDF は文字ではなく画像なので、そのままでは読み込めない",
+      "数字に桁区切りや全角が混じると、Excel が文字として扱い計算できない"
+    ]
+  },
+  "checks": [
+    "PDF の文字をマウスで選べるか（選べなければスキャンの PDF なので OCR が先）",
+    "使っている Excel に［データの取得］→ PDF があるか",
+    "社外の変換サイトに書類を上げてよいか（社内の決まり）",
+    "同じ形の PDF が何枚あるか（1枚なら手直し、たくさんなら仕組みにする）",
+    "変換後に合計や件数を元の PDF と照らす人を決めたか"
+  ],
+  "ours": "株式会社エクスブリッジは、MarkItDown で日本語の Excel や PDF を変換して表がどう出るかを実際に測り、記事にしています。PDF や紙の書類からのデータ入力の代行も受けています。",
+  "links": [
+    [
+      "当社のブログ記事「MarkItDown で日本語の Excel・PDF を実測」",
+      "https://exbridge.jp/vibeblog/2026-12-09-markitdown-nihongo-excel-pdf-jissoku.html"
+    ],
+    [
+      "データ入力の代行",
+      "https://exbridge.jp/outsourcing/data-entry.html"
+    ],
+    [
+      "AI-OCR（業務・業種別ソリューション）",
+      "https://exbridge.jp/solution/ai-ocr.html"
+    ]
+  ],
+  "faq": [
+    {
+      "q": "ネットの変換サイトを使わずに PDF を Excel にできますか？",
+      "a": "できます。Excel の［データの取得］から PDF を読み込む方法なら、会社のパソコンの中だけで表を取り出せます。Acrobat があれば Excel 形式への書き出しも使えます。"
+    },
+    {
+      "q": "PDF の表をコピーして貼ると1列にまとまってしまいます。",
+      "a": "PDF には文字の位置しか入っていないことが多く、コピーでは列の区切りが伝わりません。Excel の［データの取得］→ PDF で表として読み込むと、列が分かれた形で取り込めることが多いです。"
+    },
+    {
+      "q": "スキャンした PDF を Excel にできないのはなぜですか？",
+      "a": "スキャンした PDF は中身が画像で、文字のデータが入っていないためです。OCR で文字にしてから変換してください。"
+    },
+    {
+      "q": "変換した数字で計算できません。",
+      "a": "数字が文字として入っている可能性があります。Power Query で列のデータ型を数値に変えるか、全角や桁区切りの記号を取り除いてから計算してください。"
+    }
+  ],
+  "sources": [
+    [
+      "Power Query PDF コネクタ（Microsoft Learn）",
+      "https://learn.microsoft.com/ja-jp/power-query/connectors/pdf"
+    ],
+    [
+      "PDF を他のファイル形式に変換（Adobe Acrobat ヘルプ）",
+      "https://helpx.adobe.com/jp/acrobat/using/exporting-pdfs-file-formats.html"
+    ],
+    [
+      "スキャンした PDF の編集（Adobe Acrobat ヘルプ）",
+      "https://helpx.adobe.com/jp/acrobat/using/edit-scanned-pdfs.html"
+    ],
+    [
+      "MarkItDown（GitHub・Microsoft）",
+      "https://github.com/microsoft/markitdown"
+    ]
+  ],
+  "checked": "2026-12-29"
+}

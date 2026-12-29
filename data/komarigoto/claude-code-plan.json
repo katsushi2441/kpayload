@@ -1,0 +1,94 @@
+{
+  "slug": "claude-code-plan",
+  "site": "agent",
+  "title": "Claude Codeはどのプランを選ぶ？",
+  "subtitle": "Pro・Max・APIの違い",
+  "need": "coding",
+  "answer": "1人で試しながら使うならProから始め、毎日長く使って上限に何度も当たるならMaxやUltraに上げ、会社で何人かで使うならTeamかEnterprise、使った分だけ払いたいときや自動の処理で使うならClaude ConsoleのAPIの料金、という選び方が基本です。金額と使える量は変わるので、公式の料金のページで確かめてください。",
+  "situation": "Claude Codeを使ってみたいが、Proで足りるのか、最初からMaxにすべきなのか分からない。APIキーで使う方法もあると聞いて、どちらが得なのか迷う。会社で何人かに使わせたいが、個人の契約でよいのか。こうした相談はとても多く聞かれます。プランの違いは主に「使える量」と「誰が管理するか」と「払い方」なので、まず自分の使い方をこの3つで整理すると決めやすくなります。",
+  "options": [
+    {
+      "name": "Pro",
+      "how": "claude.ai のPro を契約し、Claude Codeを起動したときに同じアカウントでログインします。",
+      "fit": "1人で、まず仕事で使えるか試したいとき。1日のうち一部の時間だけ使うとき。",
+      "watch": "5時間ごとの上限と週ごとの上限があり、ClaudeのアプリとClaude Codeで同じ枠を使います。長い作業を続けると上限に当たりやすくなります。"
+    },
+    {
+      "name": "Max・Ultra",
+      "how": "Proより使える量が多いプランです。上限に当たることが続いたら、こちらに上げます。",
+      "fit": "毎日長い時間Claude Codeに作業を任せるとき。大きなリポジトリを扱うとき。",
+      "watch": "Max にも5時間ごとの上限と週ごとの上限があります。Ultra は週ごとの上限で、確認済みのアカウントには5時間ごとの上限がありません。プランに付くAPIのクレジットは、Claude Codeでは使えません。"
+    },
+    {
+      "name": "Team・Enterprise",
+      "how": "会社で契約し、管理者がメンバーを招待します。メンバーは招待されたアカウントでClaude Codeにログインします。",
+      "fit": "会社で何人かが使うとき。誰がどれだけ使ったかを見たい、使える額に上限を付けたい、SSOで管理したいとき。",
+      "watch": "Teamは管理の機能やSSO、組織全体のClaude Codeの設定を配る機能があり、Enterpriseはそれに加えてドメインの取り込みや役割ごとの権限、コンプライアンスAPIがあります。人数と必要な管理で選びます。"
+    },
+    {
+      "name": "Claude Console（APIの料金）",
+      "how": "Claude Consoleのアカウントでログインし、使った分だけAPIの料金を払います。",
+      "fit": "使う量が月ごとに大きく変わるとき。自動の処理で動かすとき。組織で使える額や使い道をワークスペースごとに分けたいとき。",
+      "watch": "使った分だけかかるので、長い作業を続けると想定より高くなることがあります。使える額の上限を必ず設定してください。"
+    }
+  ],
+  "extra": null,
+  "checks": [
+    "1人で使うのか、会社で何人かで使うのか",
+    "1日にどのくらいの時間、Claude Codeに作業を任せるか（使い始めたら /usage や /status で残りを確かめる）",
+    "会社のコードを扱うなら、管理者が使い方を見られる契約が要るか",
+    "パソコンに ANTHROPIC_API_KEY が設定されていないか（あると、プランでなくAPIの料金で動く）"
+  ],
+  "ours": "当社は社内の開発や運用の多くをClaude Codeに任せています。会社でClaude Codeを使い始めるときの契約の選び方や設定を含めて、導入の代行をお受けしています。",
+  "links": [
+    [
+      "Claude Code の導入の代行",
+      "https://exbridge.jp/outsourcing/claude-code-dounyu.html"
+    ],
+    [
+      "Claude Code で非エンジニアの仕事を4つに分ける（当社のブログ）",
+      "https://exbridge.jp/vibeblog/2026-12-27-claude-code-hi-engineer-shigoto-4tsu-ni-wakeru.html"
+    ],
+    [
+      "AI-IT顧問",
+      "https://exbridge.jp/ai-it-komon.html"
+    ]
+  ],
+  "faq": [
+    {
+      "q": "Claude CodeはProで足りますか？",
+      "a": "試しに使う、1日の一部の時間だけ使うという使い方なら、Proで始めて問題ありません。上限に当たって待つことが何度も続くようになったら、MaxやUltraを考える目安です。"
+    },
+    {
+      "q": "MaxとAPI、どちらが得ですか？",
+      "a": "使う量によります。毎日決まって長く使うならプランのほうが読みやすく、使う量が月ごとに大きく変わる、自動の処理で使うといった場合はAPIの料金のほうが合うことがあります。両方の金額は公式の料金のページで確かめてください。"
+    },
+    {
+      "q": "上限に達したらどうなりますか？",
+      "a": "上限が戻るまで待つか、使用量のクレジット（usage credits）を有効にして続けるか、上のプランに上げるかを選べます。Claude Consoleのアカウントに切り替えて、APIの料金で続けることもできます。"
+    },
+    {
+      "q": "会社で使うのに、社員それぞれが個人のProを契約してもいいですか？",
+      "a": "使うことはできますが、公式ドキュメントでは会社で使う場合はTeamかEnterpriseが勧められています。管理者が利用状況を見たり、使える額に上限を付けたり、組織の設定を配ったりできるので、何人かで使うならこちらを考えてください。"
+    }
+  ],
+  "sources": [
+    [
+      "Plans & pricing（Claude公式）",
+      "https://claude.com/pricing"
+    ],
+    [
+      "Use Claude Code with your Pro, Max, or Ultra plan（Claudeヘルプセンター）",
+      "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan"
+    ],
+    [
+      "Claude Code Authentication（Claude Code公式）",
+      "https://code.claude.com/docs/en/authentication"
+    ],
+    [
+      "Manage costs effectively（Claude Code公式）",
+      "https://code.claude.com/docs/en/costs"
+    ]
+  ],
+  "checked": "2026-12-29"
+}

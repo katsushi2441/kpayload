@@ -22,6 +22,7 @@ import { fileURLToPath } from 'node:url'
 import { SITE } from './site'
 import { TODAY, h, attr, shell as baseShell } from './page-shell'
 import { companyPr } from './company-pr'
+import { loadKm, kmBody, kmLd, kmTitle } from './komarigoto-render'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const outDir = '/home/kojima/work/exbridge_jp/agent'
@@ -66,6 +67,7 @@ const pUrl = (l: Launch) => `${BASE}/p/${l.slug}.html`
 const short = (r: Repo) => r.repo.split('/')[1]
 const ARC_URL = `${BASE}/archive.html`
 const SEC_URL = `${BASE}/security.html`
+const SEC_HN = /backdoor|secur|vulnerab|sends (your|each)|leak|exploit|malware|injection|privacy|training on|telemetry/i
 
 const xw = (t: string) => [...t].reduce((a, c) => a + (c.charCodeAt(0) < 0x1100 ? 1 : 2), 0)
 function shareBox(text: string, url: string, kind: string): string {
@@ -246,6 +248,91 @@ ${cta(`n-${n.id}`)}
   lastmod[url] = TODAY
 }
 
+// ---------- ニュースの1件1ページ（2026-12-29 ユーザー「トレンドの技術のニュースが拾われてアクセス数に貢献したし」「ニュースの1件1ページも進めて」）
+// まとめは scripts/agent-news.py（gemma4）が data/agent/news.json に残す。items.json の hn（直近14日）から外れても消さないので、ページは残り続ける。
+type NewsSum = { lead: string; points: string[]; reactions: string[]; meaning: string }
+type News = Hn & { summary?: NewsSum; has_article?: boolean }
+const newsFile = path.join(root, 'data', 'agent', 'news.json')
+const newsAll = ((await fs.stat(newsFile).then(() => true, () => false)) ? Object.values(JSON.parse(await fs.readFile(newsFile, 'utf8')) as Record<string, News>) : [])
+  .filter((x) => x.summary).sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.points - a.points)
+const NEWS_BASE = `${BASE}/news`
+const newsUrl = (x: { id: string }) => `${NEWS_BASE}/${x.id}.html`
+const newsIds = new Set(newsAll.map((x) => x.id))
+function newsUrlOf(x: { id: string }): string { return newsIds.has(x.id) ? newsUrl(x) : '' }
+const newsTitle = (x: News) => x.title_ja || x.title
+for (const x of newsAll) {
+  const url = newsUrl(x)
+  const s = x.summary!
+  const sec = SEC_HN.test(x.title)
+  const others = newsAll.filter((y) => y.id !== x.id).slice(0, 8)
+  const title = `${newsTitle(x)}｜Hacker Newsで話題・開発者の反応｜${NAME}`
+  const desc = s.lead
+  const src = `${x.url ? `<a href="${attr(x.url)}" rel="nofollow noopener">元の記事</a>・` : ''}<a href="${attr(x.hn)}" rel="nofollow noopener">Hacker News</a>（${num(x.points)}点・コメント${num(x.comments)}件）`
+  const body = `${CSS}<section class="hero"><div class="wrap"><p class="kicker">${NAME}｜開発者の間の話題</p><h1>${h(newsTitle(x))}</h1><p class="lead">${h(s.lead)}</p>${META(src, `${ymd(x.date)}に Hacker News で話題`)}</div></section>
+<div class="wrap"><p class="crumb" style="font-size:13px;color:var(--muted);padding:14px 0 0"><a href="${BASE}/">${NAME}</a> › <a href="${NEWS_BASE}/">開発者の間の話題</a></p>
+<section class="ag-sec"><h2>${x.has_article ? '記事の要点' : '分かっていること'}</h2><div class="ag-box"><ul>${s.points.map((t) => `<li>${h(t)}</li>`).join('')}</ul>${x.has_article ? '' : '<p class="note">元の記事の本文は取得できなかったため、題名と Hacker News のコメントから分かる範囲だけを書いています。</p>'}</div></section>
+${s.reactions.length ? `<section class="ag-sec"><h2>開発者の反応 <small>Hacker News のコメントから</small></h2><div class="ag-box"><ul>${s.reactions.map((t) => `<li>${h(t)}</li>`).join('')}</ul><p class="note">コメントはそれぞれ投稿した人の意見で、事実と確かめたものではありません。</p></div></section>` : ''}
+${s.meaning ? `<section class="ag-sec"><h2>会社でAIを使う人が確かめておくこと</h2><div class="ag-box warn"><p>${h(s.meaning)}</p>${sec ? `<p>AIエージェントと情報の扱いについては <a href="${SEC_URL}#ref=${REF}-news-${x.id}">AIエージェントとセキュリティ</a> にもまとめています。</p>` : ''}</div></section>` : ''}
+<section class="ag-sec"><h2>元の情報</h2><div class="ag-box"><dl><dt>題名（原文）</dt><dd>${h(x.title)}</dd>${x.url ? `<dt>元の記事</dt><dd><a href="${attr(x.url)}" rel="nofollow noopener" target="_blank">${h(x.url.replace(/^https?:\/\//, '').slice(0, 70))}</a></dd>` : ''}<dt>Hacker News</dt><dd><a href="${attr(x.hn)}" rel="nofollow noopener" target="_blank">${num(x.points)}点・コメント${num(x.comments)}件</a></dd><dt>話題になった日</dt><dd>${ymd(x.date)}</dd></dl></div></section>
+${cta(`news-${x.id}`)}
+${liveNeeds.length ? `<section class="ag-sec"><h2>目的からOSSを探す</h2><div class="ag-needs">${liveNeeds.map((n) => `<a href="${nUrl(n)}#ref=${REF}-news-${x.id}">${h(n.label)}<small>${num(needRepos[n.id].length)}件</small></a>`).join('')}</div></section>` : ''}
+${others.length ? `<section class="ag-sec"><h2>ほかの話題</h2><div class="ag-box ag-hn"><ul>${others.map((y) => `<li><a href="${newsUrl(y)}#ref=${REF}-news-${x.id}"><b>${h(newsTitle(y))}</b></a><br><small>${ymd(y.date)}・${num(y.points)}点</small></li>`).join('')}</ul></div></section>` : ''}
+<section class="ag-sec"><p class="note">Hacker News で点数の高い記事を毎日集め、元の記事の本文と上位のコメントを AI（手元で動かしている gemma4）が日本語でまとめています。元の記事の文はそのまま載せず、要点にして出典のリンクを付けています。</p>${ABOUT}</section></div>`
+  const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: newsTitle(x), description: desc, url, datePublished: x.date, dateModified: x.date, isBasedOn: x.url || x.hn,
+    author: { '@type': 'Organization', name: '株式会社エクスブリッジ' }, publisher: { '@type': 'Organization', name: NAME } }]
+  const ogi = og({ name: `news-${x.id}`, title: newsTitle(x).slice(0, 38), sub: `Hacker Newsで${num(x.points)}点・コメント${num(x.comments)}件`, chips: ['要点', '開発者の反応', '会社で確かめること'], badge: '開発者の間の話題' })
+  await write(`news/${x.id}.html`, shell(title, desc, url, body, ld, ogi, shareBox(`【${NAME}】${newsTitle(x)}— ${s.lead}`, url, 'news')))
+  urls.push(url)
+  lastmod[url] = x.date
+}
+if (newsAll.length) {
+  const url = `${NEWS_BASE}/`
+  const desc = `海外の開発者の掲示板 Hacker News で点数の高かったAIエージェント・AI開発の話題${num(newsAll.length)}件を、新しい順に並べています。それぞれ、記事の要点と、コメントで出た開発者の反応、会社でAIを使う人が確かめておくことを日本語でまとめました。`
+  const body = `${CSS}<section class="hero"><div class="wrap"><p class="kicker">${NAME}</p><h1>開発者の間の話題（Hacker News）</h1><p class="lead">${h(desc)}</p>${META('Hacker News・各記事', `話題 ${num(newsAll.length)}件`)}</div></section>
+<div class="wrap"><p class="crumb" style="font-size:13px;color:var(--muted);padding:14px 0 0"><a href="${BASE}/">${NAME}</a> › 開発者の間の話題</p>
+<section class="ag-sec"><div class="ag-box ag-hn"><ul>${newsAll.map((y) => `<li><a href="${newsUrl(y)}#ref=${REF}-news-index"><b>${h(newsTitle(y))}</b></a><br>${h(y.summary!.lead)}<br><small>${ymd(y.date)}・${num(y.points)}点・コメント${num(y.comments)}件</small></li>`).join('')}</ul></div></section>
+${cta('news-index')}
+<section class="ag-sec">${ABOUT}</section></div>`
+  const ld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: '開発者の間の話題（Hacker News）', url, description: desc, dateModified: UPDATED },
+    { '@context': 'https://schema.org', '@type': 'ItemList', numberOfItems: newsAll.length, itemListElement: newsAll.slice(0, 30).map((y, i) => ({ '@type': 'ListItem', position: i + 1, url: newsUrl(y), name: newsTitle(y) })) }]
+  const ogi = og({ name: 'news-index', title: '開発者の間の話題', sub: `Hacker Newsで話題のAI開発の記事 ${num(newsAll.length)}件`, chips: ['要点', '開発者の反応', '毎日更新'], badge: NAME })
+  await write('news/index.html', shell(`開発者の間の話題（Hacker News）${num(newsAll.length)}件｜AIエージェント・AI開発｜${NAME}`, desc, url, body, ld, ogi, shareBox(`【${NAME}】Hacker News で話題のAI開発の記事を、要点と開発者の反応つきで毎日。`, url, 'news-index')))
+  urls.push(url)
+  lastmod[url] = UPDATED
+}
+
+// ---------- 困りごとのページ（2026-12-29・原稿は data/komarigoto/*.json の site: agent。部品は komarigoto-render.ts）
+const kms = await loadKm(root, 'agent')
+const Q_BASE = `${BASE}/q`
+const qUrl = (slug: string) => `${Q_BASE}/${slug}.html`
+for (const k of kms) {
+  const url = qUrl(k.slug)
+  const title = kmTitle(k, NAME)
+  const nd = k.need ? liveNeeds.find((n) => n.id === k.need) : undefined
+  const rel = nd ? `<section class="km-sec"><h2>${h(nd.label)}のOSS <small style="font-size:13px;color:var(--muted)"><a href="${nUrl(nd)}#ref=${REF}-q-${k.slug}">${num(needRepos[nd.id].length)}件の比較</a></small></h2><div class="ag-grid">${needRepos[nd.id].slice(0, 6).map(([r, old]) => (old ? pastCard(r, `q-${k.slug}`) : repoCard(r, `q-${k.slug}`))).join('')}</div></section>` : ''
+  const others = `<section class="km-sec"><h2>ほかの困りごと</h2><div class="km-list">${kms.filter((x) => x.slug !== k.slug).map((x) => `<a href="${qUrl(x.slug)}#ref=${REF}-q-${k.slug}">${h(x.title)}</a>`).join('')}</div></section>`
+  const crumb = `<p class="crumb" style="font-size:13px;color:var(--muted);padding:14px 0 0"><a href="${BASE}/">${NAME}</a> › <a href="${Q_BASE}/">困りごとから探す</a></p>`
+  const body = `${CSS}` + kmBody(k, { kicker: `${NAME}｜困りごとから探す`, ref: REF, crumb, related: rel, others }) + `<div class="wrap">${cta(`q-${k.slug}`)}<section class="ag-sec">${ABOUT}</section></div>`
+  const ogi = og({ name: `q-${k.slug}`, title: k.title.slice(0, 30), sub: k.subtitle, chips: k.options.slice(0, 3).map((x) => x.name.slice(0, 12)), badge: '困りごとから探す' })
+  await write(`q/${k.slug}.html`, shell(title, k.answer, url, body, kmLd(k, url, title, NAME), ogi, shareBox(`【${NAME}】${k.title}｜${k.subtitle}`, url, 'q')))
+  urls.push(url)
+  lastmod[url] = k.checked
+}
+if (kms.length) {
+  const url = `${Q_BASE}/`
+  const desc = `AIやAIエージェントについて、よく聞かれる困りごと${num(kms.length)}件に答えています。それぞれ、やり方の比べ方・始める前に確かめること・よくある質問・出典をまとめました。`
+  const body = `${CSS}<section class="hero"><div class="wrap"><p class="kicker">${NAME}</p><h1>AI・AIエージェントの困りごとから探す</h1><p class="lead">${h(desc)}</p></div></section>
+<div class="wrap"><p class="crumb" style="font-size:13px;color:var(--muted);padding:14px 0 0"><a href="${BASE}/">${NAME}</a> › 困りごとから探す</p>
+<section class="ag-sec"><div class="ag-grid">${kms.map((k) => `<a class="ag-card" href="${qUrl(k.slug)}#ref=${REF}-q-index"><b>${h(k.title)}</b><i>${h(k.subtitle)}</i><p>${h(k.answer)}</p></a>`).join('')}</div></section>
+${cta('q-index')}<section class="ag-sec">${ABOUT}</section></div>`
+  const ld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'AI・AIエージェントの困りごとから探す', url, description: desc },
+    { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: kms.map((k, i) => ({ '@type': 'ListItem', position: i + 1, url: qUrl(k.slug), name: k.title })) }]
+  const ogi = og({ name: 'q-index', title: 'AIの困りごとから探す', sub: `よく聞かれる${num(kms.length)}件に答える`, chips: kms.slice(0, 3).map((k) => k.title.slice(0, 12)), badge: NAME })
+  await write('q/index.html', shell(`AI・AIエージェントの困りごとから探す｜${NAME}`, desc, url, body, ld, ogi, shareBox(`【${NAME}】AI・AIエージェントのよくある困りごとに、やり方の比べ方と出典つきで答えています。`, url, 'q-index')))
+  urls.push(url)
+  lastmod[url] = UPDATED
+}
+
 // ---------- 大手の発表ごと
 for (const l of launches) {
   const url = pUrl(l)
@@ -276,7 +363,6 @@ const SEC_EN = /vulnerab|pen-?test|penetration|\bcve\b|sandbox|backdoor|malware|
 const SEC_JA = /脆弱性|侵入テスト|ペネトレーション|サンドボックス|隔離された|攻撃面|マルウェア|バックドア/   // リバースエンジニアリングは、動画の解析・ゲームの改造・アプリの複製まで入るので語にしない（トピックの cybersecurity・ctf で拾う）
 const SEC_TOPIC = new Set(['cybersecurity', 'security', 'pentest', 'penetration-testing', 'sandbox', 'red-team', 'vulnerability', 'malware-analysis', 'ctf'])
 const SEC_NG = /account (ban|suspen)|avoid (ban|suspen)|guardian|アカウント停止/i
-const SEC_HN = /backdoor|secur|vulnerab|sends (your|each)|leak|exploit|malware|injection|privacy|training on|telemetry/i
 const secKind = (r: Repo): string => {
   const t = `${r.desc} ${r.what} ${r.name_ja}`
   if (/侵入テスト|ペネトレーション|脆弱性|攻撃面|pen-?test|penetration|vulnerab|\bcve\b/i.test(t)) return 'attack'
@@ -296,7 +382,7 @@ const secHn = data.hn.filter((x) => SEC_HN.test(x.title))
     ['run', 'エージェントを安全に動かす', 'AIのエージェントが書いたコードや実行するコマンドを、隔離した環境で動かしたり、push の前に別のAIで検査したりするOSSです。'],
     ['analysis', '解析と、解析からの防御', 'ソフトウェアの中身を調べるリバースエンジニアリングの資料と、AIによる解析を誤らせて自社のソフトを守る道具です。'],
   ]
-  const hnList = secHn.map((x) => `<li><b>${h(x.title_ja || x.title)}</b><br><small>${h(x.title)}</small><br>${x.what ? `${h(x.what)}<br>` : ''}<small>${ymd(x.date)}・${num(x.points)}点・コメント${num(x.comments)}件　<a href="${attr(x.hn)}" rel="nofollow noopener" target="_blank">Hacker News</a>${x.url ? `　<a href="${attr(x.url)}" rel="nofollow noopener" target="_blank">元の記事</a>` : ''}</small></li>`).join('')
+  const hnList = secHn.map((x) => `<li><b>${newsUrlOf(x) ? `<a href="${newsUrlOf(x)}#ref=${REF}-hn">${h(x.title_ja || x.title)}</a>` : h(x.title_ja || x.title)}</b><br><small>${h(x.title)}</small><br>${x.what ? `${h(x.what)}<br>` : ''}<small>${ymd(x.date)}・${num(x.points)}点・コメント${num(x.comments)}件　<a href="${attr(x.hn)}" rel="nofollow noopener" target="_blank">Hacker News</a>${x.url ? `　<a href="${attr(x.url)}" rel="nofollow noopener" target="_blank">元の記事</a>` : ''}</small></li>`).join('')
   const desc = `AIエージェントとセキュリティの話題を毎日集めています。開発者の間で起きたこと（${secHn.slice(0, 2).map((x) => x.title_ja || x.title).join('・')}など）と、AIで弱点を点検する・エージェントを隔離して動かすOSS${secRepos.length}件。会社でAIエージェントを使う前に確かめることもまとめました。`
   const body = `${CSS}<section class="hero"><div class="wrap"><p class="kicker">${NAME}｜セキュリティ</p><h1>AIエージェントとセキュリティ</h1><p class="lead">${h(desc)}</p></div></section>
 <div class="wrap"><p class="crumb" style="font-size:13px;color:var(--muted);padding:14px 0 0"><a href="${BASE}/">${NAME}</a> › セキュリティ</p>
@@ -341,15 +427,16 @@ ${cta('archive')}
   const url = `${BASE}/`
   const top = repos.slice(0, 30)
   const desc = `いま開発者の間で話題のAIエージェントの技術を毎日集めています。${launches.map((l) => l.name).join('・')}のような大手の新しいエージェントと、GitHubで急に★が増えているOSS（${top.slice(0, 3).map(short).join('・')}ほか）、Hacker Newsで話題の記事。それぞれ、手元のモデルで動くか、外部のAIサービスへ送る作りかを書いています。`
-  const hnList = data.hn.slice(0, 20).map((x) => `<li><b>${h(x.title_ja || x.title)}</b><br><small>${h(x.title)}</small><br>${x.what ? `${h(x.what)}<br>` : ''}<small>${ymd(x.date)}・${num(x.points)}点・コメント${num(x.comments)}件　<a href="${attr(x.hn)}" rel="nofollow noopener" target="_blank">Hacker News</a>${x.url ? `　<a href="${attr(x.url)}" rel="nofollow noopener" target="_blank">元の記事</a>` : ''}</small></li>`).join('')
+  const hnList = data.hn.slice(0, 20).map((x) => `<li><b>${newsUrlOf(x) ? `<a href="${newsUrlOf(x)}#ref=${REF}-hn">${h(x.title_ja || x.title)}</a>` : h(x.title_ja || x.title)}</b><br><small>${h(x.title)}</small><br>${x.what ? `${h(x.what)}<br>` : ''}<small>${ymd(x.date)}・${num(x.points)}点・コメント${num(x.comments)}件　<a href="${attr(x.hn)}" rel="nofollow noopener" target="_blank">Hacker News</a>${x.url ? `　<a href="${attr(x.url)}" rel="nofollow noopener" target="_blank">元の記事</a>` : ''}</small></li>`).join('')
   const body = `${CSS}<section class="hero"><div class="wrap"><p class="kicker">いま話題のAIエージェントの技術・毎日更新</p><h1>${NAME}</h1><p class="lead">${h(desc)}</p>${META('GitHub（★の数・README）・各社の発表・Hacker News', `いま話題のOSS ${num(repos.length)}件・これまでに話題になったOSS ${num(past.length)}件・大手の発表 ${launches.length}件`)}</div></section>
 <div class="wrap">
 <section class="ag-sec"><div class="ag-box"><p><b><a href="${SEC_URL}#ref=${REF}-index">AIエージェントとセキュリティ</a></b>　拡張機能のバックドアや情報の送信など、開発者の間で起きたことと、AIで弱点を点検するOSS（${secRepos.length}件）をまとめています。</p></div></section>
+${kms.length ? `<section class="ag-sec"><h2>困りごとから探す <small><a href="${Q_BASE}/#ref=${REF}-index">${num(kms.length)}件の一覧</a></small></h2><div class="ag-needs">${kms.map((k) => `<a href="${qUrl(k.slug)}#ref=${REF}-index">${h(k.title)}</a>`).join('')}</div></section>` : ''}
 <section class="ag-sec"><h2>目的から探す</h2><p class="lead2">やりたいことごとに、GitHubで話題になったOSSを、手元のモデルで動くか・ライセンスつきで比べています。</p><div class="ag-needs">${liveNeeds.map((n) => `<a href="${nUrl(n)}#ref=${REF}-index">${h(n.label)}<small>${num(needRepos[n.id].length)}件</small></a>`).join('')}</div></section>
 <section class="ag-sec"><h2>大手の新しいエージェント</h2><div class="ag-grid">${launches.map((l) => launchCard(l, 'index')).join('')}</div></section>
 <section class="ag-sec"><h2>GitHubで急に伸びているOSS <small>${top.length}件・★の伸びの順</small></h2><p class="lead2">直近45日に公開されたAIエージェント関連のリポジトリを、1日あたりの★の増え方で並べています。</p><div class="ag-grid">${top.map((r) => repoCard(r, 'index')).join('')}</div></section>
 ${past.length ? `<section class="ag-sec"><h2>これまでに話題になったOSS <small><a href="${ARC_URL}#ref=${REF}-index">${num(past.length)}件の一覧</a></small></h2><p class="lead2">公開から45日を過ぎたものは、★の多い順にこちらに残しています。</p><div class="ag-grid">${past.slice(0, 12).map((r) => pastCard(r, 'index')).join('')}</div></section>` : ''}
-${data.hn.length ? `<section class="ag-sec"><h2>開発者の間の話題（Hacker News） <small>直近14日</small></h2><div class="ag-box ag-hn"><ul>${hnList}</ul></div></section>` : ''}
+${data.hn.length ? `<section class="ag-sec"><h2>開発者の間の話題（Hacker News） <small>直近14日${newsAll.length ? `・<a href="${NEWS_BASE}/#ref=${REF}-index">これまでの${num(newsAll.length)}件</a>` : ''}</small></h2><div class="ag-box ag-hn"><ul>${hnList}</ul></div></section>` : ''}
 ${cta('index')}
 <section class="ag-sec">${ABOUT}</section></div>`
   const ld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: NAME, url, description: desc, dateModified: UPDATED },
