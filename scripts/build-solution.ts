@@ -21,10 +21,13 @@ import { SITE, KURAGE, TRIAL } from './site'
 import { DEMOS, PROTO, demoUrl } from './demos'
 import { TODAY, h, attr, shell as baseShell, fitLength, hashRefLinks, type Project } from './page-shell'
 import { prodById } from './kapp-related'
+import { loadKm } from './komarigoto-render'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const distRoot = path.join(root, 'dist', 'solution')
 const BASE = `${SITE}/solution`
+// 業務のシステムの困りごと（/solution/q/・build-komarigoto.ts が作る）。一覧から入れるようにする（2026-12-29）
+const kms = await loadKm(root, 'solution')
 
 const SHELL = {
   refPrefix: 'exbridge-solution',
@@ -509,6 +512,11 @@ function indexPage(): string {
 <h2>業務から探す</h2>
 <div class="cat-grid">${gyo.map(card).join('')}</div>
 </div></section>
+${kms.length ? `<section><div class="panel">
+<h2>困りごとから探す</h2>
+<p>「PDFの表をエクセルにしたい」「マクロを作った人が辞めた」など、よく相談される困りごとに、やり方の比べ方と始める前に確かめることをまとめました。<a href="${BASE}/q/">困りごとの一覧</a></p>
+<div class="cat-grid">${kms.map((k) => `<a class="cat-card" href="${BASE}/q/${attr(k.slug)}.html"><b>${h(k.title)}</b><span>${h(k.subtitle)}</span></a>`).join('')}</div>
+</div></section>` : ''}
 ${bots.length ? `<section><div class="panel">
 <h2>業務別AIチャットボット</h2>
 <p>防災・自治体・社内・ヘルプデスク・FAQ・LINEなど、業務ごとのAIチャットボットの作り方です。答えの根拠（公開データ・社内の文書）を決め、AIは言い換えるだけにします。</p>
