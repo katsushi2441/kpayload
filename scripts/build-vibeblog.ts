@@ -131,6 +131,8 @@ function lastMod(p: { date: string, updated: string, modified?: string }): strin
   return [p.date, p.updated, p.modified || ''].filter(Boolean).sort().pop() || ''
 }
 
+// 記事の本文（おすすめ書籍の欄が、本文で紹介している本を探すのに使う）
+const BODY = new Map<string, string>()
 type Post = {
   slug: string
   src: 'articles' | 'blog'
@@ -234,6 +236,7 @@ async function load(dir: 'articles' | 'blog'): Promise<Post[]> {
       .replace(new RegExp(`${GHP}/blog/([A-Za-z0-9._-]+)\\.html`, 'g'), `${BASE}/$1.html`)
       .replace(new RegExp(`${GHP}/blog/(?![A-Za-z0-9._-]+\\.html)`, 'g'), `${BASE}/`)
     html = subjectNotes(html)
+    BODY.set(slug, html)
     out.push({
       slug, src: dir, date, title,
       // 追記した記事は updated に日付を書く。dateModified とサイトマップの lastmod に使う（2026-11-14）
@@ -770,7 +773,7 @@ ${desc ? `<p class="lead">${h(desc)}</p>` : ''}
 <div class="vb-mbook">${bookPick(p.slug)}</div>
 </div>
 ${answerBox(p)}
-<article class="post">${withPromo(p)}${/2days/.test(p.slug) ? '' : ai2daysPanel(`vibeblog-2days-${p.slug}`, ai2daysCategoryForText(`${p.title} ${(p.topics || []).join(' ')}`), undefined)}${faqBlock(p)}</article>
+<article class="post">${withPromo(p)}${bookLine(p.slug)}${/2days/.test(p.slug) ? '' : ai2daysPanel(`vibeblog-2days-${p.slug}`, ai2daysCategoryForText(`${p.title} ${(p.topics || []).join(' ')}`), undefined)}${faqBlock(p)}</article>
 ${aiReadBox(p)}
 <section class="vb-apost"><h2>この記事を書いた人</h2>${authorBox(true)}</section>
 ${(() => {
@@ -911,9 +914,29 @@ const MIND_BOOKS: Record<string, { slug: string; feature: string }> = (() => {
 })()
 const MIND_TITLES: Record<string, string> = await fetch('https://www.exdirect.net/mind/llms.txt').then((r) => r.ok ? r.text() : '').catch(() => '')
   .then((t) => Object.fromEntries([...t.matchAll(/^- \[(.+?)\]\(https:\/\/www\.exdirect\.net\/mind\/([a-z0-9-]+)\)/gm)].map((m) => [m[2], m[1]])))
+const MIND_INFO: Record<string, { feature: string; seo: string }> = (() => {
+  try { return JSON.parse(spawnSync('php', [path.join(process.cwd(), '..', 'kmind', 'scripts', 'vibeblog_books.php'), '--books'], { encoding: 'utf8' }).stdout || '{}') } catch { return {} }
+})()
+// 記事の本。対応に載っていない記事は、本文でいちばん多く紹介している本（同じ数なら先に出た本）にする（2026-12-30。
+// 本の紹介記事なのに、欄だけ別の本のままの記事が140本あった）
+function bookOf(slug: string): { slug: string; feature: string } | null {
+  const m = MIND_BOOKS[slug]
+  if (m) return m.slug !== 'ai-kiban' && MIND_TITLES[m.slug] ? m : null
+  const n = new Map<string, number>()
+  for (const x of (BODY.get(slug) || '').matchAll(/exdirect\.net\/mind\/([a-z0-9-]+)/g)) if (MIND_INFO[x[1]] && MIND_TITLES[x[1]] && !['ai-kiban', 'mind-vision'].includes(x[1])) n.set(x[1], (n.get(x[1]) || 0) + 1)
+  const top = [...n].sort((a, b) => b[1] - a[1])[0]
+  return top ? { slug: top[0], feature: MIND_INFO[top[0]].feature } : null
+}
+// 本文の最後に、本のページへの文字のリンクを1行。リンクの文字は検索に出す題名（無ければ本の題名）。本文に同じ本のリンクがあれば出さない（2026-12-30）
+function bookLine(slug: string): string {
+  const b = bookOf(slug)
+  if (!b || new RegExp(`exdirect\\.net/mind/${b.slug}(?![a-z0-9-])`).test(BODY.get(slug) || '')) return ''
+  const s = subjects()[b.slug]
+  return `${s ? `<p class="vb-subj">${h(s)}</p>` : ''}<p class="vb-bookline">この話題の電子書籍：<a href="https://www.exdirect.net/mind/${b.slug}#ref=vibeblog-body-book-${b.slug}">${h(MIND_INFO[b.slug]?.seo || MIND_TITLES[b.slug])}</a></p>`
+}
 function bookPick(slug = ''): string {
-  const b = MIND_BOOKS[slug]
-  if (!b || b.slug === 'ai-kiban' || !MIND_TITLES[b.slug]) return BOOK_PICK
+  const b = bookOf(slug)
+  if (!b) return BOOK_PICK
   const t = MIND_TITLES[b.slug]
   return `<div class="vb-book"><span class="vb-bk">おすすめ書籍</span>${subjects()[b.slug] ? `\n  <p class="vb-subj">${h(subjects()[b.slug])}</p>` : ''}
   <a class="vb-bka" href="https://www.exdirect.net/mind/${b.slug}#ref=vibeblog-side-book-${b.slug}"><img src="https://www.exdirect.net/mind/pub/${b.slug}/cover.jpg" width="960" height="1536" alt="${attr(`電子書籍『${t}』の表紙`)}" loading="lazy"><span class="vb-bkb"><b>${h(t)}</b>${b.feature ? `<span class="vb-bkp">${h(b.feature)}</span>` : ''}<span class="vb-bkl">本のページを見る<span>→</span></span></span></a>
