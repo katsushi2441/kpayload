@@ -70,7 +70,7 @@ def run(url, local):
     check("「アフィリエイト MCP」で今日の記事が先頭", not err and r["posts"] and r["posts"][0]["slug"] == STEP_SLUG, str(r)[:300])
     err, r = call(url, "blog_search", {"q": "zzzこんな言葉は無いqqq"})
     check("当たらない言葉は0件", not err and r["total"] == 0)
-    err, r = call(url, "blog_search", {"with_steps": True, "limit": 50})
+    err, r = call(url, "blog_search", {"with_steps": True, "until": STEP_SLUG[:10], "limit": 50})
     check("手順つきだけにしぼれて、今日の記事が入る", not err and 0 < r["total"] < total and all(p["has_steps"] for p in r["posts"]) and STEP_SLUG in [p["slug"] for p in r["posts"]], str(r)[:200])
     err, r = call(url, "blog_search", {"since": "2026-12-22", "until": "2026-12-22", "limit": 50})
     check("日付でしぼれる", not err and r["total"] >= 1 and all(p["date"] == "2026-12-22" for p in r["posts"]))
