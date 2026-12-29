@@ -18,6 +18,8 @@ export type Km = {
   extra: { title: string; items: string[] } | null
   checks: string[]; ours: string; links: [string, string][]
   faq: { q: string; a: string }[]; sources: [string, string][]; checked: string
+  /** 考察ショートの Kurage の動画の番号（kuragev.php?id=）。kurage/kosatsu の spec の kurage_job_id を set_shorts.py が写す（2026-12-29） */
+  short?: string
 }
 
 export async function loadKm(root: string, site: Km['site']): Promise<Km[]> {
@@ -47,6 +49,7 @@ export const KM_CSS = `<style>
 .km-ours{background:#12202f;color:#e8f1f2;border-radius:14px;padding:16px 20px;font-size:15px;line-height:1.9}.km-ours a{color:#7fe0d4;font-weight:800;margin-right:12px;display:inline-block}
 .km-faq dt{font-weight:800;font-size:15.5px;margin:14px 0 4px}.km-faq dd{margin:0;font-size:14.5px;line-height:1.9}
 .km-src li{font-size:13.5px;line-height:1.8;overflow-wrap:anywhere}
+.km-short{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;text-decoration:none;color:var(--ink)}.km-short img{width:96px;height:170px;object-fit:cover;border-radius:8px;flex:none}.km-short b{display:block;font-size:16px;margin-bottom:4px;color:var(--ink)}.km-short span{font-size:14px;color:var(--muted);line-height:1.7}
 .km-list{display:flex;flex-wrap:wrap;gap:8px}.km-list a{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:700;font-size:14px;text-decoration:none;color:var(--ink)}
 </style>`
 
@@ -57,6 +60,7 @@ export function kmBody(k: Km, o: { kicker: string; ref: string; crumb: string; r
     + `<p class="km-meta">${h(k.subtitle)}／最終更新日: <time datetime="${attr(k.checked)}">${ymd(k.checked)}</time>／出典: ${k.sources.map(([n]) => h(n)).join('・') || '当社の実務'}</p></div></section>
 <div class="wrap">${o.crumb}
 <section class="km-sec"><h2>こんなときに困ります</h2><p>${h(k.situation)}</p></section>
+${k.short ? `<section class="km-sec"><h2>1分の動画で見る</h2><a class="km-short" href="https://kurage.exbridge.jp/kuragev.php?id=${attr(k.short)}#ref=${r}-short"><img src="https://kurage.exbridge.jp/thumbs/${attr(k.short)}.jpg" alt="${attr(k.title)}の動画" loading="lazy" width="96" height="170"><span><b>${h(k.title)}</b>困りごとと、やり方の比べ方・始める前に確かめることを、縦の動画にまとめました。</span></a></section>` : ''}
 <section class="km-sec"><h2>やり方は${k.options.length}通り</h2><div class="km-opts">${k.options.map((x) => `<div class="km-opt"><h3>${h(x.name)}</h3><p>${h(x.how)}</p><dl><dt>向いている場合</dt><dd>${h(x.fit)}</dd><dt>気をつけること</dt><dd>${h(x.watch)}</dd></dl></div>`).join('')}</div></section>
 ${k.extra?.items?.length ? `<section class="km-sec"><h2>${h(k.extra.title)}</h2><div class="km-box extra"><ul>${k.extra.items.map((x) => `<li>${h(x)}</li>`).join('')}</ul></div></section>` : ''}
 <section class="km-sec"><h2>始める前に確かめること</h2><div class="km-box warn"><ul>${k.checks.map((x) => `<li>${h(x)}</li>`).join('')}</ul></div></section>
