@@ -47,6 +47,11 @@ PROMPT = """次のブログ記事を読んで、検索する人やAIアシスタ
 """
 
 
+def tidy(t):
+    """gemma4 が文末に混ぜる余分な文字（「。」のあとの1字・「}」など）を落とす（2026-12-30。14本に混ざっていた）"""
+    return re.sub(r"(?<=[。？])(?:[^\s。、」』）]|[{}\[\]<>/\s]+)$", "", t.strip())
+
+
 def posts() -> dict:
     out = {}
     for d in ("blog", "articles"):
@@ -138,8 +143,8 @@ def main() -> int:
         if not ok:
             print("  作れなかった（数字が本文に無い等）", s)
             continue
-        data[s] = {"q": ok["q"].strip(), "a": ok["a"].strip(),
-                   "faq": [{"q": x["q"].strip(), "a": x["a"].strip()} for x in ok["faq"][:3] if x.get("q") and x.get("a")], "hash": h}
+        data[s] = {"q": tidy(ok["q"]), "a": tidy(ok["a"]),
+                   "faq": [{"q": tidy(x["q"]), "a": tidy(x["a"])} for x in ok["faq"][:3] if x.get("q") and x.get("a")], "hash": h}
         done += 1
         print(f"  {s}: {data[s]['q']}")
         json.dump(data, open(OUT, "w"), ensure_ascii=False, indent=1)
