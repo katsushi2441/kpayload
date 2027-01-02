@@ -465,6 +465,15 @@ function capabilityPage(cap: Capability, all: Project[], related: Capability[], 
 </div></section>
 <main class="wrap">
 <nav class="crumb"><a href="${SITE}/">株式会社エクスブリッジ</a> / <a href="${BASE}/">AIでできること</a> / ${h(cap.label)}</nav>
+${/* 「まずどれ」の表は最初に置く（2027-01-02。分類の語で来た人が最初に知りたいこと） */''}
+<section><div class="panel">
+<h2>${h(cap.label)}のオープンソース、まずどれを見ればよいですか？</h2>
+<p>${total}件すべてを比べる必要はありません。当社が実測した<strong>規模（GitHubスター）・日本語ロケールの有無・そのまま触れるデモがあるか</strong>の3点で、当てはまりの強い上位から${picks.length}件を挙げます。名前がその分類の一般名詞のままのものと、1年以上更新が止まっているものは外しています。どれもソフト自体は無料なので、気になったものは自社サーバーに置いて試せます。</p>
+<div class="table-wrap"><table class="stack-table"><thead><tr><th>名前</th><th>どんなものか</th><th>選ぶ根拠（当社の実測）</th></tr></thead><tbody>
+${picks.map((p) => `<tr><th><a href="${BASE}/${attr(p.slug)}/">${h(p.name)}</a>${DEMOS[p.slug] ? ` <a class="demo-tag" href="${demoUrl(p.slug, `ai-system-pick-${cap.key}`)}" target="_blank" rel="noopener">デモを触る</a>` : ''}</th><td data-label="どんなものか">${h(p.summary)}</td><td data-label="選ぶ根拠（当社の実測）">${h(reasonOf(p))}</td></tr>`).join('')}
+</tbody></table></div>
+<p class="note">この並びは実測値による機械的な順位で、広告や紹介料による順位付けはしていません（${TODAY_JA}時点）。${total}件すべての一覧は<a href="#list">このページの下</a>にあります。</p>
+</div></section>
 ${relatedPanel(relatedProducts({ slug: cap.key, name: cap.label, cap: cap.key }), `ai-system-c-rel-${attr(cap.key)}`, h(cap.label), `${h(cap.label)}に使える、当社の製品（オンプレミス）`)}
 ${solCapBlock(cap.key, h(cap.label))}
 <section><div class="panel">
@@ -485,14 +494,6 @@ ${outsFor(cap.key).length ? `<section><div class="panel">
 <p>代行や外注に出している業務を、AIの仕組みとして社内に作る場合の比較です。外注のままがいい場合も書いています。</p>
 <div class="cat-grid">${outsFor(cap.key).map((g) => `<a class="cat-card" href="${SITE}/outsourcing/${attr(g.slug)}.html?ref=ai-system-c-${attr(cap.key)}"><b>${h(g.name)}</b><span>${h(g.q ? g.q + 'をAIで引き受けます' : 'AIで引き受けます')}</span></a>`).join('')}</div>
 </div></section>` : ''}
-<section><div class="panel">
-<h2>${h(cap.label)}のオープンソース、まずどれを見ればよいですか？</h2>
-<p>${total}件すべてを比べる必要はありません。当社が実測した<strong>規模（GitHubスター）・日本語ロケールの有無・そのまま触れるデモがあるか</strong>の3点で、当てはまりの強い上位から${picks.length}件を挙げます。名前がその分類の一般名詞のままのものと、1年以上更新が止まっているものは外しています。どれもソフト自体は無料なので、気になったものは自社サーバーに置いて試せます。</p>
-<div class="table-wrap"><table class="stack-table"><thead><tr><th>名前</th><th>どんなものか</th><th>選ぶ根拠（当社の実測）</th></tr></thead><tbody>
-${picks.map((p) => `<tr><th><a href="${BASE}/${attr(p.slug)}/">${h(p.name)}</a>${DEMOS[p.slug] ? ` <a class="demo-tag" href="${demoUrl(p.slug, `ai-system-pick-${cap.key}`)}" target="_blank" rel="noopener">デモを触る</a>` : ''}</th><td data-label="どんなものか">${h(p.summary)}</td><td data-label="選ぶ根拠（当社の実測）">${h(reasonOf(p))}</td></tr>`).join('')}
-</tbody></table></div>
-<p class="note">この並びは実測値による機械的な順位で、広告や紹介料による順位付けはしていません（${TODAY_JA}時点）。${total}件すべての一覧は<a href="#list">このページの下</a>にあります。</p>
-</div></section>
 ${cmpHtml}
 ${kitCards ? `<section><div class="panel">
 <h2>${h(noun)}を自分で入れるなら（導入キット・オンプレミスの製品）</h2>
