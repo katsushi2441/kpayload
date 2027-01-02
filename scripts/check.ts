@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { KAPP_KITS } from './kapp-kits'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(root, 'dist', 'oss')
@@ -62,6 +63,11 @@ for (const item of catalog) {
     if (!html.includes(`ref=proto-${item.slug}`) || !html.includes('/vibe-prototype.html')) throw new Error(`${item.slug}: prototype CTA is missing`)
     if (/\/vibe-oss\.html(?:[?#]ref=|#flow)/.test(html)) throw new Error(`${item.slug}: prototype page must not offer OSS customization`)
     if (html.includes('をバイブコーディングでカスタマイズ</h2>')) throw new Error(`${item.slug}: prototype page must not claim the tool itself is customizable`)
+  } else if (KAPP_KITS[item.slug]?.setupOnly) {
+    // 設置と設定だけを案内する OSS（2026-12-25・build-static.ts）。カスタマイズの文は出さず、相談先は導入の案内ページ
+    const kit = KAPP_KITS[item.slug]
+    if (html.includes('をバイブコーディングでカスタマイズ</h2>')) throw new Error(`${item.slug}: setup-only page must not offer customization`)
+    if (kit.setupUrl && !html.includes(`${kit.setupUrl}#ref=kurage-oss-${item.slug}`)) throw new Error(`${item.slug}: setup CTA is missing`)
   } else {
     if (!html.includes('をバイブコーディングでカスタマイズ')) throw new Error(`${item.slug}: OSS customization explanation is missing`)
     if (!html.includes('/vibe-oss.html#flow')) throw new Error(`${item.slug}: customization CTA is missing`)

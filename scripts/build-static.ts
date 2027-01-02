@@ -193,7 +193,7 @@ function funnelCopy(project: Project) {
         { question: `${name}を使って何が作れますか？`, answer: `${name}の標準機能を土台に、自社データとの連携、画面、自動処理、通知などを組み合わせた仕組みを作れます。用途を伺えば、実現できる範囲と進め方を具体的にお伝えします。` },
         { question: `${name}を使った開発を依頼できますか？`, answer: '可能です。要件と稼働環境を確認し、最短1営業日で動くデモをお出しします。発注後はサーバー設置と稼働確認まで一つの流れで対応し、ソースコードごとお渡しします。' },
       ],
-      pageTitle: project.seoTitle || `${name}でできること・日本語ガイド | Kurage`,
+      pageTitle: project.seoTitle || `${name}とは｜できること・日本語ガイド | Kurage`,
       metaDescription: project.seoDescription || `${project.summary} ライセンスと日本語情報に加え、${name}を使ったバイブコーディングによる自社向けシステム開発を案内します。`,
       serviceName: `${name}を用いたバイブコーディング開発`,
       serviceType: `${name}を用いたシステム開発・デモ制作・サーバー導入`,
